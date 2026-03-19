@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Price_Plan_Data__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>CVBS Price Plan Name</label>
+    <referenceTo>Price_Plan_Data__c</referenceTo>
+    <relationshipLabel>MSISDNS</relationshipLabel>
+    <relationshipName>MSISDNS</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,72 @@
+p {
+    display: block;
+    margin-top: 1em;
+    margin-bottom: 1em;
+    margin-left: 10px;
+    margin-right: 20px;
+  }
+
+ h {
+    margin-top: 1em;
+    margin-bottom: 1em;
+    margin-left: 10px;
+    margin-right: 20px;
+  }
+  .mainContainer{
+    width: 80%;
+    margin: -16px auto;
+    padding:0px 20PX;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  }
+  .sldc-table{
+    border: 1px solid rgb(221,219,218);
+    /* border-bottom: 1px solid rgb(221,219,218); */
+    border-collapse: separate ;
+    background-color: rgb(255, 255, 255);
+  }
+  .sldc-table thead th {
+    background-color: rgb(250, 250, 249);
+    color: rgb(81, 79, 77);
+    font-weight: 700;
+    line-height: normal;  
+    border-right: 1px solid rgb(221,219,218);
+    border-bottom: 1px solid rgb(221,219,218);
+    padding: 8px 5px; 
+    text-transform: uppercase;
+  }
+  .sldc-table td {
+    border-top: 1px solid rgb(221,219,218);
+    word-break: break-all; 
+    padding: 8px 5px;  
+    border-right: 1px solid rgb(221,219,218);
+  }
+  .sldc-table td:last-child {
+    border-right: 0px solid rgb(221,219,218);
+  }
+  /* .sldc-table thead th:last-child {
+    border-right: 0px solid rgb(221,219,218);
+  } */
+
+ /* Move the required indicator to the right */
+ .required-input {
+    position: relative;
+ }
+
+ .required-input::after {
+    content: "*";
+    color: red;
+    position: absolute;
+    top: 0;
+    right: -12px; /* Adjust this value to control the distance from the input field */
+ }
+
+  abbr[title] {
+  cursor: help;
+  display: none;
+ }
+
+ .slds-required {
+  display: none;
+ }

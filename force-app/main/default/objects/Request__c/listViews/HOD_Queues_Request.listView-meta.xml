@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HOD_Queues_Request</fullName>
+    <filterScope>Queue</filterScope>
+    <label>HOD Queues</label>
+    <queue>HOD_Queues</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

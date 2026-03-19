@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Broadband_Plan__c</fullName>
+    <label>Broadband Plan</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Anytime Lite</fullName>
+                <default>false</default>
+                <label>Anytime Lite</label>
+            </value>
+            <value>
+                <fullName>Anytime Supa</fullName>
+                <default>false</default>
+                <label>Anytime Supa</label>
+            </value>
+            <value>
+                <fullName>Anytime Mega</fullName>
+                <default>false</default>
+                <label>Anytime Mega</label>
+            </value>
+            <value>
+                <fullName>Anytime Ultra</fullName>
+                <default>false</default>
+                <label>Anytime Ultra</label>
+            </value>
+            <value>
+                <fullName>Anytime Freedom</fullName>
+                <default>false</default>
+                <label>Anytime Freedom</label>
+            </value>
+            <value>
+                <fullName>Anytime Large</fullName>
+                <default>false</default>
+                <label>Anytime Large</label>
+            </value>
+            <value>
+                <fullName>Red Lite</fullName>
+                <default>false</default>
+                <label>Red Lite</label>
+            </value>
+            <value>
+                <fullName>Red Basic</fullName>
+                <default>false</default>
+                <label>Red Basic</label>
+            </value>
+            <value>
+                <fullName>Red Supa</fullName>
+                <default>false</default>
+                <label>Red Supa</label>
+            </value>
+            <value>
+                <fullName>Red Mega</fullName>
+                <default>false</default>
+                <label>Red Mega</label>
+            </value>
+            <value>
+                <fullName>Red Ultra</fullName>
+                <default>false</default>
+                <label>Red Ultra</label>
+            </value>
+            <value>
+                <fullName>Anytime 25 - Coca-Cola</fullName>
+                <default>false</default>
+                <label>Anytime 25 - Coca-Cola</label>
+            </value>
+            <value>
+                <fullName>BBPlan_35GB_K50</fullName>
+                <default>false</default>
+                <label>BBPlan_35GB_K50</label>
+            </value>
+            <value>
+                <fullName>PPP Anytime 40GB Plan</fullName>
+                <default>false</default>
+                <label>PPP Anytime 40GB Plan</label>
+            </value>
+            <value>
+                <fullName>Anytime 60</fullName>
+                <default>false</default>
+                <label>Anytime 60</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,417 @@
+<template>
+    <template if:true={spinner}>
+        <lightning-spinner size="small" variant="brand"></lightning-spinner>
+    </template>
+    <lightning-card>
+        <div class="page-content" style="padding: 0px 0px 10px 0px;">            
+            <div class="slds-text-align_right">
+                <button type="button" disabled={disableAddBtn} style="text-transform:uppercase;" class="slds-button slds-button_brand" id="submitButton" onclick={openTrialModel}>{actionTxt}</button>
+            </div>
+        </div>
+        <div style=" width:100%;margin:0 auto; background-color: white;" class="slot-body" >
+            <table  class="sldc-table" if:true={showList}>
+                <thead>
+                    <tr style="background-color: rgb(238, 242, 243)">
+                        <th style="width: 8%;">Name</th>
+                        <th style="width: 12%;">Contact</th>
+                        <th style="width: 8%;">Type</th>
+                        <th style="width: 10%;">Request Date</th>                   
+                        <th style="width: 12%;">Start Date</th>
+                        <th style="width: 10%;">Number Of Day</th>
+                        <th style="width: 8%;">End Date</th>
+                        <th style="width: 16%;">Status</th>    
+                        <!-- <th class="slds-text-align_center" style="width:8%;">Action</th>     -->
+                        <th class="slds-text-align_center" style="width:16%;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={trialList} for:item="item" for:index="index">
+                        <tr key={item.Id} data-key={item.Id} data-scope="row">
+                            <td>
+                                <a href="javascript:void(0);" style="color:rgb(81, 162, 239);" onclick={openDetailLayout} data-tras-id={item.Id}>{item.Name}</a>                             
+                            </td>
+                            <td>{item.Contact__r.FirstName} {item.Contact__r.LastName}</td>
+                            <td>{item.Trial_Type__c}</td>
+                            <td>
+                                <lightning-formatted-date-time value={item.Trial_Request_Date__c} year="numeric" month="2-digit" day="2-digit" ></lightning-formatted-date-time>         
+                            </td>
+                            <td>
+                                <lightning-formatted-date-time value={item.Start_Date__c} year="numeric" month="2-digit" day="2-digit" ></lightning-formatted-date-time>         
+                            </td>
+                            <td class="slds-text-align_center">{item.Number_of_days__c}</td>  
+                            <td>
+                                <lightning-formatted-date-time value={item.End_Date__c} year="numeric" month="2-digit" day="2-digit" ></lightning-formatted-date-time>
+                            </td>       
+                            <td>{item.Status__c}</td>   
+                            <!-- <td class="slds-text-align_center">
+                                <button class="slds-button slds-button_neutral"  value={item.Id}  onclick={viewAction} >VIEW</button>
+                            </td> -->
+                            <td class="slds-text-align_left">
+                                <lightning-button-group>
+                                    <lightning-button label="View" value={item.Id} onclick={viewAction}></lightning-button>
+                                    <lightning-button label="Extend" value={item.Id} data-numberday={item.Number_of_days__c} data-startdate={item.Start_Date__c} if:true={item.Extension_Available__c}   onclick={extendAction} disabled={isExtension}></lightning-button>
+                                    <lightning-button-menu alternative-text="Menu" variant="border-filled">
+                                        <lightning-menu-item if:true={item.showFeedbackBtn} label="Send For Feedback" value={item.Id} onclick={sendForFeedback}></lightning-menu-item>
+                                        <lightning-menu-item if:true={item.showJobSheetBtn} label="Create/Show Job Sheet" value={item.Id} onclick={showJobSheetAction}></lightning-menu-item>
+                                    </lightning-button-menu>
+                                </lightning-button-group>                                
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+            <div style="text-align:center; font-size: 16px; text-transform: uppercase; color:red;" if:false={showList}>
+                There is no Trial
+            </div>
+        </div> 
+    </lightning-card>
+    <template if:true={showModel}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container slds-modal__container_More_Class">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="closeProcessModal" onclick={closeModel}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium slds-hyphenate">{actionTxt}</h2>
+                </header>
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-m-p-arround" style="min-height:450px">
+                    <template if:true={spinner}>
+                        <lightning-spinner variant="brand" size="large" title="Processing..">
+                            <span> Please do not click back button </span>
+                        </lightning-spinner>
+                    </template>     
+                    <div class={firstSection}>  
+                        <lightning-record-edit-form object-api-name="Trial__c" record-id={trecordId}>
+                            <div class="slds-grid slds-wrap padding_10">
+                                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 padding_10">
+                                    <label class="slds-form-element__label"><span style="color:red">*</span>Number of days</label>
+                                    <!-- <lightning-input-field variant="label-hidden"  data-atr="req" field-name="Number_of_days__c" class="numberDayCmp" name="numOfDay" onchange={trialFieldValue}></lightning-input-field> -->
+                                    <lightning-input required type="number" min="1" variant="label-hidden"  data-atr="req" field-name="Number_of_days__c" class="numberDayCmp" name="numOfDay" onchange={trialFieldValue}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 padding_10">
+                                    <label class="slds-form-element__label"><span style="color:red">*</span>Start Date </label>
+                                    <!-- <lightning-input-field min={minDate} variant="label-hidden"  data-atr="req" field-name="Start_Date__c" name="startDate" onchange={trialFieldValue}></lightning-input-field> -->
+                                    <lightning-input required type="date" min={minDate} variant="label-hidden"  data-atr="req" field-name="Start_Date__c" name="startDate" onchange={trialFieldValue}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 padding_10" if:false={showExtend}>
+                                    <label class="slds-form-element__label"><span style="color:red">*</span>Request Date </label>
+                                    <!-- <lightning-input-field min={minDate} variant="label-hidden"  data-atr="req" field-name="Start_Date__c" name="startDate" onchange={trialFieldValue}></lightning-input-field> -->
+                                    <lightning-input required type="date"  variant="label-hidden"  data-atr="req" field-name="Trial_Request_Date__c" name="startDate" onchange={trialFieldValue}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-1 padding_10" if:true={showExtend}>
+                                    <label class="slds-form-element__label">Service Description</label>
+                                    <lightning-input-field variant="label-hidden" field-name="Service_Description__c" name="serviceDescription" onchange={trialFieldValue}></lightning-input-field>
+                                </div>     
+                                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-1 padding_10" if:true={showExtend}>
+                                    <lightning-input-address address-label="Address" street-label="Street" city-label="City"
+                                    country-label="Country" province-label="Province" postal-code-label="PostalCode" street="" city=""
+                                    country="" province="" postal-code="" required field-level-help="Help Text for inputAddress field"
+                                    country-options={countries} province-options={states} onchange={handleAddressChange}                                
+                                    address-lookup-placeholder="Search address...">
+                                    </lightning-input-address>
+                                </div>     
+                            </div>       
+                        </lightning-record-edit-form> 
+                    </div>
+                    <div class={secondSection}>
+                        <div class="slds-text-align_right padding_10">
+                            <lightning-record-edit-form object-api-name="Trial_Detail__c">
+                                <div class="padding_10">
+                                    <button type="button" class="slds-button slds-button_neutral" onclick={addOptions}>+Add Details</button>               
+                                </div>                                            
+                                <div class="padding_10" if:false={showICT}>                                        
+                                    <table class="sldc-table" if:true={showOption}>
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 20%;">PLAN NAME</th>
+                                                <th style="width: 20%;">Product</th>
+                                                <th style="width: 20%;">MOBILE NUMBER</th>
+                                                <th style="width: 20%;">USER NAME</th>
+                                                <th style="width: 15%;">SIM SERIAL</th>   
+                                                <th style="width: 5%;"></th>                                    
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={trialDetailsList} for:item="item" for:index="index">
+                                                <tr key={item.Id} style="text-transform: uppercase;">    
+                                                    <td>
+                                                        <!-- <lightning-input type="text" data-id={index} name="username" variant="label-hidden" 
+                                                        max-length="254" value={item.Name} required onchange={handleChangeName}> </lightning-input> -->
+                                                        <lightning-input-field field-name="Name" name="mobileNumber" data-id={index} id={index} 
+                                                        variant="label-hidden" onchange={handleChange} value={item.Name} required data-atr="req" >
+                                                        </lightning-input-field>
+                                                    </td>
+                                                    <td>
+                                                        <c-custom-lookup lookup-label="Account" object-api-name="product2" icon-name="standard:product"  
+                                                        onrecordselection={onAccountSelection} record-type={oppRecordType} current-index={index}></c-custom-lookup>  
+                                                    </td>
+                                                    <td>
+                                                        <lightning-input-field field-name="Mobile_Number__c" name="mobileNumber" data-id={index} id={index} 
+                                                        variant="label-hidden" onchange={handleChange} value={item.Mobile_Number__c} required data-atr="req" >
+                                                        </lightning-input-field>
+                                                    </td>
+                                                    <td>
+                                                        <lightning-input-field field-name="User_Name__c"  data-id={index} name="username" variant="label-hidden" 
+                                                        onchange={handleChange} value={item.User_Name__c} required data-atr="req">
+                                                        </lightning-input-field>
+                                                    </td>
+                                                    <td>
+                                                        <lightning-input-field field-name="Sim_Serial__c" name="simSerial" data-id={index} id={index} 
+                                                        variant="label-hidden" onchange={handleChange} value={item.Sim_Serial__c} required data-atr="req">
+                                                        </lightning-input-field>
+                                                    </td>
+                                                    <td style="text-align:center;">                                              
+                                                        <lightning-button-icon data-id={index} id={index} icon-name="action:delete" onclick={deleteOption}></lightning-button-icon>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>        
+                                <div class="padding_10" if:true={showICT}>   
+                                    <table class="sldc-table" if:true={showOption}> 
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 16%;">Service Name</th> 
+                                                <th style="width: 16%;">Product</th>
+                                                <th style="width: 16%;">PLAN NAME</th>
+                                                <th style="width: 15%;">Quantity</th>
+                                                <th style="width: 16%;">Description</th>
+                                                <th style="width: 16%;">Site Location</th>   
+                                                <th style="width: 5%;"></th>                                   
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={trialDetailsList} for:item="item" for:index="index">
+                                                <tr key={item.Id} style="text-transform: uppercase;">  
+                                                    <td>
+                                                        <lightning-combobox name="Sub Category" label="Sub Category" required  data-id={index} value={item.Sub_Category__c} variant="label-hidden" placeholder="Select Service" options={getServiceOption} onchange={handleServiceChange}  ></lightning-combobox>          
+                                                    </td>  
+                                                    <td>
+                                                        <c-custom-lookup lookup-label="Account" object-api-name="product2" icon-name="standard:product"  
+                                                        onrecordselection={onAccountSelection} record-type={oppRecordType} current-index={index} sub-category={item.Sub_Category__c}></c-custom-lookup>  
+                                                    </td>
+                                                    <td>
+                                                        <lightning-input-field field-name="Name" name="dName1" data-id={index} id={index} 
+                                                        variant="label-hidden" onchange={handleChange} value={item.Name} required data-atr="req">
+                                                        </lightning-input-field>
+                                                    </td>
+                                                    <td>
+                                                        <lightning-input-field field-name="Quantity__c" data-id={index} name="Quantity__c" variant="label-hidden"
+                                                            onchange={handleChange} value={item.Quantity__c} required data-atr="req" min="1">
+                                                        </lightning-input-field>
+                                                    </td>
+                                                    <td>
+                                                        <lightning-input-field field-name="Description__c" name="mobileNumber" data-id={index} id={index} 
+                                                        variant="label-hidden"  onchange={handleChange} value={item.Description__c} required data-atr="req">
+                                                        </lightning-input-field>
+                                                    </td>
+                                                    <td>
+                                                        <!-- <lightning-input-field field-name="Site_Location__c" name="simSerial" data-id={index} id={index} 
+                                                        variant="label-hidden" onchange={handleChange} value={item.Site_Location__c} required data-atr="req">
+                                                        </lightning-input-field> -->
+                                                        <lightning-combobox required field-name="Account__c" onchange={handleChange} name="end" data-id={index} options={siteOptionList} variant="label-hidden" ></lightning-combobox>
+                                                    </td>
+                                                    <td style="text-align:center;">                                              
+                                                        <lightning-button-icon data-id={index} id={index} icon-name="action:delete" onclick={deleteOption}></lightning-button-icon>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>                              
+                            </lightning-record-edit-form>
+                        </div>   
+                    </div>
+                </div>
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer">        
+                    <button type="button" class="slds-button slds-button_neutral"  onclick={prevAction} if:true={prevShow}>Prev</button>            
+                    <button type="button" class="slds-button slds-button_brand"  onclick={nextAction} if:true={nextShow}>Next</button>            
+                    <button type="button" class="slds-button slds-button_brand"  onclick={saveAction} if:true={saveShow}>Save</button>  
+                    <button type="button" class="slds-button slds-button_destructive" onclick={closeModel}>Cancel</button>                        
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template> 
+
+    <template if:true={showViewModel}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container slds-modal__container_More_Class">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="closeProcessModal" onclick={closeModel}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium slds-hyphenate">Add\View Details</h2>
+                </header>
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-m-p-arround" style="min-height:250px">
+                    <template if:true={spinner}>
+                        <lightning-spinner variant="brand" size="small" title="Processing..">
+                            <span> Please do not click back button </span>
+                        </lightning-spinner>
+                    </template>       
+                    <div class="slds-text-align_right padding_10" >
+                        <lightning-record-edit-form object-api-name="Trial_Detail__c">
+                            <div class="padding_10">
+                                <button type="button" class="slds-button slds-button_neutral" onclick={addOptionsAdd}>+Add Details</button>               
+                            </div>                                            
+                            <div class="padding_10" if:false={showICT}>                                        
+                                <table class="sldc-table" if:true={showOption}>
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 20%;">PLAN NAME</th>
+                                            <th style="width: 20%;">Product</th>
+                                            <th style="width: 20%;">MOBILE NUMBER</th>
+                                            <th style="width: 20%;">USER NAME</th>
+                                            <th style="width: 15%;">SIM SERIAL</th>   
+                                            <th style="width: 5%;"></th>                                    
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={trialListDtl} for:item="item" for:index="index">
+                                            <tr key={item.Id} style="text-transform: uppercase;">    
+                                                <td>
+                                                    <lightning-input-field field-name="Name" name="dName1" data-id={index} id={index} 
+                                                    variant="label-hidden" onchange={handleChangeAdd} value={item.Name} data-atr="req" required>
+                                                    </lightning-input-field>
+                                                </td>
+                                                <td>
+                                                    <c-custom-lookup lookup-label="Account" object-api-name="product2" icon-name="standard:product"  
+                                                    onrecordselection={onAccountSelection} selected-record-id={item.Product__c} selected-value={item.PName} record-type={oppRecordType} current-index={index}></c-custom-lookup>  
+                                                </td>
+                                                <td>
+                                                    <lightning-input-field field-name="Mobile_Number__c" name="mobileNumber" data-id={index} id={index} 
+                                                    variant="label-hidden" onchange={handleChangeAdd} value={item.Mobile_Number__c} required data-atr="req" >
+                                                    </lightning-input-field>
+                                                </td>
+                                                <td>
+                                                    <lightning-input-field field-name="User_Name__c"  data-id={index} name="username" variant="label-hidden" 
+                                                    onchange={handleChangeAdd} value={item.User_Name__c} required data-atr="req">
+                                                    </lightning-input-field>
+                                                </td>
+                                                <td>
+                                                    <lightning-input-field field-name="Sim_Serial__c" name="simSerial" data-id={index} id={index} 
+                                                    variant="label-hidden" onchange={handleChangeAdd} value={item.Sim_Serial__c} required data-atr="req">
+                                                    </lightning-input-field>
+                                                </td>
+                                                <td style="text-align:center;">                                              
+                                                    <lightning-button-icon data-id={index} id={index} data-value={item.Id} icon-name="action:delete" onclick={deleteOptionAdd}></lightning-button-icon>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>        
+                            <div class="padding_10" if:true={showICT}>   
+                                <table class="sldc-table" if:true={showOption}>
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 16%;">Service Name</th>
+                                            <th style="width: 16%;">Product</th>
+                                            <th style="width: 16%;">PLAN NAME</th>
+                                            <th style="width: 15%;">Quantity</th>
+                                            <th style="width: 16%;">Description</th>
+                                            <th style="width: 16%;">Site Location</th>   
+                                            <th style="width: 5%;"></th>                                       
+                                        </tr> 
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={trialListDtl} for:item="item" for:index="index">
+                                            <tr key={item.Id} style="text-transform: uppercase;">  
+                                                <td>
+                                                    <lightning-combobox name="Sub Category" label="Sub Category" required  data-id={index} value={item.Sub_Category__c} variant="label-hidden" placeholder="Select Service" options={getServiceOption} onchange={handleServiceChangeAdd}  ></lightning-combobox>          
+                                                </td>  
+                                                <td>
+                                                    <c-custom-lookup lookup-label="Account" object-api-name="product2" icon-name="standard:product"  
+                                                    onrecordselection={onAccountSelection} selected-record-id={item.Product__c} selected-value={item.PName} record-type={oppRecordType} current-index={index} sub-category={item.Sub_Category__c}></c-custom-lookup>  
+                                                </td>
+                                                <td>
+                                                    <lightning-input-field field-name="Name" name="dName1" data-id={index} id={index} 
+                                                    variant="label-hidden" onchange={handleChangeAdd} value={item.Name} required data-atr="req">
+                                                    </lightning-input-field>
+                                                </td>
+                                                <td>
+                                                    <lightning-input-field field-name="Quantity__c" data-id={index} name="Quantity__c" variant="label-hidden"
+                                                        onchange={handleChangeAdd} value={item.Quantity__c} required data-atr="req" min="1">
+                                                    </lightning-input-field>
+                                                </td>
+                                                <td>
+                                                    <lightning-input-field field-name="Description__c" name="mobileNumber" data-id={index} id={index} 
+                                                    variant="label-hidden"  onchange={handleChangeAdd} value={item.Description__c} required data-atr="req">
+                                                    </lightning-input-field>
+                                                </td>
+                                                <td>
+                                                    <!-- <lightning-input-field field-name="Site_Location__c" name="simSerial" data-id={index} id={index} 
+                                                    variant="label-hidden" onchange={handleChangeAdd} value={item.Site_Location__c} required data-atr="req">
+                                                    </lightning-input-field> -->
+                                                    <lightning-combobox value={item.Account__c} required field-name="Account__c" onchange={handleChangeAdd} name="end" data-id={index} options={siteOptionList} variant="label-hidden" ></lightning-combobox>
+                                                </td>
+                                                <td style="text-align:center;">                                              
+                                                    <lightning-button-icon data-id={index} id={index} data-value={item.Id} icon-name="action:delete" onclick={deleteOptionAdd}></lightning-button-icon>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>                              
+                        </lightning-record-edit-form>
+                    </div>   
+                </div>
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer">                  
+                    <button type="button" class="slds-button slds-button_brand"  onclick={saveActionAdd}>Save</button>  
+                    <button type="button" class="slds-button slds-button_destructive" onclick={closeModel}>Cancel</button>                        
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template> 
+    <template if:true={showSiteModel}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container slds-modal__container_More_Class">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="closeProcessModal" onclick={closeModel}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium slds-hyphenate">Add Site </h2>
+                </header>
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-m-p-arround" style="min-height:250px">
+                    <template if:true={spinner}>
+                        <lightning-spinner variant="brand" size="small" title="Processing..">
+                            <span> Please do not click back button </span>
+                        </lightning-spinner>
+                    </template>       
+                    <div class="slds-text-align_right padding_10" >
+                        <lightning-record-edit-form object-api-name="Account" record-id="">
+                            <lightning-input-field field-name="Name"></lightning-input-field>  
+                            <lightning-input-field field-name="BillingCountry"></lightning-input-field>               
+                            <lightning-input-field field-name="BillingStreet"></lightning-input-field>                 
+                            <lightning-input-field field-name="BillingCity"></lightning-input-field>   
+                            <lightning-input-field field-name="BillingPostalCode"></lightning-input-field>   
+                            <lightning-input-field field-name="BillingState"></lightning-input-field>                                             
+                        </lightning-record-edit-form>
+                    </div>   
+                </div>
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer">                  
+                    <button type="button" class="slds-button slds-button_brand"  onclick={saveActionAdd}>Save</button>  
+                    <button type="button" class="slds-button slds-button_destructive" onclick={closeModel}>Cancel</button>                        
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template> 
+    <template if:true={showJobSheet}>
+        <c-j-o-b-sheet-details record-id={trecordId} owner-type="Account Manager" onmodal={closeModel}></c-j-o-b-sheet-details>
+    </template>
+</template>

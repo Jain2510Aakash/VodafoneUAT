@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Area_s_poor_network_coverage__c</fullName>
+    <description>Please state the area(s) where you have experienced poor network coverage.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Please state the area(s) where you have experienced poor network coverage.</inlineHelpText>
+    <label>Area(s) - poor network coverage</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

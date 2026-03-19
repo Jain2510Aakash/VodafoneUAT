@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Region__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(
+    Province__c,
+
+    /* Highlands Region */
+    &quot;Chimbu (Simbu)&quot;, &quot;Highlands&quot;,
+    &quot;Eastern Highlands&quot;, &quot;Highlands&quot;,
+    &quot;Enga&quot;, &quot;Highlands&quot;,
+    &quot;Southern Highlands&quot;, &quot;Highlands&quot;,
+    &quot;Western Highlands&quot;, &quot;Highlands&quot;,
+    &quot;Hela&quot;, &quot;Highlands&quot;,
+    &quot;Jiwaka&quot;, &quot;Highlands&quot;,
+
+    /* Islands Region */
+    &quot;East New Britain&quot;, &quot;Islands&quot;,
+    &quot;Manus&quot;, &quot;Islands&quot;,
+    &quot;New Ireland&quot;, &quot;Islands&quot;,
+    &quot;Bougainville&quot;, &quot;Islands&quot;,
+    &quot;West New Britain&quot;, &quot;Islands&quot;,
+
+    /* Momase Region */
+    &quot;East Sepik&quot;, &quot;Momase&quot;,
+    &quot;Madang&quot;, &quot;Momase&quot;,
+    &quot;Morobe&quot;, &quot;Momase&quot;,
+    &quot;Sandaun (West Sepik)&quot;, &quot;Momase&quot;,
+
+    /* Southern Region */
+    &quot;Central&quot;, &quot;Southern&quot;,
+    &quot;Gulf&quot;, &quot;Southern&quot;,
+    &quot;Milne Bay&quot;, &quot;Southern&quot;,
+    &quot;Oro (Northern)&quot;, &quot;Southern&quot;,
+    &quot;Western (Fly)&quot;, &quot;Southern&quot;,
+    &quot;National Capital District&quot;, &quot;Southern&quot;,
+
+    /* Default if no match */
+    &quot;Unknown&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Region</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

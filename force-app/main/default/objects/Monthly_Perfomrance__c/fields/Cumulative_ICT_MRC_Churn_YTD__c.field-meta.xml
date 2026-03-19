@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cumulative_ICT_MRC_Churn_YTD__c</fullName>
+    <formula>(( ICT_Monthly_Churn__c )*(13 - Fianacial_Month__c))*-1</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Mobile Churn Month * Fianacial_Month * (13 - Fianacial Month)*-1</inlineHelpText>
+    <label>Cumulative ICT MRC Churn YTD</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

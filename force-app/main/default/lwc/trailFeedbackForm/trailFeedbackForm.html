@@ -1,0 +1,116 @@
+<template>
+    <div class="mainContainer">
+        <template if:true={spinner}>
+            <lightning-spinner size="small" variant="brand"></lightning-spinner>
+        </template>
+        <div class="slds-modal__content">
+            <div class="slds-card__header slds-align-spread" style="text-align: right;">
+                <!-- Vodafone Business Logo -->
+                <img src={vodalogo} style="width:245px;"></img>   
+                <!-- Title -->
+            </div>
+            <!-- Q1: Company Details -->
+            <div class="slds-p-around_medium">
+                <div class="slds-p-bottom_medium">
+                    <b>Q1: What are your company details?<span style="color: red;">*</span></b>
+                </div>
+                <table class="sldc-table">
+                    <thead>
+                        <tr>
+                            <td colspan="2" style="border-top:0px;"><b>Contact Details</b></td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;"><b>Name</b></td>
+                            <td style="width: 70%;">{name}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Role </b></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td><b>Email Address</b> </td>
+                            <td>{email}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Phone Number </b> </td>
+                            <td style="border-bottom: 0px;">{phonNumber}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" ><b>Company Details </b></td>
+                        </tr>
+                        <tr>
+                            <td><b>Name</b></td>
+                            <td>{cmpName}</td>
+                        </tr>
+                        <tr>
+                            <td><b>City/Town</b></td>
+                            <td>{city}</td>
+                        </tr>
+                        <tr>
+                            <td><b>State/Province</b></td>
+                            <td>{state}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Country</b></td>
+                            <td>{country}</td>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <!-- Start feedback form -->
+            <div class="slds-p-around_medium">
+                <h1><b> Feedback </b></h1>
+            </div>
+            <lightning-record-edit-form density="compact" object-api-name={objectApiName} record-id={recordId}>                            
+                <div class="slds-col slds-small-size_1-of-1 slds-p-around_medium">
+                    <b>Q2: How satisfied were you with the overall quality of the services provided by the Internet service provider?<span style="color:red;"> * </span></b> 
+                    <lightning-textarea disabled={isDisabled}  label="Q2: How satisfied were you with the overall quality of the services provided by the Internet service provider?" 
+                    data-field="Overall_quality_of_the_services_provided__c" value={fields.Overall_quality_of_the_services_provided__c} onchange={handleInputChange} variant="label-hidden" aria-required="true" required></lightning-textarea>
+                </div>
+                <div class="slds-col slds-small-size_1-of-1 slds-p-around_medium" >
+                    <b>Q3: Did you experience any issues or problems while using the services? If so, how were they resolved? </b><span style="color:red;"> * </span>
+                    <lightning-textarea disabled={isDisabled} label="Q3: Did you experience any issues or problems while using the services? If so, how were they
+                    resolved?" data-field="any_issues_or_problems_while_using_the_s__c" value={fields.any_issues_or_problems_while_using_the_s__c} onchange={handleInputChange} variant="label-hidden" aria-required="true" required></lightning-textarea>
+                </div>
+                <div class="slds-col slds-small-size_1-of-1 slds-p-around_medium">
+                    <b>Q4: How would you rate the speed and reliability of the Internet connection provided by Vodafone ?</b> <span style="color:red;"> * </span>
+                    <lightning-textarea disabled={isDisabled} label="Q4: How would you rate the speed and reliability of the Internet connection provided by Vodafone ?" data-field="Speed_and_reliability_of_the_Internet__c" value={fields.Speed_and_reliability_of_the_Internet__c}
+                    onchange={handleInputChange}  variant="label-hidden" aria-required="true" required></lightning-textarea>
+                </div>
+                <div class="slds-col slds-small-size_1-of-1 slds-p-around_medium">
+                    <b>Q5: Were the ICT and ISP services easy to set up and use? Did you require any assistance or support?</b> <span style="color:red;"> * </span>
+                    <lightning-textarea disabled={isDisabled} label="Q5: Were the ICT and ISP services easy to set up and use? Did you require any assistance or support?" data-field="ICT_ISP_services_easy_to_set_up_use__c" value={fields.ICT_ISP_services_easy_to_set_up_use__c}
+                    onchange={handleInputChange} variant="label-hidden" aria-required="true" required></lightning-textarea>
+                </div>
+                <div class="slds-col slds-small-size_1-of-1 slds-p-around_medium">
+                    <b>Q6: How would you rate the customer service and support provided by the Vodafone?</b> <span style="color:red;"> * </span>
+                    <lightning-textarea disabled={isDisabled} label="Q6: How would you rate the customer service and support provided by the Vodafone?" data-field="Rate_the_customer_service_and_support__c" value={fields.Rate_the_customer_service_and_support__c} onchange={handleInputChange}
+                    variant="label-hidden" aria-required="true" required></lightning-textarea>
+                </div>
+                <div class="slds-col slds-small-size_1-of-1 slds-p-around_medium">
+                    <b>Q7: Did the ICT and ISP services meet your needs and expectations? If not, what improvements would you suggest?</b> <span style="color:red;"> * </span>
+                    <lightning-textarea  disabled={isDisabled} data-field="ICT_ISP_services_needs_expectation__c" data-id = "inputField" value={fields.ICT_ISP_services_needs_expectation__c} onchange={handleInputChange} 
+                    variant="label-hidden" aria-required="true" required></lightning-textarea>
+                </div>
+                <div class="slds-col slds-small-size_1-of-1 slds-p-around_medium">
+                    <b>Q8: Would you recommend the ICT and ISP services provided by Vodafone to others?</b> <span style="color:red;"> * </span>
+                    <lightning-textarea disabled={isDisabled} label="Q8: Would you recommend the ICT and ISP services provided by Vodafone to others?" data-field="Recommend_the_ICT_and_ISP_services__c" value={fields.Recommend_the_ICT_and_ISP_services__c}
+                    onchange={handleInputChange}  variant="label-hidden" aria-required="true" required></lightning-textarea>
+                </div>
+                <div class="slds-col slds-small-size_1-of-1 slds-p-around_medium">
+                    <b>Q9: Is there anything else you would like to share about your experience with the ICT and ISP services provided by Vodafone?</b><span style="color:red;"> * </span>
+                    <lightning-textarea disabled={isDisabled} label="Q9: Is there anything else you would like to share about your experience with the ICT and ISP services provided by Vodafone?" data-field="Share_experience_with_the_ICT_and_ISP__c" value={fields.Share_experience_with_the_ICT_and_ISP__c}
+                     onchange={handleInputChange}  variant="label-hidden" aria-required="true" required></lightning-textarea>
+                </div>
+                <div class="slds-col slds-small-size_1-of-1 slds-p-around_medium">
+                    <b>Q10: Please tell us about the overall feedback.</b> <span style="color:red;"> * </span>
+                    <lightning-combobox disabled={isDisabled} required label="Q10: Please tell us about the overall feedback." data-field="Please_tell_us_about_the_overall_feedbac__c" value={fields.Please_tell_us_about_the_overall_feedbac__c}
+                    onchange={handleInputChange} options={feedbackOptions} variant="label-hidden" aria-required="true"></lightning-combobox>
+                </div>
+                <div style="text-align: right; " class="slds-p-around_medium">
+                    <lightning-button disabled={isDisabled} variant="success" label="Submit" title="Successful action" onclick={handleSubmit} style="margin:left=50%" class="slds-m-left_x-small"></lightning-button>
+                </div>  
+            </lightning-record-edit-form>          
+        </div>
+    </div>
+</template>

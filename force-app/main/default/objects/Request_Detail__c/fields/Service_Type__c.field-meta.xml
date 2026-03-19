@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Type__c</fullName>
+    <label>Service Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Dedicated Internet</fullName>
+                <default>false</default>
+                <label>Dedicated Internet</label>
+            </value>
+            <value>
+                <fullName>Email Hosting</fullName>
+                <default>false</default>
+                <label>Email Hosting</label>
+            </value>
+            <value>
+                <fullName>Disaster Recovery Services</fullName>
+                <default>false</default>
+                <label>Disaster Recovery Services</label>
+            </value>
+            <value>
+                <fullName>PRI</fullName>
+                <default>false</default>
+                <label>PRI</label>
+            </value>
+            <value>
+                <fullName>SIP</fullName>
+                <default>false</default>
+                <label>SIP</label>
+            </value>
+            <value>
+                <fullName>Cloud PBX</fullName>
+                <default>false</default>
+                <label>Cloud PBX</label>
+            </value>
+            <value>
+                <fullName>General</fullName>
+                <default>false</default>
+                <label>General</label>
+            </value>
+            <value>
+                <fullName>Managed WIFI Solutions</fullName>
+                <default>false</default>
+                <label>Managed WIFI Solutions</label>
+            </value>
+            <value>
+                <fullName>Co-Location Datacenter</fullName>
+                <default>false</default>
+                <label>Co-Location Datacenter</label>
+            </value>
+            <value>
+                <fullName>Vodafone IAAS</fullName>
+                <default>false</default>
+                <label>Vodafone IAAS</label>
+            </value>
+            <value>
+                <fullName>SDWAN</fullName>
+                <default>false</default>
+                <label>SDWAN</label>
+            </value>
+            <value>
+                <fullName>WAN</fullName>
+                <default>false</default>
+                <label>WAN</label>
+            </value>
+            <value>
+                <fullName>Bulk SMS</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Bulk SMS</label>
+            </value>
+            <value>
+                <fullName>Bulk email</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Bulk email</label>
+            </value>
+            <value>
+                <fullName>Cloud Firewall</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Cloud Firewall</label>
+            </value>
+            <value>
+                <fullName>Cloud Hosting</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Cloud Hosting</label>
+            </value>
+            <value>
+                <fullName>Co-location</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Co-location</label>
+            </value>
+            <value>
+                <fullName>DNS Failover</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>DNS Failover</label>
+            </value>
+            <value>
+                <fullName>EVPL</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>EVPL</label>
+            </value>
+            <value>
+                <fullName>Email Filtering</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Email Filtering</label>
+            </value>
+            <value>
+                <fullName>G-Suite Basic</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>G-Suite Basic</label>
+            </value>
+            <value>
+                <fullName>Hosted Mailbox</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Hosted Mailbox</label>
+            </value>
+            <value>
+                <fullName>IAAS</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>IAAS</label>
+            </value>
+            <value>
+                <fullName>IAAS &amp; DR</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>IAAS &amp; DR</label>
+            </value>
+            <value>
+                <fullName>Mail Drop Services</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Mail Drop Services</label>
+            </value>
+            <value>
+                <fullName>Meet Me Conferencing</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Meet Me Conferencing</label>
+            </value>
+            <value>
+                <fullName>Mobile Device Management</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Mobile Device Management</label>
+            </value>
+            <value>
+                <fullName>Office 365 - Business Premium</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Office 365 - Business Premium</label>
+            </value>
+            <value>
+                <fullName>Office 365 - Enterprise E3</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Office 365 - Enterprise E3</label>
+            </value>
+            <value>
+                <fullName>Office 365 - Exchange Online Plan 1</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Office 365 - Exchange Online Plan 1</label>
+            </value>
+            <value>
+                <fullName>Office 365 - OneDrive for Business Online 1</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Office 365 - OneDrive for Business Online 1</label>
+            </value>
+            <value>
+                <fullName>Office 365 - OneDrive for Business Online 2</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Office 365 - OneDrive for Business Online 2</label>
+            </value>
+            <value>
+                <fullName>Satellite Internet</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Satellite Internet</label>
+            </value>
+            <value>
+                <fullName>Telemetry Test</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Telemetry Test</label>
+            </value>
+            <value>
+                <fullName>Video Conferencing</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Video Conferencing</label>
+            </value>
+            <value>
+                <fullName>WAN Services</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>WAN Services</label>
+            </value>
+            <value>
+                <fullName>Wi-Fi Services</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Wi-Fi Services</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

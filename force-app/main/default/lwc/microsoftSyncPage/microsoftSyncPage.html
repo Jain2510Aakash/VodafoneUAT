@@ -1,0 +1,27 @@
+<template>
+
+    <lightning-card>
+        <div class="slds-p-around_medium">
+            <div if:true={message}>
+                <span>
+                    <p style="color:red">Please wait until 10-15 minuts for next sync.</p>
+                </span>
+            </div>
+            <div if:true={message}>
+                <span>
+                    <p style="color:red"><br>Due to the volume of records, partial syncing was implemented to prevent failure. 
+                        <br>To complete the sync for remaining PriceList records, you may receive an email to rerun the pricelist batch again.
+                    </p>
+                </span>
+            </div>
+            <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col slds-small-size_1-of-6">
+                    <lightning-combobox label="Microsoft Entities" value={value} onchange={handleInputChange} options={syncOptions}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-small-size_1-of-1 slds-large-size_1-of-2" style="padding-top: 22px;">
+                    <lightning-button label="Sync" onclick={handleSubmit} variant="brand" disabled={isBtnDsbl}></lightning-button>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>

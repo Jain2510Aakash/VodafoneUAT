@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Approval_Queue_Request</fullName>
+    <columns>NAME</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>Customer_Name__c</columns>
+    <columns>Status__c</columns>
+    <columns>RECORDTYPE</columns>
+    <filterScope>Queue</filterScope>
+    <label>Customer Approval Queue</label>
+    <queue>Customer_Approval_Queue</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

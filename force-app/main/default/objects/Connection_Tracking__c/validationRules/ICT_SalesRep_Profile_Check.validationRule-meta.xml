@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ICT_SalesRep_Profile_Check</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Monthly_Performance_ICTSalesRep__c)),
+  Monthly_Performance_ICTSalesRep__r.Staff_Performance__r.User__r.Profile.Name &lt;&gt; &quot;ICT Corporate Team&quot;
+)</errorConditionFormula>
+    <errorDisplayField>Monthly_Performance_ICTSalesRep__c</errorDisplayField>
+    <errorMessage>Please select ICT Sales Representative only for this field.</errorMessage>
+</ValidationRule>

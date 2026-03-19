@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Plan__c</fullName>
+    <label>Data Plan</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Flix Ultra</fullName>
+                <default>false</default>
+                <label>Flix Ultra</label>
+            </value>
+            <value>
+                <fullName>Anytime Lite</fullName>
+                <default>false</default>
+                <label>Anytime Lite</label>
+            </value>
+            <value>
+                <fullName>Anytime Supa</fullName>
+                <default>false</default>
+                <label>Anytime Supa</label>
+            </value>
+            <value>
+                <fullName>Anytime Mega</fullName>
+                <default>false</default>
+                <label>Anytime Mega</label>
+            </value>
+            <value>
+                <fullName>Anytime Ultra</fullName>
+                <default>false</default>
+                <label>Anytime Ultra</label>
+            </value>
+            <value>
+                <fullName>Anytime Freedom</fullName>
+                <default>false</default>
+                <label>Anytime Freedom</label>
+            </value>
+            <value>
+                <fullName>Anytime Large</fullName>
+                <default>false</default>
+                <label>Anytime Large</label>
+            </value>
+            <value>
+                <fullName>Anytime Extra Large</fullName>
+                <default>false</default>
+                <label>Anytime Extra Large</label>
+            </value>
+            <value>
+                <fullName>Data 10</fullName>
+                <default>false</default>
+                <label>Data 10</label>
+            </value>
+            <value>
+                <fullName>Data 20</fullName>
+                <default>false</default>
+                <label>Data 20</label>
+            </value>
+            <value>
+                <fullName>Data 30</fullName>
+                <default>false</default>
+                <label>Data 30</label>
+            </value>
+            <value>
+                <fullName>Data 40</fullName>
+                <default>false</default>
+                <label>Data 40</label>
+            </value>
+            <value>
+                <fullName>Data 50</fullName>
+                <default>false</default>
+                <label>Data 50</label>
+            </value>
+            <value>
+                <fullName>Data 75</fullName>
+                <default>false</default>
+                <label>Data 75</label>
+            </value>
+            <value>
+                <fullName>Data 100</fullName>
+                <default>false</default>
+                <label>Data 100</label>
+            </value>
+            <value>
+                <fullName>Data 125</fullName>
+                <default>false</default>
+                <label>Data 125</label>
+            </value>
+            <value>
+                <fullName>Data 150</fullName>
+                <default>false</default>
+                <label>Data 150</label>
+            </value>
+            <value>
+                <fullName>Data 175</fullName>
+                <default>false</default>
+                <label>Data 175</label>
+            </value>
+            <value>
+                <fullName>Data 200</fullName>
+                <default>false</default>
+                <label>Data 200</label>
+            </value>
+            <value>
+                <fullName>MD 5</fullName>
+                <default>false</default>
+                <label>MD 5</label>
+            </value>
+            <value>
+                <fullName>MD 10</fullName>
+                <default>false</default>
+                <label>MD 10</label>
+            </value>
+            <value>
+                <fullName>MD 20</fullName>
+                <default>false</default>
+                <label>MD 20</label>
+            </value>
+            <value>
+                <fullName>MD 50</fullName>
+                <default>false</default>
+                <label>MD 50</label>
+            </value>
+            <value>
+                <fullName>Blaze 1</fullName>
+                <default>false</default>
+                <label>Blaze 1</label>
+            </value>
+            <value>
+                <fullName>Blaze 5</fullName>
+                <default>false</default>
+                <label>Blaze 5</label>
+            </value>
+            <value>
+                <fullName>Red Lite</fullName>
+                <default>false</default>
+                <label>Red Lite</label>
+            </value>
+            <value>
+                <fullName>Red Basic</fullName>
+                <default>false</default>
+                <label>Red Basic</label>
+            </value>
+            <value>
+                <fullName>Red Supa</fullName>
+                <default>false</default>
+                <label>Red Supa</label>
+            </value>
+            <value>
+                <fullName>Red Mega</fullName>
+                <default>false</default>
+                <label>Red Mega</label>
+            </value>
+            <value>
+                <fullName>Red Ultra</fullName>
+                <default>false</default>
+                <label>Red Ultra</label>
+            </value>
+            <value>
+                <fullName>Flix Small</fullName>
+                <default>false</default>
+                <label>Flix Small</label>
+            </value>
+            <value>
+                <fullName>Flix Medium</fullName>
+                <default>false</default>
+                <label>Flix Medium</label>
+            </value>
+            <value>
+                <fullName>Flix Large</fullName>
+                <default>false</default>
+                <label>Flix Large</label>
+            </value>
+            <value>
+                <fullName>Flix Extra Large</fullName>
+                <default>false</default>
+                <label>Flix Extra Large</label>
+            </value>
+            <value>
+                <fullName>APN Fee</fullName>
+                <default>false</default>
+                <label>APN Fee</label>
+            </value>
+            <value>
+                <fullName>Telemetry Plan - SS</fullName>
+                <default>false</default>
+                <label>Telemetry Plan - SS</label>
+            </value>
+            <value>
+                <fullName>Student Data Plan</fullName>
+                <default>false</default>
+                <label>Student Data Plan</label>
+            </value>
+            <value>
+                <fullName>Anytime 25</fullName>
+                <default>false</default>
+                <label>Anytime 25</label>
+            </value>
+            <value>
+                <fullName>Anytime 50</fullName>
+                <default>false</default>
+                <label>Anytime 50</label>
+            </value>
+            <value>
+                <fullName>Anytime 100</fullName>
+                <default>false</default>
+                <label>Anytime 100</label>
+            </value>
+            <value>
+                <fullName>Staff Lite</fullName>
+                <default>false</default>
+                <label>Staff Lite</label>
+            </value>
+            <value>
+                <fullName>Staff Supa</fullName>
+                <default>false</default>
+                <label>Staff Supa</label>
+            </value>
+            <value>
+                <fullName>Staff Mega</fullName>
+                <default>false</default>
+                <label>Staff Mega</label>
+            </value>
+            <value>
+                <fullName>HCCL_35GB_K50</fullName>
+                <default>false</default>
+                <label>HCCL_35GB_K50</label>
+            </value>
+            <value>
+                <fullName>Flix_Basic</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Flix Basic</label>
+            </value>
+            <value>
+                <fullName>Flix_Lite</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Flix Lite</label>
+            </value>
+            <value>
+                <fullName>Flix Mega</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Flix Mega</label>
+            </value>
+            <value>
+                <fullName>Flix_Supa</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Flix Supa</label>
+            </value>
+            <value>
+                <fullName>Staff Broadband Plans</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Staff Broadband Plans</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

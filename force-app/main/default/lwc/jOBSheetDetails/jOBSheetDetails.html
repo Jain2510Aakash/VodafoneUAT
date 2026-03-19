@@ -1,0 +1,301 @@
+<template>
+    <div class="mainContainer">
+        <template if:true={spinner}>
+            <lightning-spinner size="small" variant="brand"></lightning-spinner>
+        </template>
+        <div class="slds-modal__content" if:true={isGuestUser}>            
+            <table class="sldc-table">
+                <thead>
+                    <tr>
+                        <th colspan="3" style="border-right:0px; background: black; color:white; font-size: 14px; font-weight: bold; text-align: center;">Vodafone PNG</th>
+                        <th colspan="3" style="background: black; color:white; font-size: 14px; font-weight: bold; text-align: center;" >ICT Services Provisioning Form</th>
+                    </tr>
+                </thead>
+                <tbody if:true={showDtl}>
+                    <tr if:true={showDtl}>
+                        <td style="font-weight: bold;">Job Code</td>
+                        <td colspan="5">
+                            <lightning-formatted-date-time value={todayDate} year="numeric" month="2-digit" day="2-digit" ></lightning-formatted-date-time>_<span class="custome_color">{personalDtl.Opportunity__r.Account.Name}</span>
+                        </td>
+                    </tr>
+                    <tr if:true={showDtl}>
+                        <td style="font-weight: bold;">Customer</td>
+                        <td colspan="5"><span class="custome_color">{personalDtl.Opportunity__r.Account.Name}</span></td>
+                    </tr>
+                    <tr if:true={showDtl}>
+                        <td style="font-weight: bold;">Account Manager</td>
+                        <td colspan="2"><span class="custome_color">{personalDtl.Opportunity__r.Owner.FirstName} {personalDtl.Opportunity__r.Owner.LastName}</span></td>
+                        <td colspan="3">
+                            {personalDtl.Opportunity__r.Owner.Phone}
+                            </br>
+                            <a>{personalDtl.Opportunity__r.Owner.Email}</a>
+                        </td>
+                    </tr>
+                    <tr if:true={showDtl}>
+                       <td style="font-weight: bold;">Liaison</td> 
+                       <td colspan="2">
+                            <span class="custome_color">{personalDtl.Opportunity__r.ICT_Sales_Executive__r.FirstName} {personalDtl.Opportunity__r.ICT_Sales_Executive__r.LastName}</span>
+                        </td>
+                       <td colspan="3">
+                            {personalDtl.Opportunity__r.ICT_Sales_Executive__r.Phone}
+                            </br>
+                            <a>{personalDtl.Opportunity__r.ICT_Sales_Executive__r.Email}</a>
+                        </td>
+                    </tr> 
+                    <tr>
+                        <td style="width: 18%; font-weight: bold; text-transform: uppercase;">Site</td>
+                        <td style="width: 18%; font-weight: bold; text-transform: uppercase;">Site Address</td>
+                        <td style="width: 18%; font-weight: bold; text-transform: uppercase;">Name</td>
+                        <td style="width: 18%; font-weight: bold; text-transform: uppercase;">Phone/Email</td>
+                        <td style="width: 15%; font-weight: bold; text-transform: uppercase;" >Status</td>
+                        <td style="width: 13%; font-weight: bold; text-transform: uppercase;">Completion Date</td>
+                    </tr>
+                    <template for:each={trialDtlList} for:item="item" for:index="index">
+                        <tr key={item.Id}>
+                            <td ><span class="custome_color">{item.Account__r.Name}</span></td>
+                            <td>
+                                <p if:true={item.Account__c}>{item.Account__r.BillingStreet} {item.Account__r.BillingCity}</p>
+                                <p if:true={item.Account__c}>{item.Account__r.BillingPostalCode} {item.Account__r.BillingState}</p>
+                                <p if:true={item.Account__c}>{item.Account__r.BillingCountry}</p>                            
+                            </td>
+                            <td>
+                                <span class="custome_color" if:true={item.Contact__c}>{item.Contact__r.FirstName} {item.Contact__r.LastName}</span>
+                                <div if:false={item.Contact__c}>
+                                    <label>First Name<span style="color:red">*</span></label>
+                                    <lightning-input class="validate" type="text" data-index={index} data-id={item.Id} data-value={item.Account__c} value=""  data-field="FirstName" variant="label-hidden" required onchange={contactChange}></lightning-input>
+                                    <label style="padding-top: 10px;">Last Name<span style="color:red">*</span></label>
+                                    <lightning-input class="validate" type="text" data-index={index} data-id={item.Id} data-value={item.Account__c} value=""  data-field="LastName" variant="label-hidden" required onchange={contactChange}></lightning-input>
+                                </div>                                
+                            </td>
+                            <td>
+                                <p if:true={item.Contact__c}>{item.Contact__r.Phone}</p>
+                                <p if:true={item.Contact__c}>{item.Contact__r.Email}</p>
+                                <div if:false={item.Contact__c}>
+                                    <label>Mobile<span style="color:red">*</span></label>
+                                    <lightning-input class="validate" type="text" data-index={index} data-id={item.Id} data-value={item.Account__c} value=""  data-field="Phone" variant="label-hidden" required onchange={contactChange}></lightning-input>
+                                    <label style="padding-top: 10px;">Email<span style="color:red">*</span></label>
+                                    <lightning-input class="validate" type="email" data-index={index} data-id={item.Id} data-value={item.Account__c} value=""  data-field="Email" variant="label-hidden" required onchange={contactChange}></lightning-input>
+                                </div>                                
+                            </td>
+                            <td>        
+                                <lightning-combobox  class="validate" data-id={item.Id} data-value={item.Account__c} value={item.Status__c}  data-field="Status__c" variant="label-hidden" required={isGuestUser} options={siteStatusOptions} onchange={siteStatusChange} disabled={isGuestUser}></lightning-combobox>                                
+                            </td> 
+                            <td>
+                                <lightning-input type="date" class="validate" data-id={item.Id} data-value={item.Account__c} value={item.Completion_Date__c}  data-field="Completion_Date__c" variant="label-hidden" required={isGuestUser} onchange={siteStatusChange} disabled={isGuestUser}></lightning-input>
+                            </td>
+                        </tr>
+                    </template>
+                    <tr>
+                        <td><b>Site</b></td>
+                        <td><b>Equipment</b></td>
+                        <td><b>Quantity</b></td>
+                        <td><b>Serial Number</b></td>
+                        <td colspan="2"><button type="button" class="slds-button slds-button_neutral slds-float_right" onclick={addEquipment}>+Add Equipment</button>  </td>
+                    </tr>
+                    <template for:each={equipmentList} for:item="item" for:index="index">
+                        <tr key={item.Id}>
+                            <td>
+                                <lightning-combobox class="validate" type="text" data-id={index} value={item.AccountId}  data-field="AccountId" variant="label-hidden" required options={siteOptionList} onchange={equipmentChange}></lightning-combobox>
+                            </td>
+                            <td>
+                                <lightning-input class="validate" type="text" maxlength="254" data-id={index} value={item.Name}  data-field="Name" variant="label-hidden" required onchange={equipmentChange}></lightning-input>
+                            </td>
+                            <td>
+                                <lightning-input class="validate" type="number" min="1" data-id={index} value={item.Quantity}  data-field="Quantity" variant="label-hidden" required onchange={equipmentChange}></lightning-input>
+                            </td>
+                            <td>
+                                <lightning-input class="validate" type="text" maxlength="80" data-id={index} value={item.SerialNumber}  data-field="SerialNumber" variant="label-hidden" required onchange={equipmentChange}></lightning-input>
+                            </td>
+                            <td>
+                                <lightning-combobox style="min-width: 150px;max-width: 165px;" class="validate" type="text" data-id={index} value={item.Status}  data-field="Status" variant="label-hidden" required options={statusOptionsList} onchange={equipmentChange}></lightning-combobox>                                
+                            </td>
+                            <td style="text-align: right;">
+                                <lightning-button-icon data-recordid={item.Id} data-id={index} id={index} icon-name="action:delete" onclick={deleteOption} disabled={item.Id}></lightning-button-icon>
+                            </td>
+                        </tr>
+                    </template>
+                    <tr>
+                        <td style="font-weight: bold;">Service</td>
+                        <td colspan="5">
+                            <lightning-textarea disabled value={txtServiceDesc} onchange={changeAction} variant="label-hidden"></lightning-textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Other Notes</td>
+                        <td colspan="5">
+                            <lightning-textarea class="validate" value={txtOther_Notes__c} onchange={changeActionNotes} variant="label-hidden"></lightning-textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Comments</td>
+                        <td colspan="5">
+                            <lightning-textarea class="validate" value={txtComments__c} onchange={changeActionComments} variant="label-hidden"></lightning-textarea>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="width: 100%; padding-top: 10px;">
+                <button type="button" if:true={showSubmitBtn} class="slds-button slds-button_brand slds-float_right" disabled={spinner} onclick={saveAction}>Save</button> 
+            </div>
+        </div>
+        <template if:true={showJobSheetAs}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container slds-modal__container_More_Class">
+                    <!-- modal header start -->
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="closeProcessModal" onclick={closeModel}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse" size="small"></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 class="slds-text-heading_medium slds-hyphenate">Job Sheet </h2>
+                    </header>
+                    <div class="slds-modal__content slds-m-p-arround" style="min-height:450px">
+                        <template if:true={spinner}>
+                            <lightning-spinner size="small" variant="brand"></lightning-spinner>
+                        </template>
+                        <div class="slds-modal__content slds-p-around_x-small">            
+                            <table class="sldc-table">
+                                <thead>
+                                    <tr>
+                                        <th colspan="3" style="border-right:0px; background: black; color:white; font-size: 14px; font-weight: bold; text-align: center;">Vodafone PNG</th>
+                                        <th colspan="3" style="background: black; color:white; font-size: 14px; font-weight: bold; text-align: center;" >ICT Services Provisioning Form</th>
+                                    </tr>
+                                </thead>
+                                <tbody if:true={showDtl}>
+                                    <tr if:true={showDtl}>
+                                        <td style="font-weight: bold;">Job Code</td>
+                                        <td colspan="5">
+                                            <lightning-formatted-date-time value={todayDate} year="numeric" month="2-digit" day="2-digit" ></lightning-formatted-date-time>_<span class="custome_color">{personalDtl.Opportunity__r.Account.Name}</span>
+                                        </td>
+                                    </tr>
+                                    <tr if:true={showDtl}>
+                                        <td style="font-weight: bold;">Customer</td>
+                                        <td colspan="5"><span class="custome_color">{personalDtl.Opportunity__r.Account.Name}</span></td>
+                                    </tr>
+                                    <tr if:true={showDtl}>
+                                        <td style="font-weight: bold;">Account Manager</td>
+                                        <td colspan="2"><span class="custome_color">{personalDtl.Opportunity__r.Owner.FirstName} {personalDtl.Opportunity__r.Owner.LastName}</span></td>
+                                        <td colspan="3">
+                                            {personalDtl.Opportunity__r.Owner.Phone}
+                                            </br>
+                                            <a>{personalDtl.Opportunity__r.Owner.Email}</a>
+                                        </td>
+                                    </tr>
+                                    <tr if:true={showDtl}>
+                                       <td style="font-weight: bold;">Liaison</td> 
+                                       <td colspan="2">
+                                            <span class="custome_color">{personalDtl.Opportunity__r.ICT_Sales_Executive__r.FirstName} {personalDtl.Opportunity__r.ICT_Sales_Executive__r.LastName}</span>
+                                        </td>
+                                       <td colspan="3">
+                                            {personalDtl.Opportunity__r.ICT_Sales_Executive__r.Phone}
+                                            </br>
+                                            <a>{personalDtl.Opportunity__r.ICT_Sales_Executive__r.Email}</a>
+                                        </td>
+                                    </tr> 
+                                    <tr>
+                                        <td style="width: 18%; font-weight: bold; text-transform: uppercase;">Site</td>
+                                        <td style="width: 18%; font-weight: bold; text-transform: uppercase;">Site Address</td>
+                                        <td style="width: 18%; font-weight: bold; text-transform: uppercase;">Name</td>
+                                        <td style="width: 18%; font-weight: bold; text-transform: uppercase;">Phone/Email</td>
+                                        <td style="width: 15%; font-weight: bold; text-transform: uppercase;" >Status</td>
+                                        <td style="width: 13%; font-weight: bold; text-transform: uppercase;">Completion Date</td>
+                                    </tr>
+                                    <template for:each={trialDtlList} for:item="item" for:index="index">
+                                        <tr key={item.Id}>
+                                            <td ><span class="custome_color">{item.Account__r.Name}</span></td>
+                                            <td>
+                                                <p if:true={item.Account__c}>{item.Account__r.BillingStreet} {item.Account__r.BillingCity}</p>
+                                                <p if:true={item.Account__c}>{item.Account__r.BillingPostalCode} {item.Account__r.BillingState}</p>
+                                                <p if:true={item.Account__c}>{item.Account__r.BillingCountry}</p>                            
+                                            </td>
+                                            <td>
+                                                <span class="custome_color" if:true={item.Contact__c}>{item.Contact__r.FirstName} {item.Contact__r.LastName}</span>
+                                                <div if:false={item.Contact__c}>
+                                                    <label>First Name<span style="color:red">*</span></label>
+                                                    <lightning-input class="validate" type="text" data-index={index} data-id={item.Id} data-value={item.Account__c} value=""  data-field="FirstName" variant="label-hidden" required onchange={contactChange}></lightning-input>
+                                                    <label style="padding-top: 10px;">Last Name<span style="color:red">*</span></label>
+                                                    <lightning-input class="validate" type="text" data-index={index} data-id={item.Id} data-value={item.Account__c} value=""  data-field="LastName" variant="label-hidden" required onchange={contactChange}></lightning-input>
+                                                </div>                                
+                                            </td>
+                                            <td>
+                                                <p if:true={item.Contact__c}>{item.Contact__r.Phone}</p>
+                                                <p if:true={item.Contact__c}>{item.Contact__r.Email}</p>
+                                                <div if:false={item.Contact__c}>
+                                                    <label>Mobile<span style="color:red">*</span></label>
+                                                    <lightning-input class="validate" type="text" data-index={index} data-id={item.Id} data-value={item.Account__c} value=""  data-field="Phone" variant="label-hidden" required onchange={contactChange}></lightning-input>
+                                                    <label style="padding-top: 10px;">Email<span style="color:red">*</span></label>
+                                                    <lightning-input class="validate" type="email" data-index={index} data-id={item.Id} data-value={item.Account__c} value=""  data-field="Email" variant="label-hidden" required onchange={contactChange}></lightning-input>
+                                                </div>                                
+                                            </td>
+                                            <td>        
+                                                <lightning-combobox  class="validate" data-id={item.Id} data-value={item.Account__c} value={item.Status__c}  data-field="Status__c" variant="label-hidden" required={showJobSheetAs} options={siteStatusOptions} onchange={siteStatusChange} disabled={isGuestUser}></lightning-combobox>                                
+                                            </td> 
+                                            <td>
+                                                <lightning-input type="date" class="validate" data-id={item.Id} data-value={item.Account__c} value={item.Completion_Date__c}  data-field="Completion_Date__c" variant="label-hidden" required={showJobSheetAs} onchange={siteStatusChange} disabled={isGuestUser}></lightning-input>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                    <tr>
+                                        <td><b>Site</b></td>
+                                        <td><b>Equipment</b></td>
+                                        <td><b>Quantity</b></td>
+                                        <td><b>Serial Number</b></td>
+                                        <td colspan="2"><button type="button" class="slds-button slds-button_neutral slds-float_right" onclick={addEquipment}>+Add Equipment</button>  </td>
+                                    </tr>
+                                    <template for:each={equipmentList} for:item="item" for:index="index">
+                                        <tr key={item.Id}>
+                                            <td>
+                                                <lightning-combobox class="validate" type="text" data-id={index} value={item.AccountId}  data-field="AccountId" variant="label-hidden" required options={siteOptionList} onchange={equipmentChange}></lightning-combobox>
+                                            </td>
+                                            <td>
+                                                <lightning-input class="validate" type="text" maxlength="254" data-id={index} value={item.Name}  data-field="Name" variant="label-hidden" required onchange={equipmentChange}></lightning-input>
+                                            </td>
+                                            <td>
+                                                <lightning-input class="validate" type="number" min="1" data-id={index} value={item.Quantity}  data-field="Quantity" variant="label-hidden" required onchange={equipmentChange}></lightning-input>
+                                            </td>
+                                            <td>
+                                                <lightning-input class="validate" type="text" maxlength="80" data-id={index} value={item.SerialNumber}  data-field="SerialNumber" variant="label-hidden" onchange={equipmentChange}></lightning-input>
+                                            </td>
+                                            <td>
+                                                <lightning-combobox style="min-width: 150px;max-width: 165px;" class="validate" type="text" data-id={index} value={item.Status}  data-field="Status" variant="label-hidden" required options={statusOptionsList} onchange={equipmentChange}></lightning-combobox>                                
+                                            </td>
+                                            <td style="text-align: right;">
+                                                <lightning-button-icon data-recordid={item.Id} data-id={index} id={index} icon-name="action:delete" onclick={deleteOption} ></lightning-button-icon>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                    <tr>
+                                        <td style="font-weight: bold;">Service</td>
+                                        <td colspan="5">
+                                            <lightning-textarea disabled value={txtServiceDesc} onchange={changeAction} variant="label-hidden"></lightning-textarea>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold;">Other Notes</td>
+                                        <td colspan="5">
+                                            <lightning-textarea class="validate" value={txtOther_Notes__c} onchange={changeActionNotes} variant="label-hidden"></lightning-textarea>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold;">Comments</td>
+                                        <td colspan="5">
+                                            <lightning-textarea class="validate" value={txtComments__c} onchange={changeActionComments} variant="label-hidden"></lightning-textarea>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <!-- <div style="width: 100%; padding-top: 10px;">
+                                <button type="button" class="slds-button slds-button_brand slds-float_right" disabled={spinner} onclick={saveAction}>Save</button> 
+                            </div> -->
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer">              
+                        <button type="button" if:true={showSubmitBtn} class="slds-button slds-button_brand " disabled={spinner} onclick={saveAction}>Save</button>     
+                        <button type="button" class="slds-button slds-button_destructive" onclick={closeModel}>Cancel</button>                        
+                    </footer>
+                </div>
+            </section> 
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

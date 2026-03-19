@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>scheduled_Next_Billing_Cycle__c</fullName>
+    <label>scheduled Next Billing Cycle</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Monthly</fullName>
+                <default>false</default>
+                <label>Monthly</label>
+            </value>
+            <value>
+                <fullName>Annual</fullName>
+                <default>false</default>
+                <label>Annual</label>
+            </value>
+            <value>
+                <fullName>Triennial</fullName>
+                <default>false</default>
+                <label>Triennial</label>
+            </value>
+            <value>
+                <fullName>one_time</fullName>
+                <default>false</default>
+                <label>One Time</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

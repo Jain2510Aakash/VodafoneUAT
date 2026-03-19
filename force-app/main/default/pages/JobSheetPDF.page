@@ -1,0 +1,111 @@
+<apex:page standardController="Corporate_Project__c" renderAs="pdf">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            margin: 20px;
+        }
+
+        .header {
+            background-color: #E60000;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .table-container th {
+            background-color: #E60000;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+            border: 1px solid #ddd;
+        }
+
+        .table-container td {
+            background-color: #f9f9f9;
+            padding: 12px;
+            font-size: 12px;
+            border: 1px solid #ddd;
+        }
+
+        .row-header {
+            font-size: 14px;
+            font-weight: bold;
+            background-color: #E60000;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        .footer {
+            font-size: 10px;
+            text-align: center;
+            margin-top: 30px;
+            color: gray;
+        }
+    </style>
+
+    <!-- Job Sheet Header -->
+    <div class="header">IPVPN Services Provisioning Form</div>
+
+    <!-- Table Structure -->
+    <table class="table-container">
+        <tr>
+            <th>Job Code</th>
+            <td>{!Corporate_Project__c.Job_Code__c}</td>
+        </tr>
+        <tr>
+            <th>Customer</th>
+            <td>{!Corporate_Project__c.Customer_Name__c}</td>
+        </tr>
+        <tr>
+            <th>Account Manager</th>
+            <td>{!Corporate_Project__c.Account_Manager__c}</td>
+        </tr>
+        <tr>
+            <th>Liaison</th>
+            <td>{!Corporate_Project__c.ICT_Sales_Representative__c}</td>
+        </tr>
+        <tr>
+            <th>Point of Contact</th>
+            <td>{!Corporate_Project__c.Point_of_Contact__c}</td>
+        </tr>
+        <tr>
+            <th>Site (Address)</th>
+            <td>{!Corporate_Project__c.Customer_Site_Name__c}</td>
+        </tr>
+        <tr>
+            <th>Service</th>
+            <td>{!Corporate_Project__c.ICT_Service__c} - {!Corporate_Project__c.ICT_Service_Type__c}</td>
+        </tr>
+        <tr>
+            <th>Equipment</th>
+            <td>{!Corporate_Project__c.Equipment__c}</td>
+        </tr>
+        <tr>
+            <th>Other Notes</th>
+            <td>{!Corporate_Project__c.Other_Notes__c}</td>
+        </tr>
+        <tr>
+            <th>Comments</th>
+            <td>{!Corporate_Project__c.Comments__c}</td>
+        </tr>
+    </table>
+
+    <!-- Footer -->
+    <div class="footer">
+        Vodafone PNG 2025. This document is issued by Vodafone in confidence and is not to be reproduced in whole or in part without prior written permission.
+    </div>
+</apex:page>

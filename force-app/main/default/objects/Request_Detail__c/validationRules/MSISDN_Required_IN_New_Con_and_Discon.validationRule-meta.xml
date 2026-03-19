@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MSISDN_Required_IN_New_Con_and_Discon</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(OR(( RecordType.DeveloperName =&apos;Disconnection_Detail&apos;),( RecordType.DeveloperName =&apos;Connection_ICT&apos;),( RecordType.DeveloperName =&apos;New_Connection_Voice_Data&apos;)),ISBLANK( MSISDN_Lookup__c ), Connection_Completed__c )</errorConditionFormula>
+    <errorDisplayField>MSISDN_Lookup__c</errorDisplayField>
+    <errorMessage>Please fill the MSISDN.</errorMessage>
+</ValidationRule>

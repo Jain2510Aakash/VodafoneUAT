@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Text_Count__c</fullName>
+    <label>Total Text Count</label>
+    <summaryFilterItems>
+        <field>Usage__c.RE_Type__c</field>
+        <operation>equals</operation>
+        <value>TXT</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Usage__c.MSISDN__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Service_Type__c</fullName>
+    <label>Sub Service Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Service_Type__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Dedicated Internet -Microwave</fullName>
+                <default>false</default>
+                <label>Dedicated Internet -Microwave</label>
+            </value>
+            <value>
+                <fullName>Satellite Internet</fullName>
+                <default>false</default>
+                <label>Satellite Internet</label>
+            </value>
+            <value>
+                <fullName>Fiber Internet</fullName>
+                <default>false</default>
+                <label>Fiber Internet</label>
+            </value>
+            <value>
+                <fullName>Microsoft 365</fullName>
+                <default>false</default>
+                <label>Microsoft 365</label>
+            </value>
+            <value>
+                <fullName>G-Suite</fullName>
+                <default>false</default>
+                <label>G-Suite</label>
+            </value>
+            <value>
+                <fullName>Rackspace</fullName>
+                <default>false</default>
+                <label>Rackspace</label>
+            </value>
+            <value>
+                <fullName>PRI</fullName>
+                <default>false</default>
+                <label>PRI</label>
+            </value>
+            <value>
+                <fullName>SIP</fullName>
+                <default>false</default>
+                <label>SIP</label>
+            </value>
+            <value>
+                <fullName>Hot DR</fullName>
+                <default>false</default>
+                <label>Hot DR</label>
+            </value>
+            <value>
+                <fullName>Warm DR</fullName>
+                <default>false</default>
+                <label>Warm DR</label>
+            </value>
+            <value>
+                <fullName>Cold DR</fullName>
+                <default>false</default>
+                <label>Cold DR</label>
+            </value>
+            <value>
+                <fullName>Access Point Only</fullName>
+                <default>false</default>
+                <label>Access Point Only</label>
+            </value>
+            <value>
+                <fullName>Access Point + Firewall</fullName>
+                <default>false</default>
+                <label>Access Point + Firewall</label>
+            </value>
+            <value>
+                <fullName>VF POM DC</fullName>
+                <default>false</default>
+                <label>VF POM DC</label>
+            </value>
+            <value>
+                <fullName>VF LAE  DC</fullName>
+                <default>false</default>
+                <label>VF LAE  DC</label>
+            </value>
+            <value>
+                <fullName>IAAS Only</fullName>
+                <default>false</default>
+                <label>IAAS Only</label>
+            </value>
+            <value>
+                <fullName>IAAS + DR</fullName>
+                <default>false</default>
+                <label>IAAS + DR</label>
+            </value>
+            <value>
+                <fullName>Fortigate</fullName>
+                <default>false</default>
+                <label>Fortigate</label>
+            </value>
+            <value>
+                <fullName>Sophos</fullName>
+                <default>false</default>
+                <label>Sophos</label>
+            </value>
+            <value>
+                <fullName>Forcepoint</fullName>
+                <default>false</default>
+                <label>Forcepoint</label>
+            </value>
+            <value>
+                <fullName>Versa</fullName>
+                <default>false</default>
+                <label>Versa</label>
+            </value>
+            <value>
+                <fullName>Mobile Device Management</fullName>
+                <default>false</default>
+                <label>Mobile Device Management</label>
+            </value>
+            <value>
+                <fullName>Managed Firewall</fullName>
+                <default>false</default>
+                <label>Managed Firewall</label>
+            </value>
+            <value>
+                <fullName>Email Filtering</fullName>
+                <default>false</default>
+                <label>Email Filtering</label>
+            </value>
+            <value>
+                <fullName>Branch WAN</fullName>
+                <default>false</default>
+                <label>Branch WAN</label>
+            </value>
+            <value>
+                <fullName>UCaaS</fullName>
+                <default>false</default>
+                <label>UCaaS</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Managed WIFI Solutions</controllingFieldValue>
+            <valueName>Access Point Only</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Managed WIFI Solutions</controllingFieldValue>
+            <valueName>Access Point + Firewall</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dedicated Internet</controllingFieldValue>
+            <valueName>Dedicated Internet -Microwave</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dedicated Internet</controllingFieldValue>
+            <valueName>Satellite Internet</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dedicated Internet</controllingFieldValue>
+            <valueName>Fiber Internet</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Co-Location Datacenter</controllingFieldValue>
+            <valueName>VF POM DC</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Co-Location Datacenter</controllingFieldValue>
+            <valueName>VF LAE  DC</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vodafone IAAS</controllingFieldValue>
+            <valueName>IAAS Only</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vodafone IAAS</controllingFieldValue>
+            <valueName>IAAS + DR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SDWAN</controllingFieldValue>
+            <valueName>Fortigate</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SDWAN</controllingFieldValue>
+            <valueName>Sophos</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SDWAN</controllingFieldValue>
+            <valueName>Forcepoint</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SDWAN</controllingFieldValue>
+            <valueName>Versa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>WAN</controllingFieldValue>
+            <valueName>Branch WAN</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Email Hosting</controllingFieldValue>
+            <valueName>Microsoft 365</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Email Hosting</controllingFieldValue>
+            <valueName>G-Suite</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Email Hosting</controllingFieldValue>
+            <valueName>Rackspace</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disaster Recovery Services</controllingFieldValue>
+            <valueName>Hot DR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disaster Recovery Services</controllingFieldValue>
+            <valueName>Warm DR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disaster Recovery Services</controllingFieldValue>
+            <valueName>Cold DR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>General</controllingFieldValue>
+            <valueName>Mobile Device Management</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>General</controllingFieldValue>
+            <valueName>Managed Firewall</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>General</controllingFieldValue>
+            <valueName>Email Filtering</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>General</controllingFieldValue>
+            <valueName>UCaaS</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,101 @@
+<template>
+    <template if:true={spinner}>
+        <lightning-spinner size="small" variant="brand"></lightning-spinner>
+    </template>
+    <lightning-card>
+        <div class="page-content" style="padding: 0px 0px 10px 0px;">            
+            <div class="slds-text-align_right">
+                <button type="button" style="text-transform:uppercase;" class="slds-button slds-button_brand" id="submitButton" onclick={openSiteModel}>Add Site</button>
+            </div>
+        </div>
+        <div style=" width:100%;margin:0 auto; background-color: white;" class="slot-body" >
+            <table  class="sldc-table" if:true={siteAccountList}>
+                <thead>
+                    <tr style="background-color: rgb(238, 242, 243)">
+                        <th style="width: 15%;">Name</th>
+                        <th style="width: 15%;">Customer Name</th>
+                        <th style="width: 20%;">Street</th>
+                        <th style="width: 10%;">City</th>                   
+                        <th style="width: 15%;">State</th>
+                        <th style="width: 10%;">Postal Code</th>
+                        <th style="width: 15%;">Country</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={siteAccountList} for:item="item" for:index="index">
+                        <tr key={item.Id} data-key={item.Id} data-scope="row">
+                            <td>
+                                <a href="javascript:void(0);" style="color:rgb(81, 162, 239);" onclick={openDetailLayout} data-tras-id={item.Id}>{item.Name}</a>
+                             </td>
+                             <td>
+                                <a href="javascript:void(0);" style="color:rgb(81, 162, 239);" onclick={openDetailLayout} data-tras-id={item.ParentId}>{item.customerName}</a>
+                             </td>
+                             <td>
+                                {item.BillingStreet}
+                             </td>
+                             <td>
+                                {item.BillingCity}
+                             </td>
+                             <td>
+                                {item.BillingState}
+                             </td>
+                             <td>
+                                {item.BillingPostalCode}
+                             </td>
+                             <td>
+                                {item.BillingCountry}
+                             </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div> 
+    </lightning-card>
+
+    <template if:true={showSiteModel}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container slds-modal__container_More_Class">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="closeProcessModal" onclick={closeModel}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium slds-hyphenate">Add Site </h2>
+                </header>
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-m-p-arround" style="min-height:250px">
+                    <template if:true={spinner}>
+                        <lightning-spinner variant="brand" size="small" title="Processing..">
+                            <span> Please do not click back button </span>
+                        </lightning-spinner>
+                    </template>       
+                    <div class="padding_10" >
+                        <lightning-record-edit-form object-api-name="Account" record-id={trecordId}>
+                            <div class="slds-grid slds-wrap padding_10">
+                                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-1 padding_10">
+                                    <label class="slds-form-element__label"><span style="color:red">*</span>Name</label>                
+                                    <lightning-input-field required type="text" data-atr="req" variant="label-hidden"  field-name="Name" class="numberDayCmp"  onchange={nameChnage}></lightning-input-field>
+                                </div>   
+                                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-1 padding_10" >
+                                    <lightning-input-address address-label="Address" street-label="Street" city-label="City"
+                                    country-label="Country" province-label="Province" postal-code-label="PostalCode" street="" city=""
+                                    country="" province="" postal-code="" required field-level-help="Help Text for inputAddress field"
+                                    country-options={countries} province-options={states} onchange={handleAddressChange}                                
+                                    address-lookup-placeholder="Search address...">
+                                    </lightning-input-address>
+                                </div>     
+                            </div>       
+                        </lightning-record-edit-form> 
+                    </div>   
+                </div>
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer">                  
+                    <button type="button" class="slds-button slds-button_brand"  onclick={saveAction}>Save</button>  
+                    <button type="button" class="slds-button slds-button_destructive" onclick={closeModel}>Cancel</button>                        
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template> 
+</template>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Service_Category__c</fullName>
+    <label>Sub-Service Category</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Fiber and Microwave</fullName>
+                <default>false</default>
+                <label>Fiber and Microwave</label>
+            </value>
+            <value>
+                <fullName>Fiber Only</fullName>
+                <default>false</default>
+                <label>Fiber Only</label>
+            </value>
+            <value>
+                <fullName>Microwave Only - Licensed</fullName>
+                <default>false</default>
+                <label>Microwave Only - Licensed</label>
+            </value>
+            <value>
+                <fullName>Microwave Only - unlicensed</fullName>
+                <default>false</default>
+                <label>Microwave Only - unlicensed</label>
+            </value>
+            <value>
+                <fullName>O3B-Last Mile Microwave</fullName>
+                <default>false</default>
+                <label>O3B-Last Mile Microwave</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

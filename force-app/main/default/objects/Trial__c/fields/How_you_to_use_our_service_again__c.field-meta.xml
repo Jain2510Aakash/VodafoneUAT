@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>How_you_to_use_our_service_again__c</fullName>
+    <description>How likely are you to use our service again? (Select 1)</description>
+    <inlineHelpText>How likely are you to use our service again? (Select 1)</inlineHelpText>
+    <label>How you to use our service again?</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Very likely</fullName>
+                <default>false</default>
+                <label>Very likely</label>
+            </value>
+            <value>
+                <fullName>Somewhat likely</fullName>
+                <default>false</default>
+                <label>Somewhat likely</label>
+            </value>
+            <value>
+                <fullName>Neither likely nor unlikely</fullName>
+                <default>false</default>
+                <label>Neither likely nor unlikely</label>
+            </value>
+            <value>
+                <fullName>Somewhat unlikely</fullName>
+                <default>false</default>
+                <label>Somewhat unlikely</label>
+            </value>
+            <value>
+                <fullName>Very unlikely</fullName>
+                <default>false</default>
+                <label>Very unlikely</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

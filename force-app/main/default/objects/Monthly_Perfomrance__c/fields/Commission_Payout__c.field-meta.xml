@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Commission_Payout__c</fullName>
+    <formula>IF(
+    Target_Achievement__c &gt;= 1.11,
+    0.075,
+    IF(
+      Target_Achievement__c &gt;= 1.01,
+      0.05,
+      IF(
+        Target_Achievement__c &gt;= 0.90,
+        0.025,
+        0
+      )
+    )
+  )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Commission Payout %</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>OBJECT_ID</columns>
+    <columns>NAME</columns>
+    <columns>User__c</columns>
+    <columns>Team__c</columns>
+    <columns>Monthly_Budget_Target__c</columns>
+    <columns>Total_Revenue_Target_YTD__c</columns>
+    <columns>Total_Revenue_Achieved_YTD__c</columns>
+    <columns>Total_Mobile_ICT_Churn_YTD__c</columns>
+    <columns>Total_Shortfall_TD__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>FY25-FY26</value>
+    </filters>
+    <label>All</label>
+</ListView>

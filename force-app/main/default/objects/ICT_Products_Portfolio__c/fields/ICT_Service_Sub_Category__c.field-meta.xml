@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ICT_Service_Sub_Category__c</fullName>
+    <label>ICT Service Sub-Category</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Fiber</fullName>
+                <default>false</default>
+                <label>Fiber</label>
+            </value>
+            <value>
+                <fullName>Microwave</fullName>
+                <default>false</default>
+                <label>Microwave</label>
+            </value>
+            <value>
+                <fullName>Kacific</fullName>
+                <default>false</default>
+                <label>Kacific</label>
+            </value>
+            <value>
+                <fullName>O3B</fullName>
+                <default>false</default>
+                <label>O3B</label>
+            </value>
+            <value>
+                <fullName>CSP Softwares</fullName>
+                <default>false</default>
+                <label>CSP Softwares</label>
+            </value>
+            <value>
+                <fullName>CSP Subscriptions</fullName>
+                <default>false</default>
+                <label>CSP Subscriptions</label>
+            </value>
+            <value>
+                <fullName>MS Enterprise Agreement</fullName>
+                <default>false</default>
+                <label>MS Enterprise Agreement</label>
+            </value>
+            <value>
+                <fullName>VCPU(Core)</fullName>
+                <default>false</default>
+                <label>VCPU(Core)</label>
+            </value>
+            <value>
+                <fullName>RAM(GB)</fullName>
+                <default>false</default>
+                <label>RAM(GB)</label>
+            </value>
+            <value>
+                <fullName>Storage (GB)</fullName>
+                <default>false</default>
+                <label>Storage (GB)</label>
+            </value>
+            <value>
+                <fullName>Virtual Firewall</fullName>
+                <default>false</default>
+                <label>Virtual Firewall</label>
+            </value>
+            <value>
+                <fullName>Backup Storage (GB)</fullName>
+                <default>false</default>
+                <label>Backup Storage (GB)</label>
+            </value>
+            <value>
+                <fullName>Cold</fullName>
+                <default>false</default>
+                <label>Cold</label>
+            </value>
+            <value>
+                <fullName>WARM</fullName>
+                <default>false</default>
+                <label>WARM</label>
+            </value>
+            <value>
+                <fullName>Hot</fullName>
+                <default>false</default>
+                <label>Hot</label>
+            </value>
+            <value>
+                <fullName>Datacenter_Pom</fullName>
+                <default>false</default>
+                <label>Datacenter-Pom</label>
+            </value>
+            <value>
+                <fullName>Tower</fullName>
+                <default>false</default>
+                <label>Tower</label>
+            </value>
+            <value>
+                <fullName>Datacenter - Lae</fullName>
+                <default>false</default>
+                <label>Datacenter - Lae</label>
+            </value>
+            <value>
+                <fullName>Access Point - Indoor</fullName>
+                <default>false</default>
+                <label>Access Point - Indoor</label>
+            </value>
+            <value>
+                <fullName>Access Point - Outdoor</fullName>
+                <default>false</default>
+                <label>Access Point - Outdoor</label>
+            </value>
+            <value>
+                <fullName>Cloud Managed Router</fullName>
+                <default>false</default>
+                <label>Cloud Managed Router</label>
+            </value>
+            <value>
+                <fullName>Support, Configuration &amp; Maintenance</fullName>
+                <default>false</default>
+                <label>Support, Configuration &amp; Maintenance</label>
+            </value>
+            <value>
+                <fullName>Sophos</fullName>
+                <default>false</default>
+                <label>Sophos</label>
+            </value>
+            <value>
+                <fullName>Hornet Security</fullName>
+                <default>false</default>
+                <label>Hornet Security-Email Spam Filter</label>
+            </value>
+            <value>
+                <fullName>CPBX-Phone-Standard</fullName>
+                <default>false</default>
+                <label>CPBX-Phone-Standard</label>
+            </value>
+            <value>
+                <fullName>CPBX-Phone-Reception</fullName>
+                <default>false</default>
+                <label>CPBX-Phone-Reception</label>
+            </value>
+            <value>
+                <fullName>CPBX-Phone-Executive</fullName>
+                <default>false</default>
+                <label>CPBX-Phone-Executive</label>
+            </value>
+            <value>
+                <fullName>CPBX-Phone-Manager</fullName>
+                <default>false</default>
+                <label>CPBX-Phone-Manager</label>
+            </value>
+            <value>
+                <fullName>CPBX-Phone-Conference Phone</fullName>
+                <default>false</default>
+                <label>CPBX-Phone-Conference Phone</label>
+            </value>
+            <value>
+                <fullName>CPBX- SIP-5 Channel</fullName>
+                <default>false</default>
+                <label>CPBX- SIP-5 Channel</label>
+            </value>
+            <value>
+                <fullName>CPBX- SIP-10 Channel</fullName>
+                <default>false</default>
+                <label>CPBX- SIP-10 Channel</label>
+            </value>
+            <value>
+                <fullName>CPBX- SIP-15 Channel</fullName>
+                <default>false</default>
+                <label>CPBX- SIP-15 Channel</label>
+            </value>
+            <value>
+                <fullName>CPBX- SIP-20 Channel</fullName>
+                <default>false</default>
+                <label>CPBX- SIP-20 Channel</label>
+            </value>
+            <value>
+                <fullName>CPBX- SIP-25 Channel</fullName>
+                <default>false</default>
+                <label>CPBX- SIP-25 Channel</label>
+            </value>
+            <value>
+                <fullName>CPBX- SIP-30 Channel</fullName>
+                <default>false</default>
+                <label>CPBX- SIP-30 Channel</label>
+            </value>
+            <value>
+                <fullName>Onetime Charge-CPBX</fullName>
+                <default>false</default>
+                <label>Onetime Charge-CPBX</label>
+            </value>
+            <value>
+                <fullName>hPBX22</fullName>
+                <default>false</default>
+                <label>hPBX22</label>
+            </value>
+            <value>
+                <fullName>hPBX19</fullName>
+                <default>false</default>
+                <label>hPBX19</label>
+            </value>
+            <value>
+                <fullName>hPBX25</fullName>
+                <default>false</default>
+                <label>hPBX25</label>
+            </value>
+            <value>
+                <fullName>Auto Attendent/IVR</fullName>
+                <default>false</default>
+                <label>Auto Attendent/IVR</label>
+            </value>
+            <value>
+                <fullName>Hunting Group</fullName>
+                <default>false</default>
+                <label>Hunting Group</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,177 @@
+<apex:page standardController="Invoice__c" renderAs="pdf" applyBodyTag="false" applyHtmlTag="false" showHeader="false" sidebar="false" standardStylesheets="false" >
+    <html>
+    <head>
+        <style>
+            .noBorder {
+            border: none !important;
+            }
+            .fullWidht {
+                width: 100%;
+                padding-bottom: 30px;
+            }
+            .container {
+                display: inline-block;
+                flex-direction: row;
+                justify-content: space-between;
+                display: -webkit-flex;
+                -webkit-flex-direction: row;
+                -webkit-justify-content: space-between;
+            }
+            img {
+            max-width: 100%;
+            max-height:100%;
+            }
+            .text {
+            padding-left: 20px;
+            }
+
+            .sldc-table{
+                border: 1px solid rgb(221,219,218);
+                /* border-bottom: 1px solid rgb(221,219,218); */
+                border-collapse: separate ;
+                background-color: rgb(255, 255, 255);
+            }
+            .sldc-table thead th {
+                font-size:12px;
+                font-family: "Calibri" !important;
+                background-color: #c00000;
+                color: #fff;
+                font-weight: 700;
+                line-height: normal;  
+                border-right: 1px solid rgb(221,219,218);
+                padding: 8px 5px; 
+                text-transform: uppercase;
+            }
+            .sldc-table tbody td {
+                font-size: 10px;
+                font-family: "Calibri" !important;
+                border-top: 1px solid rgb(221,219,218);
+                word-break: break-all; 
+                padding: 8px 5px;  
+                border-right: 1px solid rgb(221,219,218);
+            }
+            .sldc-table tbody td:last-child {
+                border-right: 0px solid rgb(221,219,218);
+            }
+            .sldc-table thead th:last-child {
+                border-right: 0px solid rgb(221,219,218);
+            }
+           
+        </style>
+    </head>
+    <body>
+        <div class="fullWidht" style="padding-bottom: -10px;">
+            <div class="container">
+                <div style="width:50%; float:left;">
+                    <div class="container">
+                        <div class="image" style="float:left;margin-left: -15px">
+                            <img src="{!URLFOR($Resource.VFLogo)}" class="logo" style="width:161px"/>                                    
+                        </div>
+                        <div class="text" style="float:right;">
+                            Tax Invoice
+                        </div>
+                      </div>
+                </div>
+                <div style="width:50%; float:right;">
+                    <table width="100%" style="border:1px solid rgb(221,219,218);">
+                        <tr >
+                            <td rowspan="3" style="border-right:1px solid rgb(221,219,218);">
+                                <p style="margin:0px;">
+                                    Digitec Communications Limited<br />
+                                    T/A Vodafone PNG<br />
+                                    Section 38, Lot 32, Waigini Drive<br/>
+                                    Port Moresby, PNG<br/>
+                                    TIN 501168358<br/>
+                                    Phone: (675) 207 0000<br/>
+                                    Email: info@Vodafone.com.pg<br/>
+                                </p>
+                            </td>
+                            <td style="border-bottom:1px solid rgb(221,219,218);">
+                                <p style="text-align:center;margin:0px;"><u>Date</u><br/>
+                                    <apex:outputText value="{0,date,dd/MM/yyyy}"> <apex:param value="{!Invoice__c.CreatedDate}" /> </apex:outputText></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border-bottom:1px solid rgb(221,219,218);">
+                                <p style="text-align:center;margin:0px;"><u>INV Number</u><br/>
+                                    {!Invoice__c.Name}</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p style="text-align:center;margin:0px;"><u>Page</u><br/>
+                                    1</p> 
+                            </td>
+                        </tr>                        
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="fullWidht" style="margin-top: -45px; width:50%">
+            <p>
+                 <b>Customer Details</b><br/>
+                 Contact Person: {!Invoice__c.Primary_Contact__c}<br/>
+                {!Invoice__c.Opportunity__r.Account.Name}<br/> 
+                {!Invoice__c.Account_Address__c}
+            </p>
+        </div>
+        <div class="fullWidht">
+            <table width="100%" class="sldc-table" style="border-spacing: 0;" >
+                <thead>
+                    <tr style="background-color:#c00000;color:#fff;">
+                        <th style="text-align:center; ">Product</th>
+                        <th style="text-align:center;">Description</th>
+                        <th style="text-align:center;">Term Deposit Months</th>
+                        <th style="text-align:center;">Quantity</th>
+                        <th style="text-align:center;">Unit Price</th>
+                        <th style="text-align:center;border-right: 0px;">Extended Price</th>
+                    </tr>
+                </thead>
+                <tbody>                   
+                     <apex:repeat value="{!Invoice__c.Invoice_Line_Item__r}" var="item" > 
+                        <tr>
+                            <td><u>{!item.Product__r.Name}</u><br/></td>
+                            <td><u>{!item.Product__r.Category__c}</u></td>
+                           <td style="text-align:center;  "><apex:outputText value="{!FLOOR(item.Term__c)}"></apex:outputText> month(s)</td>
+                            <td><apex:outputText value="{!FLOOR(item.Quantity__c)}"></apex:outputText></td>
+                            <td>{!Invoice__c.Opportunity__r.Currency_Type__c} {!item.Unit_Price__c}</td>
+                            <td style="border-right: 0px;">{!Invoice__c.Opportunity__r.Currency_Type__c} {!item.Sub_Total__c}</td>
+                        </tr>
+                    </apex:repeat>
+                    <tr>
+                        <td colspan="4">&nbsp;</td>
+                        <td style="text-transform: uppercase; font-size: 14px;"><b>SubTotal </b></td>
+                        <td style="border-right: 0px; text-transform: uppercase; font-size: 12px;" >{!Invoice__c.Opportunity__r.Currency_Type__c} {!Invoice__c.Sub_Total__c}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4">&nbsp;</td>
+                        <td style="text-transform: uppercase; font-size: 14px;"><b>Discount</b></td>
+                        <td style="border-right: 0px; font-size: 12px;">{!Invoice__c.Opportunity__r.Currency_Type__c} {!Invoice__c.Total_Discount__c}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4">&nbsp;</td>
+                        <td style="text-transform: uppercase; font-size: 14px;"><b>GST ({!$Label.Quote_GST_Percentage}%) </b></td>
+                        <td style="border-right: 0px; font-size: 12px;">{!Invoice__c.Opportunity__r.Currency_Type__c} {!Invoice__c.Total_GST__c}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4">&nbsp;</td >
+                        <td style="text-transform: uppercase; font-size: 14px;"><b>TOTAL DUE </b></td>
+                        <td style="border-right: 0px; font-size: 14px;"><b>{!Invoice__c.Opportunity__r.Currency_Type__c} {!Invoice__c.Total_Amount__c}</b></td>
+                    </tr>                    
+                </tbody>                
+            </table>
+        </div>
+        <div class="fullWidht">
+            <p>
+                Make direct deposit payments to:<br/>
+                SWIFT CODE: BOSPPGPM<br/>
+                BSB : 088-950<br/>
+                Account Number: 7029762643<br/>
+                BSP Financial Group Limited<br/>
+                Digitec Communications Limited<br/>
+                T/A Vodafone PNG<br/>
+            </p>
+        </div>
+    </body>
+    </html>
+</apex:page>

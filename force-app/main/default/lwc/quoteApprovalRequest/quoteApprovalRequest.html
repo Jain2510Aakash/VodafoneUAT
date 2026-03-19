@@ -1,0 +1,215 @@
+<template>
+    <template if:true={spinner}>
+        <lightning-spinner size="small" variant="brand"></lightning-spinner>
+    </template>
+    <div class="mainDiv" if:true={showAllData}>
+        <div class="mainContainer">
+            <div class="box-full">
+                
+                <img src={vodalogo}></img>                
+
+            </div>
+            <div >            
+                <div class="slds-grid slds-wrap ">
+                    <div class="slds-col slds-size--1-of-1 slds-large-size--1-of-2">
+                        <table>
+                            <tr class="th">
+                                <th style="font-size: 14px;background-color: #C00000;color:white;" colspan="2" align="left">Customer Details</th>
+                            </tr>
+                            <tr>
+                                <td><b>Contact Person:</b></td>
+                                <td>{quoteObj.Contact.Name}</td>
+                            </tr>
+                            <tr>
+                                <td><b>Billing Address:</b></td>
+                                <td>{quoteObj.Contact.MailingStreet} {quoteObj.Contact.MailingCity} {quoteObj.Contact.MailingState} {quoteObj.Contact.MailingPostalCode} {quoteObj.Contact.MailingCity}</td>
+                            </tr>
+                            <tr>
+                                <td><b>Contact (Phone/Mobile):</b></td>
+                                <td>{quoteObj.Contact.Phone}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="slds-col slds-size--1-of-1 slds-large-size--1-of-2">
+                        <table>
+                            <tr class="th">
+                                <th style="font-size: 14px;background-color: #C00000;color:white;" colspan="2" align="left">Quote Details</th>
+                            </tr>
+                            <tr>
+                                <td><b>Quote No.:</b></td>
+                                <td>{quoteObj.Quote_Number__c}</td>
+                            </tr>
+                            <tr>
+                                <td><b>Date:</b></td>
+                                <!-- <td>{!''}<apex:outputText value="{0,date,dd/MM/yyyy}"> <apex:param value="{!Quote.CreatedDate}" /> </apex:outputText></td> -->
+                                <td><lightning-formatted-date-time value={quoteObj.CreatedDate}  year="numeric" month="numeric" day="numeric" time-zone="UTC" ></lightning-formatted-date-time></td>
+                            </tr>
+                            <tr>
+                                <td><b>Version No.:</b></td>
+                                <!-- <td> <apex:outputText value="{!FLOOR(Quote.Version_No__c)}"/> </td> {!Version Number} -->
+                                <td> {quoteObj.Version_No__c}</td>
+                            </tr>
+                            <tr>
+                                <td><b>Contract Term:</b></td>
+                                <td>{quoteObj.Term_Duration__c} Months</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="dotted box-full"></div>
+                <div class="box-full"  if:true={quoteObj.Service_Description__c}>
+                    <h2 class="heading heading-sub">Service Description</h2>
+                    <p >{quoteObj.Service_Description__c}</p>
+                </div>
+                <div class="box-full" >
+                    <h2 class="heading heading-sub" style="padding-bottom: 5px;">Commercial</h2>
+                    <table class="table">
+                        <thead>
+                            <tr >        
+                                <th style="width:35% ;background-color: #C00000; color:white;">Products/Services</th>
+                                <th style="width:15% ;background-color: #C00000; color:white;"> Price/Unit</th>
+                                <th style="width:10% ;background-color: #C00000; color:white;">Qty</th>
+                                <th style="width:20% ;background-color: #C00000; color:white;">Onetime/Recurring</th>
+                                <th style="width:20% ; background-color: #C00000; color:white;">Total Charge</th>
+                            </tr>
+                        </thead>                
+                            <tbody>
+                                <template for:each={quoteObj.QuoteLineItems} for:item="record" for:index="index">
+                                    <tr key={record.Id} data-key={record.Id} data-scope="row">                        
+                                        <td><b>{record.Product2.Name}</b><br>{record.Description}</td>
+                                        <td style="text-align: right;"> 
+                                            <span if:true={quoteObj.Currency_Type__c} style="padding-right: 5px;">{quoteObj.Currency_Type__c}</span>                                           
+                                            {record.Unit_Price__c}                                           
+                                        </td>
+                                        <td style="text-align: right;"><lightning-formatted-number value={record.Quantity} ></lightning-formatted-number></td>
+                                        <td style="text-align: center;">
+                                            <span if:true={record.priceTypeM}>
+                                                Monthly Recurring Charge                                            
+                                            </span>
+                                            <span if:true={record.priceTypeO}>
+                                                One Time Charge                                            
+                                            </span>
+                                        </td>
+                                        <td  style="text-align: right;">
+                                            <span >
+                                                <span style="padding-right: 5px;" if:true={quoteObj.Currency_Type__c}>{quoteObj.Currency_Type__c}</span>
+                                                {record.TotalPrice}
+                                            </span>
+                                        </td>                            
+                                    </tr>
+                                </template> 
+                            <tr>
+                                <td style="background-color: #ffffff;" colspan="2" align="right"></td>
+                                <td colspan="2" style="text-align: right;"><b>Sub Total</b></td>
+                                <td style="text-align: right;"> {quoteObj.Currency_Type__c} {quoteDetails.quoteSubTotal}</td>
+                                <!-- <td colspan="2" align="right" style="text-align: right;">
+                                    <span if:true={quoteDetails.totalMAmount}>
+                                        <span style="padding-right: 5px;" if:true={quoteObj.Currency_Type__c}>{quoteObj.Currency_Type__c}</span> 
+                                        {quoteDetails.totalMAmount}
+                                    </span> 
+                                </td>
+                                <td align="right" style="text-align: right;">
+                                    <span if:true={quoteDetails.totalOTAmount}>
+                                        <span style="padding-right: 5px;" if:true={quoteObj.Currency_Type__c}>{quoteObj.Currency_Type__c}</span> 
+                                        {quoteDetails.totalOTAmount}
+                                    </span>
+                                </td> -->
+                            </tr>
+                            <tr>
+                                <td colspan="2" align="right" style="background-color: #ffffff;"></td>
+                                <td colspan="2" style="text-align: right;" align="right"><b>Total GST</b></td>
+                                <td style="text-align: right;">{quoteObj.Currency_Type__c} {quoteObj.TotalGSTAmount__c}</td>
+                                 <!--<td align="right" style="text-align: right;">
+                                    <span if:true={quoteDetails.totalGSTMAmount}>
+                                        <span style="padding-right: 5px;" if:true={quoteObj.Currency_Type__c}>{quoteObj.Currency_Type__c}</span>                                         
+                                         {quoteDetails.totalGSTMAmount}
+                                        </span>
+                                </td>
+                                <td align="right" style="text-align: right;">
+                                    <span if:true={quoteDetails.totalGSTOTAmount}>
+                                        <span style="padding-right: 5px;" if:true={quoteObj.Currency_Type__c}>{quoteObj.Currency_Type__c}</span>                                         
+                                        {quoteDetails.totalGSTOTAmount}
+                                    </span>
+                                </td> -->
+                            </tr>
+                            <tr>
+                               <td colspan="2" align="right" style="background-color: #ffffff;"></td>
+                                <td colspan="2" style="text-align: right;"><b>Total Charges(GST Inclusive)</b></td>
+                                <td style="text-align: right;">{quoteObj.Currency_Type__c} {quoteObj.Total_Amount_GST_Inclusive__c}</td>
+                                <!--  <td align="right" style="text-align: right;">
+                                    <span if:true={quoteDetails.finalMAmount}>
+                                        <span style="padding-right: 5px;" if:true={quoteObj.Currency_Type__c}>{quoteObj.Currency_Type__c}</span>                                       
+                                        {quoteDetails.finalMAmount}
+                                    </span>
+                                </td>
+                                <td align="right" style="text-align: right;">
+                                    <span if:true={quoteDetails.finalOTAmount}>
+                                        <span style="padding-right: 5px;" if:true={quoteObj.Currency_Type__c}>{quoteObj.Currency_Type__c}</span>                                       
+                                        {quoteDetails.finalOTAmount}
+                                    </span>
+                                </td> -->
+                            </tr>
+                        </tbody>   
+                            
+                    </table>
+                    <p><i>*** Total Monthly Recurring Charge(GST Exclusive): </i>{quoteObj.Currency_Type__c} {quoteDetails.totalMAmount} </p>
+                </div>
+                 <div class="box-full" if:true={quoteObj.Notes__c}>
+                    <h2 class="heading heading-sub">Notes</h2>
+                    <p >{quoteObj.Notes__c}</p>
+                </div>
+                <div class="box-full" >
+                    <h2 class="heading heading-sub">Terms and Conditions</h2>
+                    <p>- Quote valid until  <lightning-formatted-date-time value={quoteObj.ExpirationDate}  year="numeric" month="numeric" day="numeric" time-zone="UTC" ></lightning-formatted-date-time></p>
+                    <p>- Vodafone reserves the right to re-quote should exchange rates vary by +/- 2 <span if:true={quoteObj.Exchange_Currency__c}>{quoteObj.Exchange_Currency__c}</span></p>                                      
+                    <p> <span if:true={quoteObj.Terms_and_Conditions__c}> - {quoteObj.Terms_and_Conditions__c}</span></p>                   
+                    <div class="dotted" style="margin:10px 0px;"></div>
+                
+                    <p style="margin-bottom:0px; background-color:#e2dfdf; box-shadow:0 4px 8px rgba(0, 0, 0, 0.1); border-radius: 4px; color: Dark blue;" class="centered">
+                        <b>If you have any questions, please feel free to contact : {quoteObj.Owner.FirstName} {quoteObj.Owner.LastName}</b> | MOBILE: <b>{quoteObj.Owner.Phone}</b> | <b><span  style="color:Dark blue;"> {quoteObj.Owner.Email}</span></b>.</p>
+                    <p style="margin:0px;" class="centered1"><b>Thank You for Your Business!</b></p>
+                </div>
+               <div class="box-full" >
+                
+                    <div class="logo-display">
+                        <p class="footer">This quotation is strictly confidential and is to be used exclusively by {quoteObj.Account.Name}. Under no circumstances should this quotation or information contained herein be distributed, reprinted, or reproduced in any form without the consent of Vodafone PNG</p>
+                    </div>
+                </div> 
+                <div style="margin-top: 15px; text-align: right;">
+                    <lightning-button variant="success" disabled={disableButton} label="Accept" title="Successful action" onclick={handleAccept} class="slds-m-left_x-small "></lightning-button>
+                    <lightning-button variant="destructive" disabled={disableButton} label="Reject" title="Reject action" onclick={handleReject} class="slds-m-left_x-small "></lightning-button>
+                </div>
+            </div>
+        </div> 
+    </div>
+    <template if:true={ShowModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate warning-text">
+                        Confirm Rejection!</h2>
+                </header>
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">                                    
+                    <lightning-textarea class="reason" name="quoteReasonInput" label="* Give me a reason" placeholder="type here..." ></lightning-textarea>
+                    <span if:true={isError} style="color:red;">Please fill reason</span>                                        
+                </div>
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer">
+                    <button type="button"  class="slds-button slds-button_brand" onclick={confirmRejectn}>Yes</button>
+                    <button type="button" class="slds-button slds-button_destructive" onclick={closeModal}>No</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>  
+</template>

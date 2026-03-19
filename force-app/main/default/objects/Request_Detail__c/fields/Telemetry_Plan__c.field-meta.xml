@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Telemetry_Plan__c</fullName>
+    <label>Telemetry Plan</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Blaze 1 - Westpac</fullName>
+                <default>false</default>
+                <label>Blaze 1 - Westpac</label>
+            </value>
+            <value>
+                <fullName>Blaze 5</fullName>
+                <default>false</default>
+                <label>Blaze 5</label>
+            </value>
+            <value>
+                <fullName>Telemetry 30</fullName>
+                <default>false</default>
+                <label>Telemetry 30 - 2GB_K30</label>
+            </value>
+            <value>
+                <fullName>Telemetry-500MB_200SMS</fullName>
+                <default>false</default>
+                <label>Telemetry-500MB_200SMS</label>
+            </value>
+            <value>
+                <fullName>Telemetry 16.50</fullName>
+                <default>false</default>
+                <label>Telemetry 16.50</label>
+            </value>
+            <value>
+                <fullName>Telemetry -  Excl. Data_SMS</fullName>
+                <default>false</default>
+                <label>Telemetry -  Excl. Data_SMS</label>
+            </value>
+            <value>
+                <fullName>Telemetry- Incl. Data_SMS</fullName>
+                <default>false</default>
+                <label>Telemetry- Incl. Data_SMS</label>
+            </value>
+            <value>
+                <fullName>Post Telemetry M2M_PGK 16.50_2GB</fullName>
+                <default>false</default>
+                <label>Post Telemetry M2M_PGK 16.50_2GB</label>
+            </value>
+            <value>
+                <fullName>Telemetry_M2M__PGK15_500Mb</fullName>
+                <default>false</default>
+                <label>Telemetry_M2M__PGK15_500Mb</label>
+            </value>
+            <value>
+                <fullName>Blaze 1 - China Wuyi</fullName>
+                <default>false</default>
+                <label>Blaze 1 - China Wuyi</label>
+            </value>
+            <value>
+                <fullName>Telemetry M2M_2GB_K20_PPP</fullName>
+                <default>false</default>
+                <label>Telemetry M2M_2GB_K20_PPP</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

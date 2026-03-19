@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACCOUNT_CREATED__c</fullName>
+    <inlineHelpText>Enter Date when account was/is created on CVBS by billing/Connection Team.</inlineHelpText>
+    <label>Account Created</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

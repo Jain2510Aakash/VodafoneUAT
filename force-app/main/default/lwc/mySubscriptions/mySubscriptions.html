@@ -1,0 +1,153 @@
+<template>
+    <div if:true={spinner1} >
+        <lightning-spinner variant="brand" 
+                           alternative-text="Loading..."     
+                           size="medium">
+        </lightning-spinner>
+    </div>
+    <div style="padding-bottom: 10px">
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-10">
+                <div class="slds-col slds-size_1-of-1">
+                <lightning-combobox name="pagesize" label="Page Size" value={value} options={options}
+                    onchange={handleRecordsPerPage}></lightning-combobox>
+                </div>
+            </div>
+            <div class="slds-col slds-size_3-of-10 slds-p-left_small">
+                 <div class="slds-col slds-size_1-of-1">
+                    <lightning-combobox name="Status" label="Status" value={status} options={statusOptions} onchange={handleStatus}></lightning-combobox>
+                </div>
+            </div>
+            <div class="slds-col slds-size_2-of-10 slds-p-left_small">
+                <div class="slds-col slds-size_1-of-1">
+                    <div class="slds-col">
+                        <span class="slds-form-element__label">Perpectual Software</span>
+                    </div>
+                    <div class="slds-col slds-p-top_x-small">
+                        <lightning-input type="toggle" name="term duration" label="" checked={termDuration} onchange={handleTermDuration}  message-toggle-active="" message-toggle-inactive="" ></lightning-input>
+                    </div>
+                </div>
+            </div>
+                
+            <div class="slds-col slds-size_4-of-10">
+                <div class="slds-col slds-size_1-of-1">
+                    <lightning-input label="Search" placeholder="Search here" value={searchTerm} onchange={handleSearchChange}></lightning-input>
+                </div>
+            </div>
+        </div>
+    </div>
+    <lightning-card>
+        <!-- <div  class="slds-text-align_right">
+            <lightning-input label="Search" value={searchTerm} onchange={handleSearchChange}></lightning-input>
+        </div> -->
+        
+            <div class="slds-p-around_small">
+                <div style="background-color: rgb(242, 242, 242);" class="slds-p-around_small">
+                    <table class="sldc-table" style="background-color: rgb(242, 242, 242); text-align:center;">
+                        <thead>
+                            <tr class="slds-line-height_reset" style="text-align:center;">
+                                <th style="width: 15%; text-align: left;"> Name </th>
+                                <th style="width: 10%; text-align: left;"> Account Name </th>
+                                <th style="width: 15%; text-align: left;"> Subscription Id</th>
+                                <th style="width: 6%; text-align: left;">Quantity</th>
+                                <th style="width: 7%; text-align: left;">Status</th>
+                                <th style="width: 8%; text-align: left;">Expire/Renewal Date</th>
+                                <th style="width: 10%; text-align: left;">Billing Frequency</th>
+                                <th style="width: 10%; text-align: left;">Term Duration</th>
+                                <th style="width: 10%; text-align: left;">Product Category</th>
+                                <th style="width: 9%; text-align: left;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>                         
+                            <template if:true={Subscriptions}>
+                            <template for:each={recordsToDisplay} for:item="subs" for:index="index">
+                                <tr key={subs.Id} style="padding-top: 1%; padding-bottom: 1%;">
+                                    <td>
+                                        <p style="color:red;">{subs.Name}</p>
+                                        <!-- <p> {subs.productCode}</p> -->
+                                    </td>
+                                    <td>
+                                        <p>{subs.Account__r.Name}</p>
+                                    </td>
+                                    <td>
+                                        {subs.SubscriptionId__c}
+                                    </td>
+                                    <td>
+                                        {subs.Quantity__c}
+                                    </td>
+                                    <td>
+                                        {subs.Status__c}
+                                    </td>
+                                    <td>     
+                                        <p>{subs.expiredMsg}</p>                              
+                                        <p>{subs.Expired_Date}</p>                                 
+                                    </td>
+                                    <td>
+                                        {subs.Billing_Frequency__c}
+                                    </td>
+                                    <td>
+                                        {subs.Term_Duration__c}
+                                    </td>
+                                    <td>
+                                        {subs.Category__c}
+                                    </td>
+                                    <td>
+                                        <button if:false={subs.cancelButton} class="slds-button slds-button_brand" data-id={subs.Id} title="Manage" onclick={handleManage}   disabled={subs.isManage}>Manage</button>
+                                        <button if:false={subs.cancelButton} class="slds-button slds-button_brand" style="margin-top:5px; margin-left:0px;" data-id={subs.Id} title="Schedule" onclick={handleManageRenewal} disabled={subs.isManageRenewal}> Schedule</button>
+                                        <button if:true={subs.cancelButton}  class="slds-button slds-button_brand" style="margin-top:5px; margin-left:0px;" data-id={subs.Id} title="Cancel" onclick={handleCancelSubs} disabled={subs.isCancelledBtn}> Cancel</button>
+                                    </td>
+                                </tr>
+                            </template>
+                            </template>
+                        </tbody>
+                    </table>
+                    <div if:true={spinner} class="slds-spinner_inline spinner-padding">
+                        <lightning-spinner variant="brand" 
+                                           alternative-text="Loading..."     
+                                           size="large" class="spinnerClass">
+                        </lightning-spinner>
+                    </div>  
+                </div>
+            </div>
+
+            <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread" style="padding-top: 0.5em;">
+
+                <!--PAGE NAVIGATION-->
+                <div class="slds-align_absolute-center" style="height:5rem">
+                    <lightning-button disabled={bDisableFirst} icon-name="utility:jump_to_left" label="First"
+                        class="slds-p-horizontal_x-small" alternative-text="first page" onclick={firstPage}>
+                    </lightning-button>
+
+                    <lightning-button disabled={bDisableFirst} icon-name="utility:chevronleft" label="Previous"
+                        alternative-text="Previous" onclick={previousPage}></lightning-button>
+                    &nbsp;
+                    <span class="slds-badge">Showing {pageNumber} &nbsp;of&nbsp; {totalPages} &nbsp;&nbsp;Page(s)</span>
+                    &nbsp;
+                    <lightning-button disabled={bDisableLast} icon-name="utility:chevronright" label="Next"
+                        alternative-text="Next" onclick={nextPage} class="slds-p-horizontal_x-small"
+                        icon-position="right"></lightning-button>
+
+                    <lightning-button disabled={bDisableLast} icon-name="utility:jump_to_right" label="Last"
+                        alternative-text="last page" onclick={lastPage} icon-position="right"></lightning-button>
+                </div>
+
+                <!--TOTAL RECORDS-->
+                <!-- <div class="slds-clearfix">
+                <div class="slds-float_right">
+                    <span class="slds-badge"> Total Records: {totalRecords}</span>
+                </div>
+            </div> -->
+            </div>
+        
+    </lightning-card>
+
+     <!-- modal open when click on Manage button.-->
+     <template if:true={isManage}>
+        <c-manage-subscriptions onmanagemodal={manageModal} record-id={recordId}></c-manage-subscriptions>
+    </template>
+    <!-- modal open when click on Manage button.-->
+    <template if:true={isManageRenewal}>
+        <c-manage-renewal record-id ={subsLineItemId} onmanagerenewalmodel={manageRenewalModal}></c-manage-renewal>
+    </template>
+
+</template>

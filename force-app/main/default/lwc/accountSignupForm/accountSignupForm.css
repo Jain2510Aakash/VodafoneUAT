@@ -1,0 +1,22 @@
+.textColor {
+        color:green;
+    }
+.alert-warning {
+    color: rgb(81, 79, 77);
+    background-color: rgb(232,143,128);
+    /* border-color: #f5c6cb; */
+}
+.alert-dismissible {
+    padding-right: 4rem;
+}
+.alert {
+    position: relative;
+    padding: .75rem 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: .25rem;
+}
+.fade {
+    opacity: 1;
+    transition: opacity .15s linear;
+}

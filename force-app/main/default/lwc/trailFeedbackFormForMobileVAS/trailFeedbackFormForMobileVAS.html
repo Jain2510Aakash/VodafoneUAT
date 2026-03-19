@@ -1,0 +1,237 @@
+<template>
+    <div class="mainContainer">
+        <template if:true={spinner}>
+            <lightning-spinner size="small" variant="brand"></lightning-spinner>
+        </template>
+        <div class="slds-modal__content">
+            <div class="slds-card__header slds-align-spread" style="text-align: right;">
+                <!-- Vodafone Business Logo -->
+                <img src={vodalogo} style="width:245px;"></img>   
+                <!-- Title -->
+            </div>
+
+    <div title="YOUR DETAILS">
+       <!-- Q1: Company Details -->
+            <div class="slds-p-around_medium">
+                <div class="slds-p-bottom_medium">
+                    <b>Q1: What are your company details?</b>
+                </div>
+                <table class="sldc-table">
+                    <thead>
+                        <tr>
+                            <td colspan="2" style="border-top:0px;"><b>Contact Details</b></td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;"><b>Name</b></td>
+                            <td style="width: 70%;">{name}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Role </b></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td><b>Email Address</b> </td>
+                            <td>{email}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Phone Number </b> </td>
+                            <td style="border-bottom: 0px;">{phonNumber}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" ><b>Company Details </b></td>
+                        </tr>
+                        <tr>
+                            <td><b>Name</b></td>
+                            <td>{cmpName}</td>
+                        </tr>
+                        <tr>
+                            <td><b>City/Town</b></td>
+                            <td>{city}</td>
+                        </tr>
+                        <tr>
+                            <td><b>State/Province</b></td>
+                            <td>{state}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Country</b></td>
+                            <td>{country}</td>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <!-- Start feedback form -->
+            <div class="slds-p-around_medium">
+                <h1><b> Feedback </b></h1>
+            </div>
+
+
+        <!-- Q2: Test Mobile or Data Number -->
+        <lightning-record-edit-form density="compact" object-api-name="Contact" record-id={recordId}>                            
+                <div class="slds-col slds-small-size_1-of-1 slds-p-around_medium" >
+                    <b>Q2: Please enter the test mobile or data number:<span style="color:red;"> * </span></b> 
+                    <lightning-input disabled={isDisabled} type="text" maxlength="10" label="Q2: Please enter the test mobile or data number:" 
+                    data-field="Please_enter_test_mobile_or_data_number__c" value={fields.Please_enter_test_mobile_or_data_number__c} 
+                    onchange={handleInputChange} variant="label-hidden" class="validate" required></lightning-input>
+                </div>
+
+        <div class="slds-p-around_medium">
+            <b>Q3: Please rate the following:</b><br>
+
+            <table class="sldc-table">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th style="width: 30%;border-bottom: 0px;"><b>Particular</b></th>
+                        <th  style="width: 14%;border-bottom: 0px; background-color:#c00000;color:#000; text-align: center;"><b>Very Bad</b></th>
+                        <th  style="width: 14%;border-bottom: 0px;background-color:#E7E021;color:#000; text-align: center;"><b>Bad</b></th>
+                        <th  style="width: 14%;border-bottom: 0px;background-color:#A8A8B1;color:#000; text-align: center;"><b>Good</b></th>
+                        <th  style="width: 14%;border-bottom: 0px;background-color:#4558B7;color:#000; text-align: center;"><b>Very Good</b></th>
+                        <th  style="width: 14%;border-bottom: 0px;background-color:#363D5C;color:#000; text-align: center;"><b>Excellent</b></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>Outdoor Network Coverage</b></td>
+                        <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Very Bad" name="ONC" onchange={handlerChangeONC}/></td>
+                        <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Bad" name="ONC" onchange={handlerChangeONC} /></td>
+                        <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Good" name="ONC"  onchange={handlerChangeONC} /></td>
+                        <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Very Good" name="ONC" onchange={handlerChangeONC} /></td>
+                        <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Excellent" name="ONC" onchange={handlerChangeONC} /></td>
+                    </tr>
+                    <tr>
+                        <td><b>Indoor Network Coverage</b></td>                    
+                        <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Very Bad" name="INC" onchange={handlerChangeINC} /></td>
+                        <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Bad" name="INC" onchange={handlerChangeINC} /></td>
+                        <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Good" name="INC"  onchange={handlerChangeINC} /></td>
+                        <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Very Good" name="INC" onchange={handlerChangeINC} /></td>
+                        <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Excellent" name="INC" onchange={handlerChangeINC} /></td>
+                    </tr>
+                    <tr>
+                        <td><b>Voice Quality</b></td>
+                       <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Very Bad" name="VQ" onchange={handlerChangeVQ}/></td>
+                       <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Bad" name="VQ" onchange={handlerChangeVQ}/></td>
+                       <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Good" name="VQ"  onchange={handlerChangeVQ}/></td>
+                       <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Very Good" name="VQ" onchange={handlerChangeVQ}/></td>
+                       <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Excellent" name="VQ" onchange={handlerChangeVQ}/></td>
+                    </tr>
+                    <tr>
+                        <td><b>Browsing Experience</b></td>
+                       <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Very Bad" name="BE" onchange={handlerChangeBE}/></td>
+                       <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Bad" name="BE" onchange={handlerChangeBE}/></td>
+                       <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Good" name="BE"  onchange={handlerChangeBE}/></td>
+                       <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Very Good" name="BE" onchange={handlerChangeBE}/></td>
+                       <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Excellent" name="BE" onchange={handlerChangeBE}/></td>
+                    </tr>
+                    <tr>
+                        <td><b>Data Streaming Experience</b></td>
+                       <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Very Bad" name="DSE" onchange={handlerChangeDSE}/></td>
+                       <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Bad" name="DSE" onchange={handlerChangeDSE}/></td>
+                       <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Good" name="DSE"  onchange={handlerChangeDSE}/></td>
+                       <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Very Good" name="DSE" onchange={handlerChangeDSE}/></td>
+                       <td style="text-align: center;"> <input disabled={isDisabled} type="radio"  value="Excellent" name="DSE" onchange={handlerChangeDSE}/></td>
+                    </tr>
+                </tbody>
+            </table>
+            <template if:true={errorRate}><p style="color:red">Complete this field.</p></template>
+        </div>
+
+
+        <!-- Q4: Poor Network Coverage Areas -->
+        <div class="slds-col slds-small-size_1-of-1 slds-p-around_medium" >
+                    <b>Q4: Please state the area(s) where you have experienced poor network coverage:</b> <span style="color:red;"> * </span>
+                    <lightning-textarea  disabled={isDisabled} label="Q4: Please state the area(s) where you have experienced poor network coverage:" data-field="Area_s_poor_network_coverage__c"
+                     value={fields.Area_s_poor_network_coverage__c} onchange={handleInputChange}  variant="label-hidden" class="validate" required></lightning-textarea>
+                </div>
+
+        <!-- Q5: Internet Speeds -->
+        <div class="slds-col slds-small-size_1-of-1 slds-p-around_medium">
+            <b>Q5: What were the average internet speeds you received on our network (Please select 1 or more)</b><span style="color:red;"> * </span>
+            <div class="slds-p-around_medium">
+                <lightning-checkbox-group disabled={isDisabled} name="Q5: What were the average internet speeds you received on our network (Please select 1 or more)"
+                    label="Q5: What were the average internet speeds you received on our network (Please select 1 or more)"
+                    options={speedOptions}
+                    value={selectedSpeeds}
+                    onchange={handleChangeCheckBox} 
+                    variant="label-hidden" class="validate" required>
+                </lightning-checkbox-group>
+            </div>
+        </div>
+
+        <div class="slds-col slds-small-size_1-of-1 slds-p-around_medium">
+            <b>Q6: How likely are you to use our service again? (Select 1)</b><span style="color: red;">*</span>
+        <div class="slds-p-around_medium">
+            <lightning-radio-group disabled={isDisabled} name="Q6: How likely are you to use our service again? (Select 1)"
+                label="Q6: How likely are you to use our service again? (Select 1)"
+                options={serviceAgain}
+                value={serviceAgainValue}
+                type="radio"
+                onchange={handleInputChange}
+                variant="label-hidden"
+                data-field="How_you_to_use_our_service_again__c" 
+                class="validate" required>
+            </lightning-radio-group>
+         </div>
+        </div>
+
+        <div class="slds-col slds-small-size_1-of-1 slds-p-around_medium">
+            <b>Q7: Would you recommend us to a friend or family member? (Select 1)</b><span style="color: red;">*</span>
+            <div class="slds-p-around_medium">
+                <lightning-radio-group disabled={isDisabled} name="Q7: Would you recommend us to a friend or family member? (Select 1)"
+                    label="Q7: Would you recommend us to a friend or family member? (Select 1)"
+                    options={recommend}
+                    value={recommendValue}
+                    type="radio"
+                    onchange={handleInputChange}
+                    variant="label-hidden" 
+                    data-field="recommend_us_to_a_friend_or_familymember__c" 
+                    class="validate" required>
+                </lightning-radio-group>
+            </div>
+        </div>
+
+         <!-- Q8: Overall Network Experience Rating -->
+        <div class="slds-p-around_medium">
+            <b>Q8: Rate the overall network experience while using sim card(s):</b><span style="color:red;">*</span>
+            <!-- Implement a star rating component or other UI element for Q8 here -->
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1">
+                    <div class="rate">
+                        <input type="radio" id="star5" name="rateOverallNetworkExp" value="5" onchange={handlerChangeRating} />
+                        <label for="star5" title="text">5 stars</label>
+                        <input type="radio" id="star4" name="rateOverallNetworkExp" value="4" onchange={handlerChangeRating} />
+                        <label for="star4" title="text">4 stars</label>
+                        <input type="radio" id="star3" name="rateOverallNetworkExp" value="3" onchange={handlerChangeRating} />
+                        <label for="star3" title="text">3 stars</label>
+                        <input type="radio" id="star2" name="rateOverallNetworkExp" value="2" onchange={handlerChangeRating} />
+                        <label for="star2" title="text">2 stars</label>
+                        <input type="radio" id="star1" name="rateOverallNetworkExp" value="1" onchange={handlerChangeRating} />
+                        <label for="star1" title="text">1 star</label>
+                    </div>
+                </div></br>
+            </div><template if:true={errorRating}><p style="color:red">Complete this field.</p></template><br/>
+        </div>
+
+        <!-- Q9: Additional Comments -->
+        <div class="slds-col slds-small-size_1-of-1 slds-p-around_medium" >
+                    <b>Q9: Please share any additional comments or feedback:</b><span style="color:red;"> * </span>
+                    <lightning-textarea disabled={isDisabled} label="Q9: Please share any additional comments or feedback:" data-field="Share_additional_comments_or_Feedback__c" 
+                    value={fields.Share_additional_comments_or_Feedback__c} onchange={handleInputChange}  variant="label-hidden" class="validate" required></lightning-textarea>
+        </div>
+       <div class="slds-col slds-small-size_1-of-1 slds-p-around_medium" >
+                    <b>Q10: Please tell us about the overall feedback.</b> <span style="color:red;"> * </span>
+                    <lightning-combobox  disabled={isDisabled} label="Q10: Please tell us about the overall feedback." data-field="Please_tell_us_about_the_overall_feedbac__c" value={fields.Please_tell_us_about_the_overall_feedbac__c}
+                    onchange={handleInputChange} options={feedbackOptions} variant="label-hidden" class="validate" required></lightning-combobox>
+                </div>
+
+             <div class="slds-col slds-size_1-of-1">
+                <div style="text-align: right; " class="slds-p-around_medium">
+                    <lightning-button disabled={isDisabled} variant="success" label="Submit" title="Successful action" onclick={handleSubmit} style="margin:left=50%" class="slds-m-left_x-small"></lightning-button>
+                </div>  
+
+            </div>
+            </lightning-record-edit-form>
+        </div>
+        </div>
+        
+    </div>
+</template>

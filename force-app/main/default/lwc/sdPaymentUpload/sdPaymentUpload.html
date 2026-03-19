@@ -1,0 +1,26 @@
+<template>
+    <template if:true={fileUpload}>
+        <h1>You have already complete the process</h1>
+    </template>
+    <template if:false={fileUpload}>
+        <lightning-card title="Security Deposit File upload. You can upload a maximum of 2MB file" icon-name="custom:custom14">
+            <div>
+                <div class="alert alert-warning alert-dismissible fade show" role="alert" >
+                    <strong>Note!</strong><span style="padding-left: 10px;">The file must be of type : [.jpg, .csv, .png, .doc, .pdf]</span>
+                </div>
+            </div>
+            <div class="slds-m-around_medium">
+                <lightning-input type="file" id="file" 
+                accept=".png, .jpg, jpeg, .pdf"
+                label="Attachment" onchange={openfileUpload}></lightning-input>
+                <!--<input type="file" id="fileInput">
+                <button type="button" onclick="checkFile()">Upload File</button>-->
+            </div>
+            <template if:true={fileData}>
+                <p>{fileData.filename}</p>
+            </template>
+            <lightning-button variant="brand" label="submit" title="Submit" onclick={handleClick} disabled={buttonDisable} class="slds-m-left_x-small"></lightning-button>
+        </lightning-card>
+    </template>
+    
+</template>

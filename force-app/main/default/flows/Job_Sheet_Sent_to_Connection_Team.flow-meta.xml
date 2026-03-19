@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Job_Sheet_send_to_Technical</name>
+        <label>Job Sheet send to Technical</label>
+        <locationX>675</locationX>
+        <locationY>604</locationY>
+        <actionName>Opportunity.Job_Sheet_Send_to_Technical_Team</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Success_Screen</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Opportunity.Job_Sheet_Send_to_Technical_Team</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Job_Sheet_Send_to_warehouse</name>
+        <label>Job Sheet Send to warehouse</label>
+        <locationX>216</locationX>
+        <locationY>589</locationY>
+        <actionName>Opportunity.Job_Sheet_Send_to_Warehouse_Team</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Success_Screen</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Opportunity.Job_Sheet_Send_to_Warehouse_Team</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Job_Sheet_Sent_to_connection_team</name>
+        <label>Job Sheet Sent to connection team</label>
+        <locationX>440</locationX>
+        <locationY>592</locationY>
+        <actionName>Opportunity.Job_Sheet_Send_to_Connection_Team</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Success_Screen</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Opportunity.Job_Sheet_Send_to_Connection_Team</nameSegment>
+    </actionCalls>
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <choices>
+        <name>ConnectionTeamChoice</name>
+        <choiceText>Connection Team&lt;p&gt;&lt;br&gt;&lt;/p&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Connection Team</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>TechnicalTeamChoice</name>
+        <choiceText>Technical Team</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Technical Team</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>WarehouseTeamchoice</name>
+        <choiceText>Warehouse Team</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Warehouse Team</stringValue>
+        </value>
+    </choices>
+    <decisions>
+        <name>Check_team</name>
+        <label>Check team</label>
+        <locationX>431</locationX>
+        <locationY>337</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Send_To_Connection_Team</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Select_Team</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Connection Team</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Job_Sheet_Sent_to_connection_team</targetReference>
+            </connector>
+            <label>Send To Connection Team</label>
+        </rules>
+        <rules>
+            <name>Send_To_Technical_Team</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Select_Team</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Technical Team</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Job_Sheet_send_to_Technical</targetReference>
+            </connector>
+            <label>Send To Technical Team</label>
+        </rules>
+        <rules>
+            <name>Send_To_Warehouse_Team</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Select_Team</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Warehouse Team</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Job_Sheet_Send_to_warehouse</targetReference>
+            </connector>
+            <label>Send To Warehouse Team</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>Job Sheet Sent to Connection Team {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Job Sheet Sent to Connection Team</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <screens>
+        <name>Notification_Screen</name>
+        <label>Notification Screen</label>
+        <locationX>435</locationX>
+        <locationY>191</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Check_team</targetReference>
+        </connector>
+        <fields>
+            <name>Select_Team</name>
+            <choiceReferences>ConnectionTeamChoice</choiceReferences>
+            <choiceReferences>TechnicalTeamChoice</choiceReferences>
+            <choiceReferences>WarehouseTeamchoice</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Select Team</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Send</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Success_Screen</name>
+        <label>Success Screen</label>
+        <locationX>434</locationX>
+        <locationY>772</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>successmsg</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(35, 192, 35);&quot;&gt;Mail has been successfully sent to {!Select_Team}&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>310</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Notification_Screen</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

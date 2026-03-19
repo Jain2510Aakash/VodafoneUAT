@@ -1,0 +1,104 @@
+.sldc-table{
+    border: 1px solid rgb(221,219,218);
+    /* border-bottom: 1px solid rgb(221,219,218); */
+    border-collapse: separate ;
+    background-color: rgb(255, 255, 255);
+  }
+  .sldc-table thead th {
+    background-color: rgb(250, 250, 249);
+    color: rgb(81, 79, 77);
+    font-weight: 700;
+    line-height: normal;  
+    border-right: 1px solid rgb(221,219,218);
+    border-bottom: 1px solid rgb(221,219,218);
+    padding: 8px 5px; 
+    text-transform: uppercase;
+  }
+  .mainContainer{
+    width: 80%;
+    margin: -16px auto;
+    padding:0px 20PX;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  }
+  .sldc-table td {
+    margin: auto;
+    border-top: 1px solid rgb(221,219,218);
+    word-break: break-all; 
+    padding: 8px 5px;  
+    border-right: 1px solid rgb(221,219,218);
+  }
+  .sldc-table td:last-child {
+    border-right: 0px solid rgb(221,219,218);
+  }
+p {
+    display: block;
+    margin-top: 1em;
+    margin-bottom: 1em;
+    margin-left: 10px;
+    margin-right: 20px;
+  }
+
+h {
+    margin-top: 1em;
+    margin-bottom: 1em;
+    margin-left: 10px;
+    margin-right: 20px;
+  }
+
+
+   div {
+    display: block;
+  
+  }
+
+.rate {
+    float: left;
+    height: 46px;
+    padding: 0 10px;
+}
+
+.rate:not(:checked)>input {
+    position: absolute;
+    top: -9999px;
+}
+
+.rate:not(:checked)>label {
+    float: right;
+    width: 1em;
+    overflow: hidden;
+    white-space: nowrap;
+    cursor: pointer;
+    font-size: 30px;
+    color: #ccc;
+}
+
+.rate:not(:checked)>label:before {
+    content: '★ ';
+}
+
+.rate>input:checked~label {
+    color: #ffc700;
+}
+
+.rate:not(:checked)>label:hover,
+.rate:not(:checked)>label:hover~label {
+    color: #deb217;
+}
+
+.rate>input:checked+label:hover,
+.rate>input:checked+label:hover~label,
+.rate>input:checked~label:hover,
+.rate>input:checked~label:hover~label,
+.rate>label:hover~input:checked~label {
+    color: #c59b08;
+}
+.slds-required {
+  display: none;
+}
+.input {
+  height: 10%;
+  width: 50%;
+  box-sizing: border-box;
+}

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Draft</fullName>
+                <default>true</default>
+                <label>Draft</label>
+            </value>
+            <value>
+                <fullName>Sent for Approval to HOD</fullName>
+                <default>false</default>
+                <label>Sent for Approval to HOD</label>
+            </value>
+            <value>
+                <fullName>Rejected By HOD</fullName>
+                <default>false</default>
+                <label>Rejected By HOD</label>
+            </value>
+            <value>
+                <fullName>Accepted By HOD</fullName>
+                <default>false</default>
+                <label>Accepted By HOD</label>
+            </value>
+            <value>
+                <fullName>Sent to Customer</fullName>
+                <default>false</default>
+                <label>Sent to Customer</label>
+            </value>
+            <value>
+                <fullName>Accepted By Customer</fullName>
+                <default>false</default>
+                <label>Accepted By Customer</label>
+            </value>
+            <value>
+                <fullName>Rejected By Customer</fullName>
+                <default>false</default>
+                <label>Rejected By Customer</label>
+            </value>
+            <value>
+                <fullName>Request Sent To Technical Team</fullName>
+                <default>false</default>
+                <label>Request Sent To Technical Team</label>
+            </value>
+            <value>
+                <fullName>Site Survey Report Sent to Customer</fullName>
+                <default>false</default>
+                <label>Site Survey Report Sent to Customer</label>
+            </value>
+            <value>
+                <fullName>Site Survey Report Accepted By Customer</fullName>
+                <default>false</default>
+                <label>Site Survey Report Accepted By Customer</label>
+            </value>
+            <value>
+                <fullName>Hardware Equipments Requested</fullName>
+                <default>false</default>
+                <label>Hardware Equipments Requested</label>
+            </value>
+            <value>
+                <fullName>Equipments Ready for Pickup</fullName>
+                <default>false</default>
+                <label>Equipments Ready for Pickup</label>
+            </value>
+            <value>
+                <fullName>Job Sheet Sent To Technical Team</fullName>
+                <default>false</default>
+                <label>Job Sheet Sent To Technical Team</label>
+            </value>
+            <value>
+                <fullName>Job Sheet Completed</fullName>
+                <default>false</default>
+                <label>Job Sheet Completed</label>
+            </value>
+            <value>
+                <fullName>Installation Done</fullName>
+                <default>false</default>
+                <label>Installation Done</label>
+            </value>
+            <value>
+                <fullName>Connection configured</fullName>
+                <default>false</default>
+                <label>Connection configured</label>
+            </value>
+            <value>
+                <fullName>Trial Started</fullName>
+                <default>false</default>
+                <label>Trial Started</label>
+            </value>
+            <value>
+                <fullName>Trial End</fullName>
+                <default>false</default>
+                <label>Trial End</label>
+            </value>
+            <value>
+                <fullName>Extension Requested</fullName>
+                <default>false</default>
+                <label>Extension Requested</label>
+            </value>
+            <value>
+                <fullName>Extension Denied</fullName>
+                <default>false</default>
+                <label>Extension Denied</label>
+            </value>
+            <value>
+                <fullName>Extension Granted</fullName>
+                <default>false</default>
+                <label>Extension Granted</label>
+            </value>
+            <value>
+                <fullName>Feedback Sent</fullName>
+                <default>false</default>
+                <label>Feedback Sent</label>
+            </value>
+            <value>
+                <fullName>Feedback Positive</fullName>
+                <default>false</default>
+                <label>Feedback Positive</label>
+            </value>
+            <value>
+                <fullName>Feedback Negative</fullName>
+                <default>false</default>
+                <label>Feedback Negative</label>
+            </value>
+            <value>
+                <fullName>Request Sent to connection team</fullName>
+                <default>false</default>
+                <label>Request Sent to connection team</label>
+            </value>
+            <value>
+                <fullName>Requested Sent to connection team</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Requested Sent to connection team</label>
+            </value>
+            <value>
+                <fullName>Trial Extension Requested</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Trial Extension Requested</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

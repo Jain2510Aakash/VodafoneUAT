@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Completion_p__c</fullName>
+    <formula>CASE(
+    Status__c, 
+
+    &quot;Completed&quot;, 1, 
+    &quot;Not Started&quot;,0,
+    &quot;In-Progress&quot;, 0.5, 
+    &quot;Delayed&quot;, 0.3, 
+    &quot;On Hold&quot;, 0.1, 
+    &quot;Failed&quot;, 0, 
+    &quot;Network Delay&quot;, 0.2, 
+    &quot;Escalated - Exco&quot;, 0.4, 
+    &quot;Trial - InProgress&quot;, 0.6, 
+    &quot;Completed - Not Billed&quot;, 0.9, 
+    &quot;Completed - Billed&quot;, 1, 
+0
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Completion %</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

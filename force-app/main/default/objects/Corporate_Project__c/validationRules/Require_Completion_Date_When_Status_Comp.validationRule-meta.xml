@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Completion_Date_When_Status_Comp</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    ISPICKVAL(Status__c, &quot;Completed - Not Billed&quot;),
+    ISPICKVAL(Status__c, &quot;Completed&quot;),
+    ISPICKVAL(Status__c, &quot;Completed -Billed&quot;)
+) &amp;&amp;
+ISBLANK(Actual_Completion_Date__c)</errorConditionFormula>
+    <errorDisplayField>Actual_Completion_Date__c</errorDisplayField>
+    <errorMessage>Please enter Actual Completion Date for completed status.</errorMessage>
+</ValidationRule>

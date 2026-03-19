@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Admin_and_Connection_Team_Can_Change</fullName>
+    <active>true</active>
+    <description>Admin and connection team can change after request is approved by customer</description>
+    <errorConditionFormula>AND(NOT(ISNEW()), Request__r.Approved_By_Customer__c , NOT(OR(
+$Profile.Name=&apos;System Administrator&apos;,
+$Profile.Name=&apos;Connection Team&apos;
+)) )</errorConditionFormula>
+    <errorMessage>You cannot change the record after the request has been approved by the customer.</errorMessage>
+</ValidationRule>

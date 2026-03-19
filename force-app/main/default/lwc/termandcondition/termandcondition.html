@@ -1,0 +1,18 @@
+<template>
+    <div class="slds-scoped-notification slds-scoped-notification_light slds-m-bottom_large site" role="status">
+        <template for:each={termList} for:item="list"> 
+            <div key={list.Id}>
+                <div class="slds-media">
+                    <div class="slds-media__figure">
+                        <span class="slds-icon_container slds-icon-utility-info" title="information">
+                            <lightning-icon icon-name="utility:info" alternative-text="Info!" title="Info"></lightning-icon>
+                        </span>
+                    </div>
+                    <div class="slds-media__body" style="margin-top: 5px;">
+                        <p style="font-size: 1rem">{list.Description__c}</p>
+                    </div>
+                </div>
+            </div>       
+        </template>
+    </div>
+</template>

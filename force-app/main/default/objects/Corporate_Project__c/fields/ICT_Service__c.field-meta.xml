@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ICT_Service__c</fullName>
+    <label>ICT Service</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ISP Connectivity</fullName>
+                <default>true</default>
+                <label>ISP Connectivity</label>
+            </value>
+            <value>
+                <fullName>Disaster Recovery</fullName>
+                <default>false</default>
+                <label>Disaster Recovery</label>
+            </value>
+            <value>
+                <fullName>Telephony Solution</fullName>
+                <default>false</default>
+                <label>Telephony Solution</label>
+            </value>
+            <value>
+                <fullName>Microsoft 365</fullName>
+                <default>false</default>
+                <label>Microsoft 365</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VAS_Service__c</fullName>
+    <label>VAS Service</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Call Hopping Solution</fullName>
+                <default>false</default>
+                <label>Call Hopping Solution</label>
+            </value>
+            <value>
+                <fullName>Helpline</fullName>
+                <default>false</default>
+                <label>Helpline</label>
+            </value>
+            <value>
+                <fullName>Coca Cola Peel &amp; Win</fullName>
+                <default>false</default>
+                <label>Coca Cola Peel &amp; Win</label>
+            </value>
+            <value>
+                <fullName>Connection Service Agreement/SMS Grey Routes</fullName>
+                <default>false</default>
+                <label>Connection Service Agreement/SMS Grey Routes</label>
+            </value>
+            <value>
+                <fullName>Content</fullName>
+                <default>false</default>
+                <label>Content</label>
+            </value>
+            <value>
+                <fullName>Directories Mobile Search</fullName>
+                <default>false</default>
+                <label>Directories Mobile Search</label>
+            </value>
+            <value>
+                <fullName>Marketing Campaign</fullName>
+                <default>false</default>
+                <label>Marketing Campaign</label>
+            </value>
+            <value>
+                <fullName>Memorandum of Agreement</fullName>
+                <default>false</default>
+                <label>Memorandum of Agreement</label>
+            </value>
+            <value>
+                <fullName>myFund Service</fullName>
+                <default>false</default>
+                <label>myFund Service</label>
+            </value>
+            <value>
+                <fullName>Voice Short Code</fullName>
+                <default>false</default>
+                <label>Voice Short Code</label>
+            </value>
+            <value>
+                <fullName>Web Recharge Distributor</fullName>
+                <default>false</default>
+                <label>Web Recharge Distributor</label>
+            </value>
+            <value>
+                <fullName>Toll Free Services</fullName>
+                <default>false</default>
+                <label>Toll Free Services</label>
+            </value>
+            <value>
+                <fullName>Smart Dial and USSD Service</fullName>
+                <default>false</default>
+                <label>Smart Dial and USSD Service</label>
+            </value>
+            <value>
+                <fullName>SMS Alerts</fullName>
+                <default>false</default>
+                <label>SMS Alerts</label>
+            </value>
+            <value>
+                <fullName>Revenue Sharing Agreement</fullName>
+                <default>false</default>
+                <label>Revenue Sharing Agreement</label>
+            </value>
+            <value>
+                <fullName>Mobile Application and Hosting</fullName>
+                <default>false</default>
+                <label>Mobile Application and Hosting</label>
+            </value>
+            <value>
+                <fullName>Media</fullName>
+                <default>false</default>
+                <label>Media</label>
+            </value>
+            <value>
+                <fullName>Rapid Pro Framework</fullName>
+                <default>false</default>
+                <label>Rapid Pro Framework</label>
+            </value>
+            <value>
+                <fullName>Bulk SMS</fullName>
+                <default>false</default>
+                <label>Bulk SMS</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

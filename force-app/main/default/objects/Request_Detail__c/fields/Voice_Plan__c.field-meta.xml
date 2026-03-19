@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Voice_Plan__c</fullName>
+    <label>Voice Plan</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Voice 50</fullName>
+                <default>false</default>
+                <label>Voice 50</label>
+            </value>
+            <value>
+                <fullName>Voice 75</fullName>
+                <default>false</default>
+                <label>Voice 75</label>
+            </value>
+            <value>
+                <fullName>Voice 100</fullName>
+                <default>false</default>
+                <label>Voice 100</label>
+            </value>
+            <value>
+                <fullName>Voice 150</fullName>
+                <default>false</default>
+                <label>Voice 150</label>
+            </value>
+            <value>
+                <fullName>Voice 200</fullName>
+                <default>false</default>
+                <label>Voice 200</label>
+            </value>
+            <value>
+                <fullName>Voice 300</fullName>
+                <default>false</default>
+                <label>Voice 300</label>
+            </value>
+            <value>
+                <fullName>Voice 500</fullName>
+                <default>false</default>
+                <label>Voice 500</label>
+            </value>
+            <value>
+                <fullName>Enterprise Bucket</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Enterprise Bucket</label>
+            </value>
+            <value>
+                <fullName>IN (CUG)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>IN (CUG)</label>
+            </value>
+            <value>
+                <fullName>Large Corps. Bucket</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Large Corps. Bucket</label>
+            </value>
+            <value>
+                <fullName>POST Smart Freedom</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>POST Smart Freedom</label>
+            </value>
+            <value>
+                <fullName>POST Smart Platinum</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>POST Smart Platinum</label>
+            </value>
+            <value>
+                <fullName>POST Smart Ultra</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>POST Smart Ultra</label>
+            </value>
+            <value>
+                <fullName>SME Bucket</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>SME Bucket</label>
+            </value>
+            <value>
+                <fullName>Smart 100</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Smart 100</label>
+            </value>
+            <value>
+                <fullName>Smart 1000</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Smart 1000</label>
+            </value>
+            <value>
+                <fullName>Smart 150</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Smart 150</label>
+            </value>
+            <value>
+                <fullName>Smart 200</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Smart 200</label>
+            </value>
+            <value>
+                <fullName>Smart 300</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Smart 300</label>
+            </value>
+            <value>
+                <fullName>Smart 50</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Smart 50</label>
+            </value>
+            <value>
+                <fullName>Smart 500</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Smart 500</label>
+            </value>
+            <value>
+                <fullName>Smart 75</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Smart 75</label>
+            </value>
+            <value>
+                <fullName>Smart 750</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Smart 750</label>
+            </value>
+            <value>
+                <fullName>Smart CUG</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Smart CUG</label>
+            </value>
+            <value>
+                <fullName>Tok 100</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 100</label>
+            </value>
+            <value>
+                <fullName>Tok 1000</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 1000</label>
+            </value>
+            <value>
+                <fullName>Tok 1100</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 1100</label>
+            </value>
+            <value>
+                <fullName>Tok 1200</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 1200</label>
+            </value>
+            <value>
+                <fullName>Tok 1300</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 1300</label>
+            </value>
+            <value>
+                <fullName>Tok 1400</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 1400</label>
+            </value>
+            <value>
+                <fullName>Tok 1500</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 1500</label>
+            </value>
+            <value>
+                <fullName>Tok 1600</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 1600</label>
+            </value>
+            <value>
+                <fullName>Tok 1700</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 1700</label>
+            </value>
+            <value>
+                <fullName>Tok 1800</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 1800</label>
+            </value>
+            <value>
+                <fullName>Tok 1900</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 1900</label>
+            </value>
+            <value>
+                <fullName>Tok 200</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 200</label>
+            </value>
+            <value>
+                <fullName>Tok 2000</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 2000</label>
+            </value>
+            <value>
+                <fullName>Tok 300</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 300</label>
+            </value>
+            <value>
+                <fullName>Tok 400</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 400</label>
+            </value>
+            <value>
+                <fullName>Tok 500</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 500</label>
+            </value>
+            <value>
+                <fullName>Tok 600</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 600</label>
+            </value>
+            <value>
+                <fullName>Tok 700</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 700</label>
+            </value>
+            <value>
+                <fullName>Tok 800</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 800</label>
+            </value>
+            <value>
+                <fullName>Tok 900</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tok 900</label>
+            </value>
+            <value>
+                <fullName>Toll-Free 10000</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Toll-Free 10000</label>
+            </value>
+            <value>
+                <fullName>Toll-Free 2000</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Toll-Free 2000</label>
+            </value>
+            <value>
+                <fullName>Toll-Free 20000</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Toll-Free 20000</label>
+            </value>
+            <value>
+                <fullName>Toll-Free 5000</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Toll-Free 5000</label>
+            </value>
+            <value>
+                <fullName>Toll-Free PAYG</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Toll-Free PAYG</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

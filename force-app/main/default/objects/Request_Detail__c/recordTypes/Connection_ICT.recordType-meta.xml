@@ -1,0 +1,943 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Connection_ICT</fullName>
+    <active>true</active>
+    <label>Connection ICT</label>
+    <picklistValues>
+        <picklist>BT__c</picklist>
+        <values>
+            <fullName>%240</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%2410</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%245</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Broadband_Plan__c</picklist>
+        <values>
+            <fullName>Anytime Freedom</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Anytime Large</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Anytime Lite</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Anytime Mega</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Anytime Supa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Anytime Ultra</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Red Basic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Red Lite</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Red Mega</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Red Supa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Red Ultra</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Business_talks_CUG__c</picklist>
+        <values>
+            <fullName>0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>25</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Call_Rates__c</picklist>
+        <values>
+            <fullName>1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Business Talk 0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>C</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>D</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>F</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Connection_Type__c</picklist>
+        <values>
+            <fullName>Change of Plan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Connection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Port to IN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Port to Postpay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Short Term Connection</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Connectivity_Type__c</picklist>
+        <values>
+            <fullName>Dedicated Internet -Microwave</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fiber Internet</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Satellite Internet</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Data_Plan2__c</picklist>
+        <values>
+            <fullName>Air Fibre Freedom</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Air Fibre Lite</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Air Fibre Mega</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Air Fibre Supa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Air Fibre Ultra</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data Premium</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data X10</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data X100</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data X15</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data X200</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data X25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data X50</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FREE Email IPP - %245</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FREE Email IPP- %2410</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MD1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MD10 Bonus</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MD2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MD20 Bonus</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MD5 Bonus</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobile Data 50</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobile Office</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobile Office 5</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobile Office 7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobile Office Gold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST 12GB_%2415 Mobile Data TopUp</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST 25GB_%2425 Mobile Data TopUp</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST 3GB_%245 Mobile Data TopUp</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST 50GB_%2450 Mobile Data TopUp</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST 8GB_%2410 Mobile Data TopUp</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST APN Fee</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Anytime Freedom</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Anytime Lite</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Anytime Mega</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Anytime Supa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Anytime Ultra</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Blaze 10 Plus</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Blaze Zero</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Flix 150</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Flix 200</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Flix 50</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Flixplus 100</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Flixplus 1000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Flixplus 120</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Flixplus 130</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Flixplus 200</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Flixplus 300</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Flixplus 50</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Flixplus 600</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST IPP Anytime 20</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST IPP RED Flix Lite</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST IPP Red Flix Freedom</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST IPP Red Flix Mega</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST IPP Red Flix Supa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Moblise Broadband Lite %28C%29 Default</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Moblise Broadband Mega %28C%29 Default</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Moblise Broadband Supa %28C%29 Default</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST OFFICE 100</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST OFFICE 150</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST OFFICE 200</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST OFFICE 400</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST OFFICE 60</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Office 750</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Pacific Islands Art Ltd Shared Plan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST RCM Shared Data Plan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST REDFLIX 140 BONUS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST REDFLIX 250 BONUS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST REDFLIX 350 BONUS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST REDFLIX 400 BONUS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST REDFLIX 50 BONUS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST REDFLIX 600 BONUS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Red Flix 200</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Red Flix 220</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Red Flix 280</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Red Flix 300</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Redflix 700</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Telemetry 10</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Telemetry 15</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Telemetry 25_%2425VEP_500MB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Telemetry 45</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Telemetry 55</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Telemetry 5GB_%2415</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Telemetry ATM Plan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Telemetry Mega</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Telemetry Plan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST Telemetry Supa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST VTS 50</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POST WAF Telemetry Lite</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PWC Shared plan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Post Telemetry 40</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Post Telemetry Lite</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Post Wormald Monitoring System</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Red Flix 400</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Red Flix 50 Bonus</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Red Flix Ultra</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Data_Plan__c</picklist>
+        <values>
+            <fullName>Flix Ultra</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HCCL_35GB_K50</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Handoff_Duplex_Settings__c</picklist>
+        <values>
+            <fullName>%28QinQ %2F VLAN transparency%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>100M %2F 1000 M Full duplex</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auto negotiation ON%2FOFF</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Plan_Name__c</picklist>
+        <values>
+            <fullName>Plan A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>hPBX22</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>hPBX25</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Roaming_Data__c</picklist>
+        <values>
+            <fullName>100 MB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10GB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>150 MB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1GB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20 MB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>250 MB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50 MB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>500 MB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5GB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>None</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>SMS_Plan__c</picklist>
+        <values>
+            <fullName>TXT 100</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TXT 1000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TXT 1500</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TXT 2000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TXT 250</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TXT 500</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TXT 5000</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Service_Connection_Type__c</picklist>
+        <values>
+            <fullName>Downgrades%2FTermination</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Migration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Relocation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Upgradation</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Service_Type__c</picklist>
+        <values>
+            <fullName>Cloud PBX</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Co-Location Datacenter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dedicated Internet</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disaster Recovery Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email Hosting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>General</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Managed WIFI Solutions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PRI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SDWAN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SIP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vodafone IAAS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WAN</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Smart_Plans__c</picklist>
+        <values>
+            <fullName>Smart 100</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Smart 1000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Smart 200</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Smart 300</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Smart 500</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Smart 750</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Service_Type__c</picklist>
+        <values>
+            <fullName>Access Point %2B Firewall</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Access Point Only</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Branch WAN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cold DR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dedicated Internet -Microwave</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email Filtering</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fiber Internet</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Forcepoint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fortigate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>G-Suite</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hot DR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IAAS %2B DR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IAAS Only</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Managed Firewall</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Microsoft 365</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobile Device Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PRI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rackspace</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SIP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Satellite Internet</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sophos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UCaaS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VF LAE  DC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VF POM DC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Versa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Warm DR</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Telemetry_Plan__c</picklist>
+        <values>
+            <fullName>Blaze 1 - China Wuyi</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telemetry -  Excl%2E Data_SMS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telemetry 16%2E50</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telemetry 30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telemetry M2M_2GB_K20_PPP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telemetry- Incl%2E Data_SMS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telemetry-500MB_200SMS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telemetry_M2M%5F%5FPGK15_500Mb</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>VAS_Plan__c</picklist>
+        <values>
+            <fullName>SMS Alert</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toll-Free 10000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toll-Free 2000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toll-Free 20000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toll-Free PAYG</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Voice_Plan__c</picklist>
+        <values>
+            <fullName>Voice 500</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

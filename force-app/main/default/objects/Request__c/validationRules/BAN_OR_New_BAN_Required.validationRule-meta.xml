@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BAN_OR_New_BAN_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISBLANK(BAN__c ), !New_BAN__c, RecordType.DeveloperName != &apos;Acceptance&apos;  )</errorConditionFormula>
+    <errorMessage>Please fill Ban or check new ban</errorMessage>
+</ValidationRule>

@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Group_Contract</fullName>
+    <active>true</active>
+    <description>Parent Contract record to individual customer contracts</description>
+    <label>Group Contract</label>
+    <picklistValues>
+        <picklist>Access_Fees_Discount__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Access_Fees_Waiver__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Contract_Type__c</picklist>
+        <values>
+            <fullName>AVL Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Account Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cloud PBX</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email Hosting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ICT Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IN Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IPVPN Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IaaS%2FDR%2FCo-location</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MDM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Microsoft 365</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobile Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Number Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SIP Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaaS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Satellite Internet</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VAS Contract</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Free_Phones__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Active</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Expired</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Month-on-Month Billing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renewed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Resigned</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Terminated</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>VAS_Service_Description__c</picklist>
+        <values>
+            <fullName>Bulk SMS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bulk SMS and SMS Alerts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Call Hopping Solution</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Child Helpline %28Contract%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cloud Telephony and Toll Free Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Coca Cola Peel %26 Win</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Connection Service Agreement%2FSMS Grey Routes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consumer Helpline %28contract%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Content Acquisition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Content Distribution</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Content Framework %26 Supply</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Content Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Content Product and Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Content Supply</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Content Supply %26 Media Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Content Supply and Media Platform</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Directories Mobile Search</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Domestic Violence Helpline %28Contract%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Joint Promo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MOU - Add-on services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MOU - Voting Line%2FSponsorship</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing Campaign</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Master Services Provision Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Media Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Media Platform</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Memorandum of Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Memorandum of Agreement - Add-on services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobile Application</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobile Application Support and Hosting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobile Application and Hosting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobile Telco Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobile Voting Platform</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mutual Confidentiality Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Provision of SMS Alerts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Revenue Sharing Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SMS - Smart Dial Short Code %28*287%23%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SMS Alerts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SMS Broadcast - Rapid Pro Framework</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SMS Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SMS and USSD Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Second Variation to Content Framework %26 Supply</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Social Media Services %26 SMS Connectivity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telco Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Text Promotion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toll Free</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toll Free Line</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toll Free Line - 7 Digits</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toll Free Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toll Free on Shortcode</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Variation to Content Framework %26 Supply</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Voice Short Code</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Web Recharge Distributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>myFund Service</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>VAS_Service__c</picklist>
+        <values>
+            <fullName>Bulk SMS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Call Hopping Solution</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Coca Cola Peel %26 Win</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Connection Service Agreement%2FSMS Grey Routes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Content</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Directories Mobile Search</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Helpline</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing Campaign</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Media</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Memorandum of Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobile Application and Hosting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rapid Pro Framework</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Revenue Sharing Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SMS Alerts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Smart Dial and USSD Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toll Free Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Voice Short Code</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Web Recharge Distributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>myFund Service</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>m_PAiSA_Service__c</picklist>
+        <values>
+            <fullName>B2C</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B2C%2FC2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bill Pay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>C2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>C2B %2F B2C</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>M-PAiSA Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>QR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>QR and C2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>QR%2FC2B</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

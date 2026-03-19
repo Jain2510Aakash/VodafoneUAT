@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Average_Call_Mins_V2V_V2O_Na__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISNULL( Month_Count_Voice__c ) , 0,
+IF(Month_Count_Voice__c&lt;=0, 0,
+Total_Mins_V2V_V2O_NA__c / Month_Count_Voice__c
+))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Average Call Mins (V2V+V2O+Na)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

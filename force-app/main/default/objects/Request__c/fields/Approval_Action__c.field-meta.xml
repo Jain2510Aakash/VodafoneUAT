@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approval_Action__c</fullName>
+    <label>Approval Action</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>New Connection To Vetting</fullName>
+                <default>false</default>
+                <label>New Connection To Vetting</label>
+            </value>
+            <value>
+                <fullName>Acceptance Request To Customer</fullName>
+                <default>false</default>
+                <label>Acceptance Request To Customer</label>
+            </value>
+            <value>
+                <fullName>Disconnection Request To Customer</fullName>
+                <default>false</default>
+                <label>Disconnection Request To Customer</label>
+            </value>
+            <value>
+                <fullName>Disconnection Request To Collection Team</fullName>
+                <default>false</default>
+                <label>Disconnection Request To Collection Team</label>
+            </value>
+            <value>
+                <fullName>Subsidy Drawdown Request To Contract Team</fullName>
+                <default>false</default>
+                <label>Subsidy Drawdown Request To Contract Team</label>
+            </value>
+            <value>
+                <fullName>Subsidy Drawdown Request To Warehouse Team</fullName>
+                <default>false</default>
+                <label>Subsidy Drawdown Request To Warehouse Team</label>
+            </value>
+            <value>
+                <fullName>Subsidy Drawdown Request To Customer/Contract</fullName>
+                <default>false</default>
+                <label>Subsidy Drawdown Request To Customer/Contract</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

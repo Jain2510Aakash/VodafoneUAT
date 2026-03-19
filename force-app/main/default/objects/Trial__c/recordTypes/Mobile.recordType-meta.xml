@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mobile</fullName>
+    <active>true</active>
+    <label>Mobile</label>
+    <picklistValues>
+        <picklist>Approval_Comment_Check__c</picklist>
+        <values>
+            <fullName>Requested</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Required</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Average_internet_speeds_you_received__c</picklist>
+        <values>
+            <fullName>1 to 5 Mbps</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10 to 15 Mbps</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15 to 20 Mbps</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6 to 10 Mbps</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Above 20 Mbps</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Less than 1 Mbps</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No coverage</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>How_you_to_use_our_service_again__c</picklist>
+        <values>
+            <fullName>Neither likely nor unlikely</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Somewhat likely</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Somewhat unlikely</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Very likely</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Very unlikely</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Please_tell_us_about_the_overall_feedbac__c</picklist>
+        <values>
+            <fullName>Negative</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Positive</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Rate_Browsing_Experience__c</picklist>
+        <values>
+            <fullName>Bad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Excellent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Good</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Very Bad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Very Good</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Rate_Data_Streaming_Experience__c</picklist>
+        <values>
+            <fullName>Bad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Excellent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Good</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Very Bad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Very Good</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Rate_Indoor_Network_Coverage__c</picklist>
+        <values>
+            <fullName>Bad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Excellent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Good</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Very Bad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Very Good</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Rate_Outdoor_Network_Coverage__c</picklist>
+        <values>
+            <fullName>Bad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Excellent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Good</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Very Bad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Very Good</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Rate_Voice_Quality__c</picklist>
+        <values>
+            <fullName>Bad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Excellent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Good</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Very Bad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Very Good</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Rate_overall_network_experience_Sim__c</picklist>
+        <values>
+            <fullName>1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Service_Type__c</picklist>
+        <values>
+            <fullName>ICT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobile</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VAS</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Accepted By Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Accepted By HOD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Connection configured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Draft</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Feedback Negative</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Feedback Positive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Feedback Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected By Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected By HOD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request Sent to connection team</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sent for Approval to HOD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sent to Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trial End</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trial Started</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Trial_Type__c</picklist>
+        <values>
+            <fullName>Extension</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Initial</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>recommend_us_to_a_friend_or_familymember__c</picklist>
+        <values>
+            <fullName>Maybe</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

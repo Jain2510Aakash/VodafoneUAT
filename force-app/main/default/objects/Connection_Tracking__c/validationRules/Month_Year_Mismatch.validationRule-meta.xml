@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Month_Year_Mismatch</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Month_Year__c)),
+  NOT(ISBLANK(Monthly_Performance__r.Month_YY__c)),
+  Month_Year__c &lt;&gt; Monthly_Performance__r.Month_YY__c
+)</errorConditionFormula>
+    <errorMessage>Connection Event Date does not match account Managers Monthly Performance month . Please check Month-Year of Connection tracking vs BAM Monthly Performance.</errorMessage>
+</ValidationRule>

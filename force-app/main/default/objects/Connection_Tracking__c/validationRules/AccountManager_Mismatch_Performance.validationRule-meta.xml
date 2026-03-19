@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AccountManager_Mismatch_Performance</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Account_Manager__c)),
+  NOT(ISBLANK(Monthly_Performance__r.Staff_Performance_Name__c)),
+  Account_Manager__c &lt;&gt; Monthly_Performance__r.Staff_Performance_Name__c
+)</errorConditionFormula>
+    <errorDisplayField>Monthly_Performance__c</errorDisplayField>
+    <errorMessage>Account Manager on this Connections must match Staff Performance name from Monthly Performance</errorMessage>
+</ValidationRule>

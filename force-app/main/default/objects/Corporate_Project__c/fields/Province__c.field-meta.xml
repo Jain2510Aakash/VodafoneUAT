@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Province__c</fullName>
+    <label>Province</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>National Capital District</fullName>
+                <default>true</default>
+                <label>National Capital District</label>
+            </value>
+            <value>
+                <fullName>Chimbu (Simbu)</fullName>
+                <default>false</default>
+                <label>Chimbu (Simbu)</label>
+            </value>
+            <value>
+                <fullName>Eastern Highlands</fullName>
+                <default>false</default>
+                <label>Eastern Highlands</label>
+            </value>
+            <value>
+                <fullName>Enga</fullName>
+                <default>false</default>
+                <label>Enga</label>
+            </value>
+            <value>
+                <fullName>Southern Highlands</fullName>
+                <default>false</default>
+                <label>Southern Highlands</label>
+            </value>
+            <value>
+                <fullName>Western Highlands</fullName>
+                <default>false</default>
+                <label>Western Highlands</label>
+            </value>
+            <value>
+                <fullName>Hela</fullName>
+                <default>false</default>
+                <label>Hela</label>
+            </value>
+            <value>
+                <fullName>Jiwaka</fullName>
+                <default>false</default>
+                <label>Jiwaka</label>
+            </value>
+            <value>
+                <fullName>East New Britain</fullName>
+                <default>false</default>
+                <label>East New Britain</label>
+            </value>
+            <value>
+                <fullName>Manus</fullName>
+                <default>false</default>
+                <label>Manus</label>
+            </value>
+            <value>
+                <fullName>New Ireland</fullName>
+                <default>false</default>
+                <label>New Ireland</label>
+            </value>
+            <value>
+                <fullName>Bougainville</fullName>
+                <default>false</default>
+                <label>Bougainville</label>
+            </value>
+            <value>
+                <fullName>West New Britain</fullName>
+                <default>false</default>
+                <label>West New Britain</label>
+            </value>
+            <value>
+                <fullName>East Sepik</fullName>
+                <default>false</default>
+                <label>East Sepik</label>
+            </value>
+            <value>
+                <fullName>Madang</fullName>
+                <default>false</default>
+                <label>Madang</label>
+            </value>
+            <value>
+                <fullName>Morobe</fullName>
+                <default>false</default>
+                <label>Morobe</label>
+            </value>
+            <value>
+                <fullName>Sandaun (West Sepik)</fullName>
+                <default>false</default>
+                <label>Sandaun (West Sepik)</label>
+            </value>
+            <value>
+                <fullName>Central</fullName>
+                <default>false</default>
+                <label>Central</label>
+            </value>
+            <value>
+                <fullName>Gulf</fullName>
+                <default>false</default>
+                <label>Gulf</label>
+            </value>
+            <value>
+                <fullName>Milne Bay</fullName>
+                <default>false</default>
+                <label>Milne Bay</label>
+            </value>
+            <value>
+                <fullName>Oro (Northern)</fullName>
+                <default>false</default>
+                <label>Oro (Northern)</label>
+            </value>
+            <value>
+                <fullName>Western (Fly)</fullName>
+                <default>false</default>
+                <label>Western (Fly)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

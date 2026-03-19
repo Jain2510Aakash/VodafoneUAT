@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Team__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(
+   User__r.UserRole.DeveloperName,
+  &quot;Account_Manager_Alpha_Team&quot;, &quot;Alpha_Team&quot;,
+  &quot;Team_Leaders_Alpha_Team&quot;, &quot;Alpha_Team&quot;,
+  &quot;Account_Manager_Closers&quot;, &quot;Closers&quot;,
+  &quot;Team_Leaders_Closers&quot;, &quot;Closers&quot;,
+  &quot;Account_Manager_Dream_Team&quot;, &quot;Dream_Team&quot;,
+  &quot;Team_Leaders_Dream_Team&quot;, &quot;Dream_Team&quot;,
+  &quot;ICT_Sales_Executives&quot;, &quot;ICT Sales Team&quot;,
+  &quot;&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Team</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

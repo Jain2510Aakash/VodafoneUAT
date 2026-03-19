@@ -1,0 +1,133 @@
+<template>
+
+    <div style="padding-bottom: 10px">
+        <div class="slds-grid">
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-col slds-size_1-of-6">
+                <lightning-combobox name="pagesize" label="Page Size" value={value} options={options}
+                    onchange={handleRecordsPerPage}></lightning-combobox>
+                </div>
+            </div>
+            <!-- <div class="slds-col slds-size_1-of-12">
+                
+            </div> -->
+            <div class="slds-col slds-size_1-of-2">
+                <div style="width: 80%;float: right;">
+                    <lightning-input label="Search" placeholder="Search here" value={searchTerm} onchange={handleSearchChange}></lightning-input>
+                </div>
+            </div>
+          
+        </div>
+    </div>
+
+    <lightning-card>
+        <div class="slds-p-around_small">
+            <div style="background-color: rgb(242, 242, 242);" class="slds-p-around_small">
+            
+                <table class="sldc-table"  style="background-color: rgb(242, 242, 242); text-align:center;">
+                    <thead>
+                        <tr class="slds-line-height_reset" style="text-align:center;">
+                            <th style="width: 10%; text-align: left;"> Order Id </th>
+                            <th style="width: 15%; text-align: left;"> Account Name </th>
+                            <th style="width: 15%; text-align: left;"> Date and Time</th>
+                            <!-- <th style="width: 10%; text-align: left;">Billing Frequency</th> -->
+                            <th style="width: 10%; text-align: left;">Number of Items</th>
+                            <th style="width: 8%; text-align: left;">Currency</th>
+                            <th style="width: 8%; text-align: left;">Total Price(AUD)</th>
+                            <th style="width: 8%; text-align: left;">Order Status</th>
+                            <!-- <th style="width: 10%; text-align: left;">Action</th> -->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template if:true={recordsToDisplay} for:each={recordsToDisplay} for:item="subs" for:index="index">
+                            <tr key={subs.Id} style="padding-top: 1%; padding-bottom: 1%;">
+                                <td>
+                                   <a style="color:red;" data-id={subs.Id} data-price={subs.Total_price_of_all_items__c} data-name={subs.Name} onclick={handleIdClick}>{subs.Name}</a>
+                                </td>
+                                <td>
+                                    {subs.Account__r.Name}
+                                </td>
+                                <td>
+                                    {subs.CreatedDate}
+                                </td>
+                                <!-- <td >
+                                    {subs.Billing_Frequency__c}
+                                </td> -->
+                                <td>
+                                    {subs.Number_of_Items__c}
+                                </td>
+                                <td>
+                                    <!-- {subs.currency} --> <p>AUD</p>
+                                </td>
+                                <td>
+                                    <p>$<lightning-formatted-number value={subs.Total_price_of_all_items__c}></lightning-formatted-number></p>
+                                </td>
+                                <td>
+                                    <div if:true={subs.statusCompleteFlag}>
+                                        <lightning-icon icon-name="action:approval" alternative-text="Approved" size="xx-small" style="padding:4px;" title="Approved"></lightning-icon>
+                                        &nbsp;<span>{subs.status}</span>
+                                        </div>
+                                        <div if:true={subs.statusPendingFlag}>
+                                            <lightning-icon icon-name="action:more" alternative-text="Pending" size="xx-small" style="padding:4px;" title="Pending"></lightning-icon>
+                                            &nbsp;<span>{subs.status}</span>
+                                        </div>
+                                        <div if:true={subs.statusCancelFlag}>
+                                            <lightning-icon icon-name="standard:first_non_empty" alternative-text="Cancelled" size="xx-small" style="padding:4px;" title="Cancelled"></lightning-icon>
+                                            &nbsp;<span>{subs.status}</span>
+                                        </div>
+                                </td>
+                                <!-- <td >
+                                        <lightning-button style="width: 11%;" data-id={subs.Id} variant="brand" label="Manage"
+                                            title="Destructive action" onclick={handleManage} class="slds-m-left_x-small">
+                                        </lightning-button>
+                                </td> -->
+                            </tr>
+                        </template>
+                       
+                    </tbody>
+                </table>
+                <div if:true={spinner} class="slds-spinner_inline spinner-padding">
+                    <lightning-spinner variant="brand" 
+                                       alternative-text="Loading..."     
+                                       size="medium">
+                    </lightning-spinner>
+                </div>
+            </div>
+        </div>
+
+        <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread" style="padding-top: 0.5em;">
+
+            <!--PAGE NAVIGATION-->
+            <div class="slds-align_absolute-center" style="height:5rem">
+                <lightning-button disabled={bDisableFirst} icon-name="utility:jump_to_left" label="First"
+                    class="slds-p-horizontal_x-small" alternative-text="first page" onclick={firstPage}>
+                </lightning-button>
+
+                <lightning-button disabled={bDisableFirst} icon-name="utility:chevronleft" label="Previous"
+                    alternative-text="Previous" onclick={previousPage}></lightning-button>
+                &nbsp;
+                <span class="slds-badge">Showing {pageNumber} &nbsp;of&nbsp; {totalPages} &nbsp;&nbsp;Page(s)</span>
+                &nbsp;
+                <lightning-button disabled={bDisableLast} icon-name="utility:chevronright" label="Next"
+                    alternative-text="Next" onclick={nextPage} class="slds-p-horizontal_x-small"
+                    icon-position="right"></lightning-button>
+
+                <lightning-button disabled={bDisableLast} icon-name="utility:jump_to_right" label="Last"
+                    alternative-text="last page" onclick={lastPage} icon-position="right"></lightning-button>
+            </div>
+
+            <!--TOTAL RECORDS-->
+            <!-- <div class="slds-clearfix">
+            <div class="slds-float_right">
+                <span class="slds-badge"> Total Records: {totalRecords}</span>
+            </div>
+        </div> -->
+        </div>
+    </lightning-card>
+
+    <!-- Open Order detail modal -->
+    <template if:true={openModal}>
+        <c-order-details order={orderDetail} onmodal={closeModal}></c-order-details>
+    </template>
+
+</template>

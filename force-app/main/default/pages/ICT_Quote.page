@@ -1,0 +1,363 @@
+<apex:page standardController="Quote" extensions="ICTQuoteController"  renderAs="pdf" applyBodyTag="false" applyHtmlTag="false" showHeader="false" sidebar="false" standardStylesheets="false">
+     <html>
+        <head>
+            <title>Quotation Request Form</title>
+            
+            <style>
+    @page {
+            margin-bottom: 3cm;
+             margin-top: 0cm;
+            @bottom-center {
+             content: element(footer);
+            }
+        }
+
+        div.footer {
+            display: block;
+            padding: 10px;
+            position: running(footer);
+        }
+                *{
+                box-sizing: border-box;
+                }
+        
+                body {
+                    font-size: 100%;
+                    margin: 0;
+                    padding: 0;
+                }
+
+                .mainContainer {                
+                    background-color: white;
+                    border-radius: 4px;
+                    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+                    padding:0px 10px;
+                    margin-bottom: 0cm;
+                }
+
+                .quote-header {
+                    font-size: 40px;
+                    font-family: "Calibri";
+                }
+
+                .heading {
+                    font-weight: bold;
+                }
+
+                .heading-main {
+                    font-size: 36px;
+                }
+
+                .heading-sub {
+                    font-size: 16px;
+                    color: red;
+                }
+
+                p {
+                    font-size: 13px;
+                }
+
+                .box-half {
+                    width: 35%;
+                }
+
+                .box-middle {
+                    width: 33%;
+                }
+                
+                 .line {
+                    position: relative;
+                    width: 3px; /* Adjust width as needed */
+                    height: 2px; /* Adjust thickness as needed */
+                    background-color: #C00000; /* Color of the line */
+                    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Shadow effect */
+                }
+
+                
+
+                .leftbox {
+                    float: left;
+                }
+
+                .rightbox {
+                    float: right;
+                }
+
+                .box-full {
+                    float: left;
+                    width: 100%;
+                    padding: 0px;
+                }
+
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                    border: 1px solid black;
+                }
+
+                th {
+                    font-align: right;
+                    font-size: 14px;
+                    font-weight: bold;
+                    padding: 5px;
+                    border: 1px solid White;
+                }
+
+                td {
+                    font-size: 12px;
+                    padding: 5px;
+                    border: 2px solid White;
+                    background-color: #e2dfdf;
+                }
+
+                .dotted {
+                    margin: 0 px;
+                    border-bottom: 4px solid #00004f;
+                }
+
+                h1, h2, h3, h4, h5, h6 {
+                    font-size: 16px;
+                    font-family: "Calibri";
+                    font-weight: normal;
+                }
+
+                .footer {
+                    display: block;
+                    padding: 10px;
+                }
+                
+                .centered {
+                    text-align: center;
+                    font-size: 14px;
+                }
+                
+                .centered1 {
+                    text-align: center;
+                    font-size: 18px;
+                }
+                
+            </style>
+        </head>
+        <body>
+            <div class="mainContainer">
+                <div class="box-full">
+                    
+                    
+                        <apex:image style="width:715px; margin-left: -10px; height: 105px; padding: 3px;" value="{!URLFOR($Resource.quotebanner2)}" />     
+                        
+                </div>
+            </div>
+            
+           
+            
+            <div class="box-full" style="">
+                <div class="box-half leftbox" style="width:50%">
+                    <table>
+                        <tr class="th">
+                            <th style="font-size: 14px;background-color: #474747;color:white;" colspan="2" align="left">Customer Details</th>
+                        </tr>
+                        <tr>
+                            <td><b>Customer Name:</b></td>
+                            <td>{!Quote.Opportunity.Account.Name}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Contact Person:</b></td>
+                            <td>{!Quote.Contact.Name}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Billing Address:</b></td>
+                            <td>{!Quote.Contact.MailingStreet} {!Quote.Contact.MailingCity} {!Quote.Contact.MailingState} {!Quote.Contact.MailingPostalCode} {!Quote.Contact.MailingCity}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Contact Number:</b></td>
+                            <td>{!Quote.Contact.Phone}</td>
+                        </tr>
+                        
+                    </table>
+                </div>
+                
+                <div class="box-half rightbox" style="width:50%">
+                    <table>
+                        <tr class="th">
+                            <th style="font-size: 14px;background-color: #474747;color:white;" colspan="2" align="left">Quote Details</th>
+                        </tr>
+                        <tr>
+                            <td><b>Quote No.:</b></td>
+                            <td>{!Quote.Quote_Number__c}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Date:</b></td>
+                            <td>{!''}<apex:outputText value="{0,date,dd/MM/yyyy}"> <apex:param value="{!Quote.CreatedDate}" /> </apex:outputText></td>
+                        </tr>
+                        <tr>
+                            <td><b>Version No.:</b></td>
+                            <td> <apex:outputText value="{!FLOOR(Quote.Version_No__c)}"/> </td> <!-- {!Version Number} -->
+                        </tr>
+                        <tr>
+                            <td><b>Contract Term:</b></td>
+                            <td> <apex:outputText value="{!FLOOR(Quote.Term_Duration__c)}"/> Months</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+             <div class="dotted box-full" style="margin-top:5px;"></div>
+            
+            
+            <div class="box-full" >
+                <p> 
+                  
+                        <h2 style="margin:0px" class="heading heading-sub">Service Description</h2> 
+
+               <p style="font-size:13px;"> Following our conversation, we have prepared a detailed Commercial that outlines the pricing and conditions for the product or service you have requested, along with 
+                the quantity and duration. Please review the table carefully and let us know if you have any questions or concerns. We appreciate your interest and look forward to hearing 
+                from you soon. </p>
+                
+                 </p>
+                
+               
+                <p>{!Quote.Service_Description__c}</p>
+            </div>
+            <div class="box-full" >
+                <h2 class="heading heading-sub" style="padding-bottom: 5px; margin-top:0px; padding-top:0px; color:C00000;">Commercial</h2>               
+                <table class="table">
+                    <tr class="th">
+                        <th style="width:20% ; background-color: #C00000; color:white;" colspan="2" >Products/Services</th>
+                       
+                        <th style="width:15% ;  background-color: #C00000; color:white;" class="num">Price/Unit</th>
+                        <th style="width:6% ; background-color: #C00000; color:white; text-align: center;" class="num">Qty</th>
+                        <th style="width:20% ; background-color: #C00000; color:white; text-align: center;" class="num">Onetime/Recurring</th>
+                        <th style="width:17% ; background-color: #C00000; color:white; text-align: center;" class="num">Total Charge</th>
+                    </tr>
+                    <apex:repeat value="{!qLineItemList}" var="re" >
+                        <tr class="rows">
+                            <td  colspan="2" ><b>{!re.Product2.Name}</b><br>{!re.Description}</br></td>
+                           
+                            <td class="num" style="text-align: right;">
+                                <apex:outputText rendered="{!re.Unit_Price__c!=null}" value=" ">
+                                    <apex:outputText >
+                                        {!Quote.Currency_Type__c} &nbsp; 
+                                         <apex:outputText value="{0,number,#,##0.00}">
+                                            <apex:param value="{!re.Unit_Price__c}" />
+                                            </apex:outputText>
+                                       
+                                    </apex:outputText>
+                                </apex:outputText>
+                            </td>
+                            <td class="num" style="text-align: right;">
+                                <apex:outputText value="{!FLOOR(re.Quantity)}"/>
+                            </td>
+                            
+                            
+                           <td class="rows" style="text-align: center;">
+                                <span>
+                                <apex:outputText rendered="{!re.TotalPrice > 0}" value="{!IF(re.Product2.Price_Type__c == 'Monthly', re.Product2.Price_Type__c & ' Recurring Charge', 
+                                          IF(re.Product2.Price_Type__c == 'One Time', re.Product2.Price_Type__c & ' Charge', 
+                                          IF(re.Product2.Price_Type__c == 'Annual', re.Product2.Price_Type__c & ' Recurring Charge', '')))}" /> </span> 
+                            </td>
+
+
+                            
+                            <td class="num" style="text-align: right;">
+                                <span>
+                                <apex:outputText rendered="{!re.TotalPrice > 0}" value=" ">
+                                    <apex:outputText rendered="{!If(re.Product2.Price_Type__c='Monthly', true, false)}">
+                                            {!Quote.Currency_Type__c}  &nbsp;
+                                            <apex:outputText value="{0,number,#,##0.00}">
+                                            <apex:param value="{!re.TotalPrice}" />
+                                            </apex:outputText>
+                                    </apex:outputText>
+                                 </apex:outputText>
+                                 
+                                    <apex:outputText rendered="{!re.TotalPrice > 0}" value=" ">
+                                    <apex:outputText rendered="{!If(re.Product2.Price_Type__c='One Time', true,false)}">                                  
+                                        {!Quote.Currency_Type__c}  &nbsp;
+                                        <apex:outputText value="{0,number,#,##0.00}">
+                                            <apex:param value="{!re.TotalPrice}" />
+                                            </apex:outputText>
+                                    </apex:outputText>
+                                </apex:outputText>
+                                
+                                <apex:outputText rendered="{!re.TotalPrice > 0}" value=" ">
+                                    <apex:outputText rendered="{!If(re.Product2.Price_Type__c='Annual', true,false)}">                                  
+                                        {!Quote.Currency_Type__c}  &nbsp;
+                                        <apex:outputText value="{0,number,#,##0.00}">
+                                            <apex:param value="{!re.TotalPrice}" />
+                                            </apex:outputText>
+                                    </apex:outputText>
+                                </apex:outputText>
+                                </span> 
+                            </td>
+                        </tr>
+                        
+                    </apex:repeat>
+                    
+                    <tr>
+                        <td style="background-color: #ffffff;" colspan="3" align="right"></td>
+                        <td style="font-size: 14px;" colspan="2" align="right">Sub Total </td>
+                       
+               <!--    <td align="right">
+                   <apex:outputText rendered="{!totalAmountOTC != null && totalAmountMRC != null}" value="{!Quote.Currency_Type__c} {!totalAmountOTC + totalAmountMRC}" > </apex:outputText>
+                        </td> -->
+                         <td style="font-size: 16px; font-weight: bold; " align="right"> 
+                      
+                            {!Quote.Currency_Type__c}  &nbsp;  
+                           <apex:outputText value="{0,number,#,##0.00}">
+                                            <apex:param value="{!Quote.TotalPrice}" />
+                            </apex:outputText>
+                     
+                          </td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #ffffff;" colspan="3" align="right"></td>
+                        <td style="font-size: 14px;" colspan="2" align="right"><b>Total GST(10%)</b></td>
+                 <!--     <td style="font-size: 14px; font-weight: bold; " align="right"> <b> <apex:outputText rendered="{!totalMRCGST != null && totalOTCGST != null}" value="{!Quote.Currency_Type__c} {!totalMRCGST + totalOTCGST}"></apex:outputText></b></td>-->
+                    
+                     <td style="font-size: 16px; font-weight: bold; " align="right">{!Quote.Currency_Type__c}   &nbsp;  
+                          <apex:outputText value="{0,number,#,##0.00}">
+                                            <apex:param value="{!Quote.TotalGSTAmount__c}" />
+                            </apex:outputText>
+                      </td>  
+                      
+                    </tr>
+                    <tr>
+                        <td style="background-color: #ffffff;" colspan="3" align="right"></td>
+                        <td style="font-size: 16px;" colspan="2" align="right"><b>Total Charges(GST Inclusive)</b></td>                
+                     <!--   <td style="font-size: 16px; font-weight: bold; " align="right"> <apex:outputText rendered="{!totalAmountMRCAndGST!= null && totalAmountOTCAndGST != null}" value="{!Quote.Currency_Type__c} {!totalAmountMRCAndGST + totalAmountOTCAndGST}"> </apex:outputText>-->
+                      <td style="font-size: 16px; font-weight: bold; " align="right">{!Quote.Currency_Type__c}  &nbsp;  
+                      <apex:outputText value="{0,number,#,##0.00}">
+                                            <apex:param value="{!Quote.Total_Amount_GST_Inclusive__c}" />
+                            </apex:outputText>
+                      
+                        </td>    
+                    </tr>
+                    
+                </table>
+                <p><i>*** Total Monthly Recurring Charge(GST Exclusive): </i><apex:outputText rendered="{!totalAmountMRC != null}" value="{!Quote.Currency_Type__c} {!totalAmountMRC}"></apex:outputText> </p>
+            </div>
+            
+             <div class="box-full">  
+            
+        
+           
+                <p style="margin:0px;"> <apex:outputText rendered="{!Quote.Notes__c != null}" value=" "> <h2 class="heading heading-sub" style="margin-top:0px;">Notes</h2> </apex:outputText></p>
+                <p>{!Quote.Notes__c}</p>
+            </div>
+            <div class="box-full">
+                <h2 class="heading heading-sub" style="margin-top:0px;">Terms and Conditions</h2>
+                <p style="margin-bottom:0px;">- Quote valid until {!quoteValidDate}</p>
+                <p style="margin:0px;">- Vodafone reserves the right to re-quote should exchange rates vary by +/- 2{!Quote.Exchange_Currency__c}</p>                   
+                <p style="margin:0px;"> <apex:outputText rendered="{!Quote.Terms_and_Conditions__c != null}" value="-"/> {!Quote.Terms_and_Conditions__c} </p>
+           
+            <div class="dotted box-full" style="margin-top:5px;"></div>
+            
+                <p style="margin-bottom:0px; background-color:#e2dfdf; box-shadow:0 4px 8px rgba(0, 0, 0, 0.1); border-radius: 4px; color: Dark blue;" class="centered"><b>If you have any questions, please feel free to contact : {!Quote.Owner.FirstName} {!Quote.Owner.LastName}</b> | MOBILE: <b>{!Quote.Owner.Phone}</b> | <b><span  style="color:Dark blue;"> {!Quote.Owner.Email}</span></b>.</p>
+                <p style="margin:0px; color:#C00000;" class="centered1"><b>Thank You for Your Business!</b></p>
+            </div>
+            <div class="footer" name="footer">               
+                <!--<apex:image style="width:200px; height:150px" value="{!URLFOR($Resource.Logos,'Logos/'+logoName)}" />-->
+                <p style="color: gray; font-size:13px;">This quotation is strictly confidential and is to be used exclusively by {!Quote.Account.Name}. Under no circumstances should this quotation or information contained herein be distributed, reprinted, or reproduced in any form without the consent of Vodafone PNG</p>
+            </div>
+        </body> 
+    </html>
+</apex:page>

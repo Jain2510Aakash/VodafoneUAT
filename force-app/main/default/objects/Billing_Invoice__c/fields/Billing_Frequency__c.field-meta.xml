@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Billing_Frequency__c</fullName>
+    <label>Billing Frequency</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Term_Duration__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Monthly</fullName>
+                <default>false</default>
+                <label>Monthly</label>
+            </value>
+            <value>
+                <fullName>Annual</fullName>
+                <default>false</default>
+                <label>Annual</label>
+            </value>
+            <value>
+                <fullName>Triennial</fullName>
+                <default>false</default>
+                <label>Triennial</label>
+            </value>
+            <value>
+                <fullName>one_time</fullName>
+                <default>false</default>
+                <label>One Time</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>P1M</controllingFieldValue>
+            <controllingFieldValue>P1Y</controllingFieldValue>
+            <controllingFieldValue>P3Y</controllingFieldValue>
+            <valueName>Monthly</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>P1Y</controllingFieldValue>
+            <controllingFieldValue>P3Y</controllingFieldValue>
+            <valueName>Annual</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>P3Y</controllingFieldValue>
+            <valueName>Triennial</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One Time</controllingFieldValue>
+            <valueName>one_time</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

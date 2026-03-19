@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Insight_data</fullName>
+    <fields>Total_Revenue_Achieved_YTD__c</fields>
+    <fields>ICT_MRC_Churn_YTD__c</fields>
+    <fields>ICT_MRC_Revenue_YTD__c</fields>
+    <fields>Mobile_MRC_Churn_YTD__c</fields>
+    <fields>Mobile_MRC_Revenue_YTD__c</fields>
+    <fields>Mobile_MRC_TD__c</fields>
+    <fields>ICT_MRC_TD__c</fields>
+    <fields>Total_Revenue_Target_YTD__c</fields>
+    <fields>Total_Shortfall_TD__c</fields>
+    <fields>Total_Connection_Shortfall__c</fields>
+    <label>Insight data</label>
+</CompactLayout>

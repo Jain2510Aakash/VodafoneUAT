@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Opportunity</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>(1 AND 4 AND 7) OR (2 AND 5 AND 7) OR (3 AND 5 AND 7) OR (6 AND 7)</booleanFilter>
+        <filterItems>
+            <field>Opportunity.RecordType.DeveloperName</field>
+            <operation>equals</operation>
+            <value>ICT</value>
+        </filterItems>
+        <filterItems>
+            <field>Opportunity.RecordType.DeveloperName</field>
+            <operation>equals</operation>
+            <value>VAS</value>
+        </filterItems>
+        <filterItems>
+            <field>Opportunity.RecordType.DeveloperName</field>
+            <operation>equals</operation>
+            <value>Mobile</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>New Connection - ICT</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>New Connection - Data &amp; Voice</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Acceptance, Disconnection, Subsidy Drawdown Request</value>
+        </filterItems>
+        <filterItems>
+            <field>Opportunity.AccountId</field>
+            <operation>equals</operation>
+            <valueField>$Source.Account__c</valueField>
+        </filterItems>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>Opportunity</referenceTo>
+    <relationshipLabel>Requests</relationshipLabel>
+    <relationshipName>Requests</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

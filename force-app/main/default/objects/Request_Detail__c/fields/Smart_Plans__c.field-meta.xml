@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Smart_Plans__c</fullName>
+    <label>Smart Plans</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Smart 50</fullName>
+                <default>false</default>
+                <label>Smart 50</label>
+            </value>
+            <value>
+                <fullName>Smart 75</fullName>
+                <default>false</default>
+                <label>Smart 75</label>
+            </value>
+            <value>
+                <fullName>Smart 100</fullName>
+                <default>false</default>
+                <label>Smart 100</label>
+            </value>
+            <value>
+                <fullName>Smart 200</fullName>
+                <default>false</default>
+                <label>Smart 200</label>
+            </value>
+            <value>
+                <fullName>Smart 300</fullName>
+                <default>false</default>
+                <label>Smart 300</label>
+            </value>
+            <value>
+                <fullName>Smart 500</fullName>
+                <default>false</default>
+                <label>Smart 500</label>
+            </value>
+            <value>
+                <fullName>Smart 750</fullName>
+                <default>false</default>
+                <label>Smart 750</label>
+            </value>
+            <value>
+                <fullName>Smart 1000</fullName>
+                <default>false</default>
+                <label>Smart 1000</label>
+            </value>
+            <value>
+                <fullName>Smart 150 - Digitec ICT</fullName>
+                <default>false</default>
+                <label>Smart 150 - Digitec ICT</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

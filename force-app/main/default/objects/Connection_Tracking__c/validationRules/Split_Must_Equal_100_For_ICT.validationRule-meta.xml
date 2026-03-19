@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Split_Must_Equal_100_For_ICT</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  NOT($Profile.Name = &quot;System Administrator&quot;),
+  Stream__c = &quot;ICT&quot;,
+  (Account_Manager_Split_Ratio__c + ICT_Sales_Rep_Split_Ratio__c) &lt;&gt; 1
+)</errorConditionFormula>
+    <errorDisplayField>Account_Manager_Split_Ratio__c</errorDisplayField>
+    <errorMessage>Combined split ratio for ICT must equal 100%.</errorMessage>
+</ValidationRule>

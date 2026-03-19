@@ -1,0 +1,45 @@
+<template>
+    <template if:true={spinner}>
+        <lightning-spinner size="small" variant="brand"></lightning-spinner>
+    </template>
+    <lightning-card>
+        <div class="page-content" style="padding: 0px 0px 10px 0px;">            
+            <div class="slds-text-align_right">            
+                <button type="button"  style="text-transform:uppercase;" class="slds-button slds-button_brand" id="addmodel" onclick={showJobSheetAction}>ADD EQUIPMENT</button>
+            </div>
+        </div>
+        <div style=" width:100%;margin:0 auto; background-color: white;" class="slot-body" >
+            <table  class="sldc-table" if:true={equipmentList}>
+                <thead>
+                    <tr style="background-color: rgb(238, 242, 243)">
+                        <th style="width: 25%;">Site</th>
+                        <th style="width: 25%;">Name</th>
+                        <th style="width: 8%;">Quantity</th>
+                        <th style="width: 16%;">Serial Number</th>
+                        <th style="width: 16%;">Equipment Status</th>                                           
+                        <!-- <th style="width: 12%;">Site Status</th> -->
+                        <!-- <th style="width: 14%;">Completion Date</th> -->
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={equipmentList} for:item="item" for:index="index">
+                        <tr key={item.Id} data-key={item.Id} data-scope="row">
+                            <td>{item.Account.Name}</td>
+                            <td>{item.Name}</td>
+                            <td>{item.Quantity}</td>
+                            <td>{item.SerialNumber}</td>
+                            <td>{item.Status}</td>
+                            <!-- <td>{item.Status}</td> -->
+                            <!-- <td>
+                                <lightning-formatted-date-time value={item.CreatedDate} year="numeric" month="2-digit" day="2-digit" ></lightning-formatted-date-time>         
+                            </td>  -->
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div> 
+    </lightning-card>
+    <template if:true={showJobSheet}>
+        <c-i-c-t-job-sheet-details record-id={recordId} owner-type="Account Manager" onmodal={closeModel}>  </c-i-c-t-job-sheet-details>
+    </template>
+</template>

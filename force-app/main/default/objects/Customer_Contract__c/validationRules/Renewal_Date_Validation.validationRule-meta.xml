@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Renewal_Date_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISBLANK(Renewal_Date__c),
+    ISPICKVAL(Status__c, &quot;Renewed&quot;)
+)</errorConditionFormula>
+    <errorMessage>Renewal Date must be selected when Status is Renewed</errorMessage>
+</ValidationRule>

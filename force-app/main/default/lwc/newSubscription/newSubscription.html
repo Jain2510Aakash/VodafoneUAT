@@ -1,0 +1,207 @@
+<template>
+   <!-- Modal/Popup Box LWC starts here -->
+   <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+      aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+      <div class="slds-modal__container slds-modal__container_More_Class">
+         <!-- Modal/Popup Box LWC header here -->
+         <header class="slds-modal__header">
+            <div>
+               <lightning-icon icon-name="utility:close" size="small" alternative-text="Indicates close" onclick={closeModal} class="slds-float_right"></lightning-icon>
+               <div if:true={isAddProductHeader}>
+                  <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Add Product</h2>
+               </div>
+               <div if:false={isAddProductHeader}>
+                  <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Confirm Products</h2>
+               </div>
+            </div>
+         </header>
+         <div class="slds-modal__content " style="min-height:450px">
+            <template if:true={spinner}>
+               <lightning-spinner size="small" variant="brand"></lightning-spinner>
+           </template>
+            <div style="background-color: white;" class="slds-p-bottom_large">
+               <div class={firstSection}>
+                  <div class="slds-m-horizontal_small slds-grid slds-m-top_small">
+                        <div class="slds-col slds-size_1-of-3 slds-p-top_xx-small">
+                           <p>Search</p>
+                           <lightning-input type="text" name="search" placeholder="Search for Products" onchange={handleInputChange}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-top_xx-small slds-p-left_small">
+                           <p>Category</p>
+                           <lightning-combobox name="category" value={category}  onchange={handleInputChange} options={categoryOptions}></lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_2-of-12 slds-p-top_xx-small slds-p-left_small">
+                           <p>Segment</p>
+                           <lightning-combobox name="segment" value={segment}  onchange={handleInputChange} options={segmentOptions} ><!--disabled={segmentDsbl}--></lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_2-of-12 slds-p-top_xx-small slds-p-left_small">
+                           <p>Term</p>
+                           <lightning-combobox name="term" value={term}  onchange={handleInputChange} options={termOptions}></lightning-combobox>
+                        </div>         
+                  </div>
+                  <div class="slds-m-horizontal_small slds-grid slds-m-top_small">
+                     <!-- <p>add-On</p> -->
+                     <lightning-input type="toggle" name="addOn" label="Add-On" checked={addOn} onchange={handleInputChange}  message-toggle-active="" message-toggle-inactive="" ></lightning-input> <br/>
+                  </div>
+                  <div class="slds-p-around_small">
+                     <div style="background-color: rgb(242, 242, 242);" class="slds-p-around_small">
+                        <table class="sldc-table" style="background-color: rgb(242, 242, 242); text-align:center;" if:true={showList}>
+                           <thead>
+                              <tr class="slds-line-height_reset" style="text-align:center;">
+                                 <th style="width: 20%; text-align: left;"> DESCRIPTION </th>
+                                 <th style="width: 5%; text-align: left;"> TERM </th>
+                                 <th style="width: 15%; text-align: left;"> PRICE(AUD)</th>
+                                 <th style="width: 10%; text-align: left;">MINIMUM QUANTITY</th>
+                                 <th style="width: 10%; text-align: center;">ACTION</th>
+                              </tr>
+                           </thead>
+                           <tbody style="background-color: white;">
+                              <template for:each={products} for:item="prod" for:index="index">
+                                 <tr key={prod.productId} style="padding-top: 1%; padding-bottom: 1%;">
+                                    <td>
+                                       <p style="color:red;">{prod.productName}</p>
+                                       <p> Stock Code: {prod.productCode}</p>
+                                    </td>
+                                    <td>
+                                       {prod.termDuration}
+                                    </td>
+                                    <td>
+                                       <!-- {prod.listPrice} -->
+                                       <P>$<lightning-formatted-number value={prod.unitPrice}></lightning-formatted-number>{prod.listPrice}</P>
+                                    </td>
+                                    <td>
+                                       {prod.minimum_Quantity}
+                                    </td>
+                                    <td>
+                                       <div class=" slds-m-bottom_medium" style="text-align: center;">
+
+                                          <lightning-input checked={prod.checked} type="checkbox"  name="Add Quantity" value={prod.productId}  onchange={handleAddProduct} ></lightning-input>
+                                      </div>  
+                                      <!-- <span if:true={prod.miniQtyErrorMsg}><p style="color:red">Quantity must be greater or equal minimum quantity.</p></span>   -->
+
+                                       <!-- <div style="text-align:center" class="slds-m-left_xxx-small">
+                                          <lightning-button-icon onclick={minusAction} icon-name="utility:dash"
+                                             value={index} data-id={prod.productId}></lightning-button-icon>
+                                          <button type="button" class="slds-button slds-button_neutral"
+                                             style="margin-left: 0.5rem; cursor:none">{prod.addQty}</button>
+                                          <lightning-button-icon onclick={addAction} icon-name="utility:add"
+                                             value={index} data-id={prod.productId}
+                                             style="margin-left: 0.5rem;"></lightning-button-icon>
+                                       </div> -->
+                                    </td>
+
+                                 </tr>
+                              </template>
+                           </tbody>
+                        </table>
+                        <!-- <div if:true={spinner} class="slds-spinner_inline spinner-padding">
+                           <lightning-spinner variant="brand" alternative-text="Loading..."  size="medium"></lightning-spinner>
+                       </div> -->
+                     </div>
+                  </div>
+               </div>
+               <div class={secondSection}>
+                  <div style="background-color: rgb(242, 242, 242);" class="slds-p-around_small">
+                     <table class="sldc-table" style="background-color: rgb(242, 242, 242); text-align:center;">
+                        <thead>
+                           <tr class="slds-line-height_reset">
+                              <th style="width: 24%; text-align: left;">
+                                 DESCRIPTION
+                              </th>
+                              <th style="width: 8%; text-align: left;">
+                                 TERM
+                              </th>
+                              <!-- <th style="width: 13%; text-align: left;">
+                                 CONFIRMED QTY
+                              </th> -->
+                              <th style="width: 14%; text-align: left;">
+                                 QTY
+                              </th>
+                              <th style="width: 8%; text-align: left;">
+                                 PRICE(AUD)
+                              </th>
+
+                              <th style="width: 10%; text-align: left;">
+                                 TOTAL PRICE(AUD)
+                              </th>
+                              <!-- <th style="width: 10%; text-align: left;">
+                                 STATUS
+                              </th> -->
+                              <th style="width: 15%; text-align: left;">
+                                 BILLING FREQUENCY
+                              </th>
+                              <th style="width:6%; text-align: left;">
+                                 ACTION
+                              </th>
+                           </tr>
+                        </thead>
+                        <tbody style="background-color: white;">
+                           <template for:each={prodLst} for:item="prod" for:index="index">
+                              <tr key={prod.productId} style="padding-top: 1%; padding-bottom: 1%;">
+
+                                 <td>
+                                    <p style="color:red;">{prod.productName}</p>
+                                    <p> Stock Code: {prod.productCode}</p>
+                                 </td>
+                                 <td>
+                                    {prod.termDuration}
+                                 </td>
+                                 <!-- <td>
+                                    1
+                                 </td> -->
+                                 <td>
+                                    <div class=" slds-m-bottom_medium">
+                                       <lightning-input required class="validate" variant="label-hidden" message-when-range-underflow={prod.qtyErrorMsg} type="Number" min={prod.minimum_Quantity} disabled={prod.istrail} name="quantity" value={prod.minimum_Quantity} data-id={prod.productId} onchange={handleQuantity} ></lightning-input>
+                                    </div>  
+                                    <!-- <span class={errorMsg}><p style="color:red">The minimum quantity must be 1.</p></span>   -->
+                                 
+                                 </td>
+                                 <td>
+                                    <p>$<lightning-formatted-number value={prod.unitPrice}></lightning-formatted-number>{prod.listPrice}</p>
+                                 </td>
+                                 <td>
+                                    <p>$<lightning-formatted-number value={prod.totalPrice}></lightning-formatted-number></p>
+                                 </td>
+                                 <!-- <td>
+                                    {prod.status}
+                                 </td> -->
+                                 <td>
+                                    <div class=" slds-m-bottom_medium">
+                                       <!-- <lightning-combobox name="billingCycle" disabled={prod.istrail} value={prod.billingFrq} data-id={prod.productId} onchange={handleBillingCycle} options={prod.billingOptions}></lightning-combobox> -->
+                                       <lightning-combobox name="billingCycle" disabled value={prod.billingFrq} data-id={prod.productId} onchange={handleBillingCycle} options={prod.billingOptions}></lightning-combobox>
+                                    </div>
+                                 </td>
+
+                                 <td>
+                                    <div class="slds-m-left_xxx-small">
+                                       <lightning-button-icon icon-name="utility:delete" data-id={prod.productId} alternative-text="Delete" class="slds-m-left_xx-small" onclick={deleterecord} title="Delete"></lightning-button-icon>
+                                    </div>
+                                 </td>
+                              </tr>
+                           </template>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <!-- Modal/Popup Box LWC footer starts here -->
+         <div if:true={isHeader}>
+            <footer class="slds-modal__footer">
+               <!-- <button class="slds-button slds-button_brand" title="Prev" disabled>Prev</button> -->
+               <button class="slds-button slds-button_brand" onclick={handleNext} title="Next" disabled={isNextDisbl}>Next</button>
+               <button class="slds-button slds-button_neutral" onclick={closeModal} title="Cancel">Cancel</button>
+            </footer>
+         </div>
+         <div if:false={isHeader}>
+            <footer class="slds-modal__footer">
+               <button class="slds-button slds-button_brand" onclick={handlePrevious} title="Prev">Prev</button>
+               <button class="slds-button slds-button_neutral" onclick={confirmOrder} disabled={confirmBtnDisble} title="Confirm Order">Confirm
+                  Order</button>
+            </footer>
+         </div>
+      </div>
+   </section>
+   <div class="slds-backdrop slds-backdrop_open"></div>
+
+</template>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_ICT_Sales_Rep_For_Mobile</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  Stream__c = &quot;Mobile&quot;,
+  NOT(ISBLANK(Monthly_Performance_ICTSalesRep__c))
+)</errorConditionFormula>
+    <errorDisplayField>Monthly_Performance_ICTSalesRep__c</errorDisplayField>
+    <errorMessage>ICT Sales Rep cannot be selected when Stream is Mobile.</errorMessage>
+</ValidationRule>

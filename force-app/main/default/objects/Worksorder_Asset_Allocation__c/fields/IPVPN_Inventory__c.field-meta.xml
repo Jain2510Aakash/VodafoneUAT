@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IPVPN_Inventory__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>IPVPN Inventory</label>
+    <referenceTo>IPVPN_Inventory__c</referenceTo>
+    <relationshipLabel>Worksorder Asset Allocations</relationshipLabel>
+    <relationshipName>Worksorder_Asset_Allocations</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

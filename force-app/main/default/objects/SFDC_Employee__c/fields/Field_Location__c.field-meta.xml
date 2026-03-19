@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Field_Location__c</fullName>
+    <label>Field Location</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Port Moresby(HQ)</fullName>
+                <default>false</default>
+                <label>Port Moresby(HQ)</label>
+            </value>
+            <value>
+                <fullName>Lae</fullName>
+                <default>false</default>
+                <label>Lae</label>
+            </value>
+            <value>
+                <fullName>Hagen</fullName>
+                <default>false</default>
+                <label>Hagen</label>
+            </value>
+            <value>
+                <fullName>Madang</fullName>
+                <default>false</default>
+                <label>Madang</label>
+            </value>
+            <value>
+                <fullName>Goroka</fullName>
+                <default>false</default>
+                <label>Goroka</label>
+            </value>
+            <value>
+                <fullName>Kokopo</fullName>
+                <default>false</default>
+                <label>Kokopo</label>
+            </value>
+            <value>
+                <fullName>Buka</fullName>
+                <default>false</default>
+                <label>Buka</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

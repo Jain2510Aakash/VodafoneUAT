@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ICT_Service_Type__c</fullName>
+    <label>ICT Service Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Dedicated internet ( Microwave RF)</fullName>
+                <default>false</default>
+                <label>Dedicated internet ( Microwave RF)</label>
+            </value>
+            <value>
+                <fullName>Dedicated internet (Fiber + Microwave RF)</fullName>
+                <default>false</default>
+                <label>Dedicated internet (Fiber + Microwave RF)</label>
+            </value>
+            <value>
+                <fullName>Dedicated Internet (Satellite  O3B)</fullName>
+                <default>false</default>
+                <label>Dedicated Internet (Satellite  O3B)</label>
+            </value>
+            <value>
+                <fullName>WAN</fullName>
+                <default>false</default>
+                <label>WAN</label>
+            </value>
+            <value>
+                <fullName>Cold Setup ( Onsite and Offsite)</fullName>
+                <default>false</default>
+                <label>Cold Setup ( Onsite and Offsite)</label>
+            </value>
+            <value>
+                <fullName>Cloud PBX</fullName>
+                <default>false</default>
+                <label>Cloud PBX</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

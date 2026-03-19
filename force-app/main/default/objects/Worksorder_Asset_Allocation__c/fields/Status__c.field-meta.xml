@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>At Warehouse</fullName>
+                <default>false</default>
+                <label>At Warehouse</label>
+            </value>
+            <value>
+                <fullName>With Contractor</fullName>
+                <default>false</default>
+                <label>With Contractor</label>
+            </value>
+            <value>
+                <fullName>With VF Engineer</fullName>
+                <default>false</default>
+                <label>With VF Engineer</label>
+            </value>
+            <value>
+                <fullName>Installation</fullName>
+                <default>false</default>
+                <label>Installation</label>
+            </value>
+            <value>
+                <fullName>Faulty</fullName>
+                <default>false</default>
+                <label>Faulty</label>
+            </value>
+            <value>
+                <fullName>On-Hold</fullName>
+                <default>false</default>
+                <label>On-Hold</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>Billing_Month_date__c</columns>
+    <columns>NAME</columns>
+    <columns>Staff_Performance__c</columns>
+    <columns>Monthly_Target_Achieved__c</columns>
+    <columns>Monthly_Target__c</columns>
+    <columns>Total_MRC_Mobile_ICT__c</columns>
+    <columns>Monthly_ICT_OTC__c</columns>
+    <columns>Total_Monthly_Revenue__c</columns>
+    <columns>Commission_Payout__c</columns>
+    <columns>Target_Achievement__c</columns>
+    <columns>Commission_Target_Criteria_Achieved__c</columns>
+    <columns>Month_YY__c</columns>
+    <columns>Fianacial_Month__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Billing_Month_date__c</field>
+        <operation>greaterThan</operation>
+        <value>7/1/2025</value>
+    </filters>
+    <filters>
+        <field>Month_YY__c</field>
+        <operation>equals</operation>
+        <value>August-2025</value>
+    </filters>
+    <label>All</label>
+</ListView>

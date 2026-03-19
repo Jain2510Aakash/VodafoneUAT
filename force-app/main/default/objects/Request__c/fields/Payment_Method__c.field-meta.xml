@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Method__c</fullName>
+    <label>Payment Method</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Cash or Cheque</fullName>
+                <default>false</default>
+                <label>Cash or Cheque</label>
+            </value>
+            <value>
+                <fullName>LPO</fullName>
+                <default>false</default>
+                <label>LPO</label>
+            </value>
+            <value>
+                <fullName>Cash,Cheque and LPO</fullName>
+                <default>false</default>
+                <label>Cash,Cheque and LPO</label>
+            </value>
+            <value>
+                <fullName>Contract</fullName>
+                <default>false</default>
+                <label>Contract</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_STC_to_ABC_OR_RBC</fullName>
+    <active>true</active>
+    <description>Status change form Send to Customer to  Accept by Customer or Reject by customer. 
+Status can not be revert.</description>
+    <errorConditionFormula>AND(
+    ISCHANGED(Status__c),
+    ISPICKVAL(PRIORVALUE(Status__c), &quot;Sent to Customer&quot;),
+    NOT(OR(ISPICKVAL(Status__c, &quot;Accept By Customer&quot;),ISPICKVAL(Status__c, &quot;Reject By Customer&quot;)))
+	)</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>You can not change the status</errorMessage>
+</ValidationRule>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Subsidy_Amount_is_less_then_Equipment_Am</fullName>
+    <active>true</active>
+    <errorConditionFormula>Equipment_Retail_Amount__c  &lt;  Subsidy_Amount__c</errorConditionFormula>
+    <errorDisplayField>Subsidy_Amount__c</errorDisplayField>
+    <errorMessage>Subsidy Amount is not greaten than Equipment Retail Amount.</errorMessage>
+</ValidationRule>

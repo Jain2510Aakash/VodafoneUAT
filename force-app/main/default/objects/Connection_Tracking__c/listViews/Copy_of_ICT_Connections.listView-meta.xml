@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copy_of_ICT_Connections</fullName>
+    <columns>NAME</columns>
+    <columns>Month_Year__c</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>Monthly_Performance_ICTSalesRep__c</columns>
+    <columns>Monthly_Performance__c</columns>
+    <columns>Cust_Name__c</columns>
+    <columns>Week__c</columns>
+    <columns>Price_Plan_Data__c</columns>
+    <columns>Plan_type__c</columns>
+    <columns>Stream__c</columns>
+    <columns>Event_type__c</columns>
+    <columns>Total_Amount__c</columns>
+    <columns>Mobile_Amount__c</columns>
+    <columns>Call_Charge__c</columns>
+    <columns>ICT_Revenue__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Stream__c</field>
+        <operation>equals</operation>
+        <value>ICT</value>
+    </filters>
+    <filters>
+        <field>Event_type__c</field>
+        <operation>notEqual</operation>
+        <value>Existing Connections</value>
+    </filters>
+    <filters>
+        <field>Month_Year__c</field>
+        <operation>equals</operation>
+        <value>March-2025</value>
+    </filters>
+    <label>Cleanup - Temporary</label>
+</ListView>

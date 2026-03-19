@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BAN_is_Mandatory_IN_Disconnection</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(RecordType.DeveloperName=&apos;Disconnection&apos;, ISBLANK( BAN__c ) )</errorConditionFormula>
+    <errorDisplayField>BAN__c</errorDisplayField>
+    <errorMessage>Ban is required</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Auto_Check_Commission_Repeat</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>Auto-Check Commission - Repeat</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>/flow/Trigger_Connection_Tracking_Flows?MonthlyPerformanceId={!Monthly_Perfomrance__c.Id}&amp;retURL=/{!Monthly_Perfomrance__c.Id}</url>
+</WebLink>

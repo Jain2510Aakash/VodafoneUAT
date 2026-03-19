@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_of_Completed_Connection__c</fullName>
+    <description>The number of connection/disconnection that is completed by Connection/Billing team</description>
+    <inlineHelpText>The No. of completed connection/disconnection by Connection/Billing under this request</inlineHelpText>
+    <label>No. of Completed Connection</label>
+    <summaryFilterItems>
+        <field>Request_Detail__c.Connection_Completed__c</field>
+        <operation>equals</operation>
+        <value>True</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Request_Detail__c.RecordTypeId</field>
+        <operation>equals</operation>
+        <value>Connection Voice&amp;Data, Connection ICT, Disconnection Detail, Connection Cloud PBX</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Request_Detail__c.Request__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

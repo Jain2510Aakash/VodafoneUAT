@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Inflow_or_outflow__c</fullName>
+    <label>select Inflow or outflow?</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Outflow</fullName>
+                <default>false</default>
+                <label>Outflow</label>
+            </value>
+            <value>
+                <fullName>Inflow</fullName>
+                <default>false</default>
+                <label>Inflow</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

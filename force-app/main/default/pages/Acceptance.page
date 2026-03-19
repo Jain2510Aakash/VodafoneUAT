@@ -1,0 +1,138 @@
+<apex:page showHeader="false" sidebar="false" controller="AcceptancePdfController" renderAs="advanced_PDF" cache="false" applyhtmltag="FALSE" docType="html-5.0">
+
+
+
+    <img style="position:absolute; width: 50px; left: 8px;" src="{!URLFOR($Resource.PublicSite, 'PublicSite/img/logo-small.png')}" />
+    <p style="text-align: center; Color: Black;font-family: sans-serif,calibri;font-size: 20pt;font-weight: bold;">Vodafone PNG </p>
+ 
+        <p style = "color: Gray;text-align:center;"><Strong> Telephone: 675 2700000, Website: www.vodafone.com.pg, Email: info@vodafone.com.pg, Address:  H53M+CGX Section 38, Lot 32, Waigani Drive, Hohola, NCD, Port Moresby 121, Papua New Guinea</Strong></p>
+     <hr/>
+     
+
+    <H2 style="text-align: center; color: Red;font-family:sans-serif,calibri">{!title}</H2>
+        
+    <apex:form >
+        <apex:repeat value="{!orderedKeys}" var="key">
+            <div style="width:100%; float:left;background-color: White;border: 1px solid Gray;border-radius: 5px;">
+                <div style="font-family: sans-serif,calibri;color: white; background-color: red; padding: 6px; padding-left: 20px; font-weight: bold;border: 1px solid Gray;border-radius: 5px">
+                    {!sections[key].title}
+                </div>
+                <apex:repeat value="{!sections[key].fields}" var="field">
+                    <div style="width: 49%; float: left;">
+                        <table >
+                            <tr>
+                                <td style="font-size: 10pt;font-family: sans-serif,calibri">
+                                    <apex:outputLabel value="{!field.label}:" style="font-weight: bold;font-family: sans-serif,calibri"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-size: 10pt;font-family: sans-serif,calibri">
+                                    <div style="height: 10px;">
+                                        <apex:outputField value="{!request[field]}" />
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><div style="height: 10px;"></div></td>
+                            </tr>
+                        </table>
+                    </div>
+                </apex:repeat>
+            </div>
+            <div width="80%" style="width:90%; height: 10px; margin-left: 60px; float:left;"></div>
+        </apex:repeat>
+
+        <apex:repeat value="{!requestDetailOrderedKeys}" var="requestDetailKey">
+        <div style="width:100%; float:left;background-color: White;border: 1px solid Gray;font-family: sans-serif,calibri">
+            <div style="color: white; background-color: red; padding: 6px; padding-left: 20px; font-weight: bold;">
+                {!requestDetailSections[requestDetailKey].title}
+            </div>
+            <apex:repeat value="{!requestDetailSections[requestDetailKey].requestDetails}" var="requestDetail">
+                <div style=" float:left; font-size: 10pt; padding: 10px; border-top-style: solid; border-top-width: 1px;">
+                    <apex:repeat value="{!requestDetailSections[requestDetailKey].fields}" var="field2">
+                        <div style="float: left; width: 25%; margin-bottom: 10px;">
+                            <apex:outputLabel value="{!field2.label}:" style="font-weight: bold;font-family: sans-serif,calibri"/>
+                            <br />
+                            <apex:outputField value="{!requestDetail[field2]}" style="font-weight: bold;font-family: sans-serif,calibri" />
+                        </div>
+                    </apex:repeat>
+                </div>
+            </apex:repeat>
+        </div>
+        </apex:repeat>
+        
+               
+        
+
+        <apex:outputPanel rendered="{!showConnectTC}">
+           <div style="width:100%; float:left; margin-top: 30px;background-color: #D3D3D3;">
+           <apex:outputPanel rendered="{!attachments.size>0 || files.size>0}">
+                    <div class="panel panel-success">
+                        <div class="panel-heading">
+                            <strong>Attached Documents</strong>
+                        </div>
+                        <div class="panel-body custom-panel-body file-panel-body">
+                            <apex:repeat value="{!attachments}" var="attachment">
+                                <div class="row file-row">
+                                    <div class="col-lg-6">
+                                        <a href="{!URLFOR($Action.Attachment.Download, attachment.Id)}" target="_blank" styleClass="btn">{!attachment.Name}</a>
+                                    </div>
+                                </div>
+                            </apex:repeat>
+                            <apex:repeat value="{!files}" var="file">
+                                <div class="row file-row">
+                                    <div class="col-lg-6">
+                                        <a href="/approval/sfc/servlet.shepherd/version/download/{!file.ContentDocument.LatestPublishedVersionId}" target="_document">{!file.ContentDocument.Title}</a>
+                                    </div>
+                                </div>
+                            </apex:repeat>
+                        </div>
+                    </div>
+                </apex:outputPanel>
+           </div>
+                    
+        
+           <div style="width:100%; float:left; margin-top: 30px;font-family:Calibri;"><div><H1 Style="Color: Red">Terms and Conditions</H1></div>
+                <i>I/we have read and agree to the Vodafone Network services agreement terms and conditions provided on the Vodafone Website: https://vodafone.com.pg/business/help/forms/network-service-contract and agree that this electronic Network services agreement forms part of Network Services Contract or ICT Contract. I/We also authorize the use of "Mybill details" available on this page for the creation of Online Billing account which will provide access to the Historical and payable bills on the Vodafone Website at https://www.vodafone.com.pg/my-corporate/Login/. I/We agree that we must pay for all services received in respect of the above-listed mobile phones, devices, products, and Services. I/We also represent and warrant: that the information provided in this form is true and accurate that the person(s) agreeing above is/are the authorized signatory(s). (Please click the link above to read the terms and conditions)
+            </i></div>
+        </apex:outputPanel>
+
+        <apex:outputPanel rendered="{!showDisconnectTC}">
+            
+            <div style="width:100%; float:left; margin-top: 30px;background-color: #D3D3D3;">
+           <apex:outputPanel rendered="{!attachments.size>0 || files.size>0}">
+                    <div class="panel panel-success">
+                        <div class="panel-heading">
+                            <strong>Attached Documents</strong>
+                        </div>
+                        <div class="panel-body custom-panel-body file-panel-body">
+                            <apex:repeat value="{!attachments}" var="attachment">
+                                <div class="row file-row">
+                                    <div class="col-lg-6">
+                                        <a href="{!URLFOR($Action.Attachment.Download, attachment.Id)}" target="_blank" styleClass="btn">{!attachment.Name}</a>
+                                    </div>
+                                </div>
+                            </apex:repeat>
+                            <apex:repeat value="{!files}" var="file">
+                                <div class="row file-row">
+                                    <div class="col-lg-6">
+                                        <a href="/approval/sfc/servlet.shepherd/version/download/{!file.ContentDocument.LatestPublishedVersionId}" target="_document">{!file.ContentDocument.Title}</a>
+                                    </div>
+                                </div>
+                            </apex:repeat>
+                        </div>
+                    </div>
+                </apex:outputPanel> 
+           </div>
+            
+            
+            <div style="width:100%; float:left; margin-top: 30px;font-family: sans-serif,calibri">
+                I/we have read and agree to the Vodafone Network services agreement terms and conditions provided on the Vodafone Website: https://vodafone.com.pg/business/help/forms/network-service-contract and agree that this electronic Network services agreement forms part of Network Services Contract or ICT Contract. I/ We agree and confirm to pay the disconnection charges received in this form and authorize Vodafone to proceed with the disconnection of Mobile Numbers provided in this document. I/We also represent and warrant: that the information provided in this form is true and accurate that the person (s) agreeing above is/are the authorized signatory(s). (Please refer to your Network Service Contract for full details of disconnection terms and conditions)
+                  
+                 Note: By Rejecting this form, disconnection process will be terminated and you will continue to incur service usage charges for the Mobile Numbers provided in this document. <br></br>I agree not to challenge the validity, enforceability or admissibility of this signature process on the grounds that it is in an electronic form. By electronically signing an agreement with Vodafone PNG, I represent that I am authorized to bind the company or organization for which I am signing.
+            </div>
+           
+        </apex:outputPanel>
+       
+    </apex:form>
+</apex:page>

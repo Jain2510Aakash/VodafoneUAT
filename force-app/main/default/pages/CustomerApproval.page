@@ -1,0 +1,219 @@
+<apex:page showHeader="false" sidebar="false" controller="CustomerApprovalController" cache="false">
+
+    <link href="{!URLFOR($Resource.PublicSite, 'PublicSite/img/favicon.ico')}" rel="shortcut icon" />
+    <link href="{!URLFOR($Resource.PublicSite, 'PublicSite/css/bootstrap.min.css')}" rel="stylesheet" />
+
+        
+    <title>{!title}</title>
+
+    <style type="text/css">
+        label{
+            margin-right: 10px;
+          
+        }
+
+        .custom-panel-body{
+            padding: 0px;
+            
+        }
+
+        .file-panel-body{
+            padding-top: 10px;
+            padding-bottom: 10px;
+           
+        }
+
+        .detail-row{
+            margin: 0px;
+            padding: 15px;
+            border-color: #d6e9c6;
+            border-top-style: solid; 
+            border-top-width: 1px;
+          
+        }
+
+        .file-row{
+            margin: 0px;
+            padding-left: 15px;
+            padding-bottom: 5px;
+            font-family: Calibri
+        }
+
+        .title-heading{
+            margin-top: 30px;
+            margin-bottom: 30px;
+            margin-left: 120px;
+            font-family: Calibri
+            
+        }
+
+        .checkbox-tc{
+            width: 20px;
+        }
+        }
+        h2 {
+        color: Red;
+        font-family: Calibri
+        }
+        h3 {
+        color: Gray;
+        font-family: Calibri
+        }
+        h1 {
+        color: Black;
+        font-family: Calibri;
+        }
+    </style>
+
+    <div style="padding: 5px; position: absolute; top:0px; right: 0px; margin-right: 50px;font-size: 20px">
+        <apex:outputLink value="{!URLFOR($Site.Prefix+'/CustomerApprovalPDF', null, ['id'=request.Id, 't'=request.Generated_Token__c, 'nm'=customerName])}" title="String">Printable View</apex:outputLink>
+    </div>
+  
+    <img style="position:absolute; left: 0px; top: 0px; margin-left: 0px; height: 100px;width: 100px;" src="{!URLFOR($Resource.PublicSite, 'PublicSite/img/logo.png')}" />
+    <div class="title-heading" >
+        <H1><Strong>Vodafone PNG </Strong></H1>
+      
+        <p><H3><strong>Telephone: 675 2700000, Website: www.vodafone.com.pg, Email: info@vodafone.com.pg, Address:  Section 38, Lot 32, Waigani Drive, Hohola, NCD, Port Moresby 121, Papua New Guinea</strong></H3></p>
+    </div>
+    <div class="title-heading"><h2>{!title}</h2>
+           </div>
+    <div id="wrapper" style="padding-left:6%; padding-right:6%">
+        <apex:pageMessages />
+    <div>
+        
+        </div>
+        <apex:outputPanel rendered="{!NOT(errorState)}">
+            <apex:form >
+                <apex:repeat value="{!orderedKeys}" var="key">
+                    <div class="panel panel-success">
+                        <div class="panel-heading">
+                            <strong>{!sections[key].title}</strong>
+                        </div>
+                        <div class="panel-body">
+                            <apex:repeat value="{!sections[key].fields}" var="field">
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <apex:outputLabel value="{!field.label}:"/>
+                                        <apex:outputField value="{!request[field]}" />
+                                    </div>
+                                </div>
+                            </apex:repeat>
+                        </div>  
+                    </div>
+                </apex:repeat>
+                
+                <apex:repeat value="{!requestDetailOrderedKeys}" var="requestDetailKey">
+                    <div class="panel panel-success">
+                        <div class="panel-heading">
+                            <strong>{!requestDetailSections[requestDetailKey].title}</strong>
+                        </div>
+                        <div class="panel-body custom-panel-body">
+                            <apex:repeat value="{!requestDetailSections[requestDetailKey].requestDetails}" var="requestDetail">
+                                <div class="row justify-content-start detail-row">
+                                    <apex:repeat value="{!requestDetailSections[requestDetailKey].fields}" var="field2">
+                                        <div class="col-lg-3">
+                                            <apex:outputLabel value="{!field2.label}:" />
+                                            <apex:outputField value="{!requestDetail[field2]}" />
+                                        </div>
+                                    </apex:repeat>
+                                </div>
+                            </apex:repeat>
+                        </div>
+                    </div>
+                </apex:repeat>
+
+                <apex:outputPanel rendered="{!attachments.size>0 || files.size>0}">
+                    <div class="panel panel-success">
+                        <div class="panel-heading">
+                            <strong>Attached Documents</strong>
+                        </div>
+                        <div class="panel-body custom-panel-body file-panel-body">
+                            <apex:repeat value="{!attachments}" var="attachment">
+                                <div class="row file-row">
+                                    <div class="col-lg-6">
+                                        <a href="{!URLFOR($Action.Attachment.Download, attachment.Id)}" target="_blank" styleClass="btn">{!attachment.Name}</a>
+                                    </div>
+                                </div>
+                            </apex:repeat>
+                            <apex:repeat value="{!files}" var="file">
+                                <div class="row file-row">
+                                    <div class="col-lg-6">
+                                        <a href="/approval/sfc/servlet.shepherd/version/download/{!file.ContentDocument.LatestPublishedVersionId}" target="_document">{!file.ContentDocument.Title}</a>
+                                    </div>
+                                </div>
+                            </apex:repeat>
+                            
+
+                        </div>
+                        
+                    </div>
+                </apex:outputPanel>
+
+                <label for="reason">Comment:</label>
+                <apex:inputField id="textarea-comment" value="{!utilObject.Text_Area_Long_1__c}" html-placeholder="Enter comment here..." ></apex:inputField>
+                
+                <br />
+                <br />
+                
+                <div class="panel panel-default">
+                <div class="panel-heading">
+                <apex:outputPanel ><H1><strong>
+                    Terms and Conditions
+                    </strong></H1></apex:outputPanel>
+                <apex:inputField value="{!request.Agree_With_Terms_And_Conditions__c}" styleClass="checkbox-tc">
+                    
+                    
+                    <apex:outputPanel rendered="{!showConnectTC}"><strong>
+                       I/we have read and agree to the Vodafone Network services agreement terms and conditions provided on the Vodafone Website: https://vodafone.com.pg/business/help/forms/network-service-contract and agree that this electronic Network services agreement forms part of Network Services Contract or ICT Contract. I/We also authorize the use of "Mybill details" available on this page for the creation of Online Billing account which will provide access to the Historical and payable bills on the Vodafone Website at https://www.vodafone.com.pg/my-corporate/Login/. I/We agree that we must pay for all services received in respect of the above-listed mobile phones, devices, products, and Services. I/We also represent and warrant: that the information provided in this form is true and accurate that the person(s) agreeing above is/are the authorized signatory(s). (Please click the link above to read the terms and conditions)
+                    </strong></apex:outputPanel>
+
+                    <apex:outputPanel rendered="{!showDisconnectTC}">
+                        I/We have read and agreed to the Vodafone Network Service Contract terms and conditions provided on Vodafone Website https://vodafone.com.pg/business/products-services/help/network-services-contract  . I/ We agree and confirm to pay the disconnection charges received in this form and authorize Vodafone to proceed with the disconnection. I/We also represent and warrant: that the information provided in this form is true and accurate that the person (s) agreeing above is/are the authorized signatory(s). (Please refer to your Network Service Contract for full details of disconnection terms and conditions)
+                        <br></br>
+                        Note: By Rejecting this form, disconnection process will be terminated and you will continue to incur service usage charges for the Mobile Numbers provided in this document. <br></br>I agree not to challenge the validity, enforceability or admissibility of this signature process on the grounds that it is in an electronic form. By electronically signing an agreement with Vodafone Fiji, I represent that I am authorized to bind the company or organization for which I am signing.
+                    </apex:outputPanel>
+                </apex:inputField>
+                <br/>
+                
+               
+                
+                <Div><b>Your Current Progress is:</b></Div>
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="70"
+                  aria-valuemin="0" aria-valuemax="100" style="width:70%">
+                  70%
+                  </div>
+                </div>  
+                
+                </Div></Div>
+                
+
+                <apex:actionFunction name="accept" action="{!doAccept}" />
+                <apex:actionFunction name="decline" action="{!doDecline}" />
+                <script type="text/javascript">
+                    function declineOnClick (objDeclineBtn) {
+                        objDeclineBtn.disabled = true;
+                        objDeclineBtn.value = "Declining...";
+                        decline();
+                    }
+
+                    function acceptOnClick (objSubmitBtn) {
+                        objSubmitBtn.disabled = true;
+                        objSubmitBtn.value = "Accepting...";                        
+                        accept();
+                    }
+                </script>
+                <div class="col-lg-2">
+                    <apex:commandButton id="btn-accept" value="Accept" onclick="acceptOnClick(this);" reRender="wrapper"/>
+                </div>
+                <div class="col-lg-2">
+                    <apex:commandButton id="btn-decline" value="Decline" onclick="declineOnClick(this);" reRender="wrapper"/>
+                </div>
+                
+                 
+            </apex:form><br></br>
+        </apex:outputPanel>
+        <div class="clear"></div>
+    </div>
+
+</apex:page>

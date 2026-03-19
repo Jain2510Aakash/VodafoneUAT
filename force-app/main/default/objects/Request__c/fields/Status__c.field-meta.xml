@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not started</fullName>
+                <default>false</default>
+                <label>Not started</label>
+            </value>
+            <value>
+                <fullName>Submitted for credit check</fullName>
+                <default>false</default>
+                <label>Customer credit connection approval submitted</label>
+            </value>
+            <value>
+                <fullName>Credit Check Declined</fullName>
+                <default>false</default>
+                <label>Customer credit connection declined</label>
+            </value>
+            <value>
+                <fullName>Deposit_review_submitted</fullName>
+                <default>false</default>
+                <label>Deposit review submitted</label>
+            </value>
+            <value>
+                <fullName>Deposit_request_approved</fullName>
+                <default>false</default>
+                <label>Deposit request approved</label>
+            </value>
+            <value>
+                <fullName>Deposit request declined</fullName>
+                <default>false</default>
+                <label>Deposit request declined</label>
+            </value>
+            <value>
+                <fullName>Pending_customer_complete_form</fullName>
+                <default>false</default>
+                <label>Pending customer complete form</label>
+            </value>
+            <value>
+                <fullName>Disconnection_form_is_submitted</fullName>
+                <default>false</default>
+                <label>Disconnection form is submitted</label>
+            </value>
+            <value>
+                <fullName>Pending penalty fees calculation</fullName>
+                <default>false</default>
+                <label>Pending penalty fees calculation</label>
+            </value>
+            <value>
+                <fullName>Disconnection penalty added</fullName>
+                <default>false</default>
+                <label>Disconnection penalty added</label>
+            </value>
+            <value>
+                <fullName>Pending customer approval</fullName>
+                <default>false</default>
+                <label>Pending customer approval</label>
+            </value>
+            <value>
+                <fullName>Customer approved</fullName>
+                <default>false</default>
+                <label>Customer approved</label>
+            </value>
+            <value>
+                <fullName>Customer declined</fullName>
+                <default>false</default>
+                <label>Customer declined</label>
+            </value>
+            <value>
+                <fullName>Vetting Approved</fullName>
+                <default>false</default>
+                <label>Vetting Approved</label>
+            </value>
+            <value>
+                <fullName>Connection partial completed</fullName>
+                <default>false</default>
+                <label>Connection partial completed</label>
+            </value>
+            <value>
+                <fullName>Connection completed</fullName>
+                <default>false</default>
+                <label>Connection completed</label>
+            </value>
+            <value>
+                <fullName>Pending contracts team approval</fullName>
+                <default>false</default>
+                <label>Pending contracts team approval</label>
+            </value>
+            <value>
+                <fullName>Contracts team approved</fullName>
+                <default>false</default>
+                <label>Contracts team approved</label>
+            </value>
+            <value>
+                <fullName>Contracts team declined</fullName>
+                <default>false</default>
+                <label>Contracts team declined</label>
+            </value>
+            <value>
+                <fullName>Pending special approval</fullName>
+                <default>false</default>
+                <label>Pending special approval</label>
+            </value>
+            <value>
+                <fullName>Special approval approved</fullName>
+                <default>false</default>
+                <label>Special approval approved</label>
+            </value>
+            <value>
+                <fullName>Special approval declined</fullName>
+                <default>false</default>
+                <label>Special approval declined</label>
+            </value>
+            <value>
+                <fullName>Completed</fullName>
+                <default>false</default>
+                <label>Completed</label>
+            </value>
+            <value>
+                <fullName>Customer Paid</fullName>
+                <default>false</default>
+                <label>Customer Paid</label>
+            </value>
+            <value>
+                <fullName>Disconnection Invoice Generated</fullName>
+                <default>false</default>
+                <label>Disconnection Invoice Generated</label>
+            </value>
+            <value>
+                <fullName>Customer subsidy drawdown approved</fullName>
+                <default>false</default>
+                <label>Customer subsidy drawdown approved</label>
+            </value>
+            <value>
+                <fullName>Customer subsidy drawdown declined</fullName>
+                <default>false</default>
+                <label>Customer subsidy drawdown declined</label>
+            </value>
+            <value>
+                <fullName>Collections - Bill Status Check</fullName>
+                <default>false</default>
+                <label>Collections - Bill Status Check</label>
+            </value>
+            <value>
+                <fullName>Collections Team Approved for Disconnections</fullName>
+                <default>false</default>
+                <label>Collections Team Approved for Disconnections</label>
+            </value>
+            <value>
+                <fullName>Collections Team Rejected for Disconnection</fullName>
+                <default>false</default>
+                <label>Collections Team Rejected for Disconnection</label>
+            </value>
+            <value>
+                <fullName>Management Disconnection Waiver Submitted</fullName>
+                <default>false</default>
+                <label>Management Disconnection Waiver Submitted</label>
+            </value>
+            <value>
+                <fullName>Management Disconnection Approved</fullName>
+                <default>false</default>
+                <label>Management Disconnection Approved</label>
+            </value>
+            <value>
+                <fullName>Management Disconnection Rejected</fullName>
+                <default>false</default>
+                <label>Management Disconnection Rejected</label>
+            </value>
+            <value>
+                <fullName>Test Data Loaded</fullName>
+                <default>false</default>
+                <label>Test Data Loaded</label>
+            </value>
+            <value>
+                <fullName>Draft</fullName>
+                <default>true</default>
+                <label>Draft</label>
+            </value>
+            <value>
+                <fullName>Approved by Warehouse</fullName>
+                <default>false</default>
+                <label>Approved by Warehouse</label>
+            </value>
+            <value>
+                <fullName>Rejected by Warehouse</fullName>
+                <default>false</default>
+                <label>Rejected by Warehouse</label>
+            </value>
+            <value>
+                <fullName>Pending Warehouse Approval</fullName>
+                <default>false</default>
+                <label>Pending Warehouse Approval</label>
+            </value>
+            <value>
+                <fullName>Device outflow rejected by Warehouse</fullName>
+                <default>false</default>
+                <label>Device outflow rejected by Warehouse</label>
+            </value>
+            <value>
+                <fullName>Device outflowed and approved by Warehouse</fullName>
+                <default>false</default>
+                <label>Device outflowed and approved by Warehouse</label>
+            </value>
+            <value>
+                <fullName>Device outflow accepted by Account Manager</fullName>
+                <default>false</default>
+                <label>Device outflow accepted by Account Manager</label>
+            </value>
+            <value>
+                <fullName>Device outflow rejected by Account Manager</fullName>
+                <default>false</default>
+                <label>Device outflow rejected by Account Manager</label>
+            </value>
+            <value>
+                <fullName>Device inflow accepted by Warehouse</fullName>
+                <default>false</default>
+                <label>Device inflow accepted by Warehouse</label>
+            </value>
+            <value>
+                <fullName>Disconnection from is completed by customer</fullName>
+                <default>false</default>
+                <label>Disconnection from is completed by customer</label>
+            </value>
+            <value>
+                <fullName>Customer credit connection approval submitted</fullName>
+                <default>false</default>
+                <label>Customer credit connection approval submitted</label>
+            </value>
+            <value>
+                <fullName>Vetting credit checked</fullName>
+                <default>false</default>
+                <label>Customer credit connection checked</label>
+            </value>
+            <value>
+                <fullName>Connection Queue</fullName>
+                <default>false</default>
+                <label>Connection Queue</label>
+            </value>
+            <value>
+                <fullName>Requested Discarded</fullName>
+                <default>false</default>
+                <label>Requested Discarded</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Billing__c</fullName>
+    <formula>IF(
+    ISPICKVAL(Status__c, &apos;Activated&apos;)|| ISPICKVAL(Status__c, &apos;Two-Way Block&apos;),
+    true,
+    IF(
+        ISPICKVAL(Status__c, &apos;Deactivated&apos;) || ISPICKVAL(Status__c, &apos;Suspended&apos;),
+        false,
+        null
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Billing</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

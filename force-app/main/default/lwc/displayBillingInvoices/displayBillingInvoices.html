@@ -1,0 +1,45 @@
+<template>
+    <lightning-card>
+        <div class="slds-p-around_small" style="display: none;">
+            <lightning-datatable data-id="table" key-field="Id" data={billinglist} columns={columns} hide-checkbox-column="true"> </lightning-datatable>            
+        </div>
+        <div style="padding: 0px 15px;">
+            <table  class="sldc-table" if:true={billinglist}>
+                <thead>
+                    <tr style="background-color: rgb(238, 242, 243)">
+                        <th style="width: 8%;">Name</th>
+                        <th style="width: 16%;">Product Name</th>
+                        <th style="width: 7%;">Is Active</th>
+                        <th style="width: 14%;">Billing Frequency</th>
+                        <th style="width: 11%;">Term Duration</th>                   
+                        <th style="width: 10%;">Quantity</th>
+                        <th style="width: 14%;">Billing Price(AUD)</th>
+                        <th style="width: 10%;">Start Date</th>
+                        <th style="width: 10%;">End Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={billinglist} for:item="item" for:index="index">
+                        <tr key={item.Id} data-key={item.Id} data-scope="row">
+                            <td>
+                                {item.Name}
+                            </td>
+                            <td>{item.Product_Name__c}</td>
+                            <td>{item.Is_Active__c}</td>
+                            <td>{item.Billing_Frequency__c}</td>
+                            <td>{item.Term_Duration__c}</td>
+                            <td>{item.Quantity__c}</td>
+                            <td>$ {item.Billing_Price__c}</td>
+                            <td>
+                                <lightning-formatted-date-time value={item.Billing_Start_Date__c} year="numeric" month="2-digit" day="2-digit" ></lightning-formatted-date-time>         
+                            </td>   
+                            <td>
+                                <lightning-formatted-date-time value={item.Billing_End_Date__c} year="numeric" month="2-digit" day="2-digit" ></lightning-formatted-date-time>         
+                            </td>                            
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    </lightning-card>
+</template>

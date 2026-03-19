@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_of_InActive_Connections__c</fullName>
+    <label>No. of InActive Connections</label>
+    <summaryFilterItems>
+        <field>MSISDN__c.Status__c</field>
+        <operation>notEqual</operation>
+        <value>Activated</value>
+    </summaryFilterItems>
+    <summaryForeignKey>MSISDN__c.BAN__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

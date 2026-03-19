@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contract_Type__c</fullName>
+    <label>Contract Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Account Contract</fullName>
+                <default>false</default>
+                <label>Account Contract</label>
+            </value>
+            <value>
+                <fullName>AVL Contract</fullName>
+                <default>false</default>
+                <label>AVL Contract</label>
+            </value>
+            <value>
+                <fullName>IN Contract</fullName>
+                <default>false</default>
+                <label>IN Contract</label>
+            </value>
+            <value>
+                <fullName>IPVPN Contract</fullName>
+                <default>false</default>
+                <label>IPVPN Contract</label>
+            </value>
+            <value>
+                <fullName>Number Contract</fullName>
+                <default>false</default>
+                <label>Number Contract</label>
+            </value>
+            <value>
+                <fullName>Cloud PBX</fullName>
+                <default>false</default>
+                <label>Cloud PBX</label>
+            </value>
+            <value>
+                <fullName>Email Hosting</fullName>
+                <default>false</default>
+                <label>Email Hosting</label>
+            </value>
+            <value>
+                <fullName>IaaS/DR/Co-location</fullName>
+                <default>false</default>
+                <label>IaaS/DR/Co-location</label>
+            </value>
+            <value>
+                <fullName>Satellite Internet</fullName>
+                <default>false</default>
+                <label>Satellite Internet</label>
+            </value>
+            <value>
+                <fullName>MDM</fullName>
+                <default>false</default>
+                <label>MDM</label>
+            </value>
+            <value>
+                <fullName>SaaS</fullName>
+                <default>false</default>
+                <label>SaaS</label>
+            </value>
+            <value>
+                <fullName>VAS Contract</fullName>
+                <default>false</default>
+                <label>VAS Contract</label>
+            </value>
+            <value>
+                <fullName>SIP Service</fullName>
+                <default>false</default>
+                <label>SIP Service</label>
+            </value>
+            <value>
+                <fullName>Microsoft 365</fullName>
+                <default>false</default>
+                <label>Microsoft 365</label>
+            </value>
+            <value>
+                <fullName>ICT Contract</fullName>
+                <default>false</default>
+                <label>ICT Contract</label>
+            </value>
+            <value>
+                <fullName>Mobile Contract</fullName>
+                <default>false</default>
+                <label>Mobile Contract</label>
+            </value>
+            <value>
+                <fullName>Toll Free</fullName>
+                <default>false</default>
+                <label>Toll Free</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

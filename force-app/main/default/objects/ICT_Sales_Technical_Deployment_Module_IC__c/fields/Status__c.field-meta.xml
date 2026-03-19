@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <label>ICT Sales Order Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not Started</fullName>
+                <default>false</default>
+                <label>Not Started</label>
+            </value>
+            <value>
+                <fullName>Sent to Transmission</fullName>
+                <default>false</default>
+                <label>Sent to Transmission</label>
+            </value>
+            <value>
+                <fullName>Engineer Assigned</fullName>
+                <default>false</default>
+                <label>Engineer Assigned</label>
+            </value>
+            <value>
+                <fullName>Site Survey Scheuled</fullName>
+                <default>false</default>
+                <label>Site Survey Scheuled</label>
+            </value>
+            <value>
+                <fullName>Site Survey Completed</fullName>
+                <default>false</default>
+                <label>Site Survey Completed</label>
+            </value>
+            <value>
+                <fullName>Site Survey Report Submitted</fullName>
+                <default>false</default>
+                <label>Site Survey Report Submitted</label>
+            </value>
+            <value>
+                <fullName>Site Survey Sent to Customer</fullName>
+                <default>false</default>
+                <label>Site Survey Sent to Customer</label>
+            </value>
+            <value>
+                <fullName>Site Survey Approved by Customer</fullName>
+                <default>false</default>
+                <label>Site Survey Approved by Customer</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

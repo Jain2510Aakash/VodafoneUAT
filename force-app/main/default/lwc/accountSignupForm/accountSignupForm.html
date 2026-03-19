@@ -1,0 +1,157 @@
+<template>
+    <!-- loader -->
+  <div if:true={showSpinner}>
+      <lightning-spinner
+          alternative-text="Loading..." variant="brand" class="slds-is-fixed">
+      </lightning-spinner>
+  </div>
+  <!-----/loader------>
+  <!----header -->  
+  <div class="slds-tabs_card">
+      <div class="slds-page-header">
+          <div class="slds-page-header__row">
+              <div class="slds-page-header__col-title">
+                  <div class="slds-media">
+                      <div class="slds-media__figure">
+                          <span class="slds-icon_container slds-icon-standard-opportunity">
+                               <lightning-icon icon-name="standard:recipe" alternative-text="recipe" title="recipe"></lightning-icon>
+                          </span>
+                      </div>
+                      <div class="slds-media__body">
+                          <div class="slds-page-header__name">
+                              <div class="slds-page-header__name-title">
+                                  <h1>
+                                      <span class="slds-page-header__title slds-truncate">Customer Sign Up. You can upload a maximum of 2MB file.</span>
+                                      <!-- <span class="slds-page-header__title slds-truncate" title="Recently Viewed">TechDicer</span> -->
+                                  </h1>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div> <br/>
+  <!----/header -->
+  <!-- Upload files card -->
+  <lightning-card  variant="Narrow"  title="Upload Files" icon-name="standard:file" if:true={isShow}>
+    <div>
+        <div class="alert alert-warning alert-dismissible fade show" role="alert" >
+            <strong>Note!</strong><span style="padding-left: 10px;">The file must be of type : [.jpg, .csv, .png, .doc, .pdf]</span>
+        </div>
+    </div>
+    <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-1 slds-p-around_small">
+        <label class="slds-form-element__label"><span style="color:red">*</span>Select Account Type</label>
+        <lightning-combobox variant="label-hidden" name="optionSelect" label="Sub Category" required  options={getServiceOption} onchange={changeHandler}  ></lightning-combobox>          
+    </div>   
+    <div if:true={individual} class="slds-var-p-around_small">
+        <lightning-layout multiple-rows>
+            <lightning-layout-item padding="around-small" size="12" medium-device-size="12" large-device-size="12">
+                <lightning-input label="Proof of income / earning" required message-when-value-missing="Please upload a file" name="Proof of Income"
+                data-field="fileName1" onchange={handleFilesChange} type="file" accept={acceptedFormat} data-index="0">
+                </lightning-input>
+                <p class="textColor" if:true={fields.fileName1}>{fields.fileName1}</p>
+            </lightning-layout-item>
+
+            <lightning-layout-item padding="around-small" size="12" medium-device-size="12" large-device-size="12">
+                <lightning-input label="National ID, Passport, DL , Superannuation identification" required message-when-value-missing="Please upload a file" name="National ID"
+                data-field="fileName2" onchange={handleFilesChange} type="file" accept={acceptedFormat} data-index="1">
+                </lightning-input>
+                <p class="textColor" if:true={fields.fileName2}>{fields.fileName2}</p>
+            </lightning-layout-item>
+
+            <lightning-layout-item padding="around-small" size="12" medium-device-size="12" large-device-size="12">
+                <lightning-input label="Latest official company pay slip" required message-when-value-missing="Please upload a file" name="Pay Slip"
+                data-field="fileName3" onchange={handleFilesChange} type="file" accept={acceptedFormat} data-index="2">
+                </lightning-input>
+                <p class="textColor" if:true={fields.fileName3}>{fields.fileName3}</p>
+            </lightning-layout-item>
+
+            <lightning-layout-item padding="around-small" size="12" medium-device-size="12" large-device-size="12">
+                <lightning-input label="Utilities Bill (PNG Power, Water PNG,)" required message-when-value-missing="Please upload a file" name="Utilities Bill"
+                data-field="fileName4" onchange={handleFilesChange} type="file" accept={acceptedFormat} data-index="3">
+                </lightning-input>
+                <p class="textColor" if:true={fields.fileName4}>{fields.fileName4}</p> 
+            </lightning-layout-item>
+
+            <lightning-layout-item padding="around-small" size="12" medium-device-size="12" large-device-size="12">
+                <lightning-input label="Last consecutive 3(three) months' bank statements- internet
+                statements must be stamped" required message-when-value-missing="Please upload a file" name="Bank Statement"
+                data-field="fileName5" onchange={handleFilesChange} type="file" accept={acceptedFormat} data-index="4">
+                </lightning-input>
+                <p class="textColor" if:true={fields.fileName5}>{fields.fileName5}</p> 
+            </lightning-layout-item>
+
+            <lightning-layout-item size="12" class="slds-var-p-top_small">
+                <div if:false={isValid} class="slds-text-color_error slds-text-align_center">Please upload all files</div>
+                <lightning-button class="slds-align_absolute-center" variant="brand" label="Upload Files"
+                    onclick={handleUpload}>
+                </lightning-button>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+    <!-- For Business Account SignUp -->
+    <div if:true={business} class="slds-var-p-around_small">
+        <lightning-layout multiple-rows>
+                <lightning-layout-item padding="around-small" size="12" medium-device-size="12" large-device-size="12">
+                    <lightning-input label="Proof of Company / Business registration" required message-when-value-missing="Please upload a file" name="Proof of Company"
+                    data-field="fileName6" onchange={handleFilesChange} type="file" accept={acceptedFormat} data-index="0">
+                    </lightning-input>
+                    <p class="textColor" if:true={fields.fileName6}>{fields.fileName6}</p>
+                </lightning-layout-item>
+
+                <lightning-layout-item padding="around-small" size="12" medium-device-size="12" large-device-size="12">
+                    <lightning-input label="Director\'s Valid Identification E.g. Driver\'s License, Passport, etc." required message-when-value-missing="Please upload a file" name="Valid Identification"
+                    data-field="fileName7" onchange={handleFilesChange} type="file"  accept={acceptedFormat} data-index="1">
+                    </lightning-input>
+                    <p class="textColor" if:true={fields.fileName7}>{fields.fileName7}</p>
+                </lightning-layout-item>
+
+                <lightning-layout-item padding="around-small" size="12" medium-device-size="12" large-device-size="12">
+                    <lightning-input label="Company registration documents (both sides of sole trader Business
+                    Registration)" required message-when-value-missing="Please upload a file" name="Company Registration Document"
+                    data-field="fileName8" onchange={handleFilesChange} type="file"  accept={acceptedFormat} data-index="2">
+                    </lightning-input>
+                    <p class="textColor" if:true={fields.fileName8}>{fields.fileName8}</p>
+                </lightning-layout-item>
+
+                <lightning-layout-item padding="around-small" size="12" medium-device-size="12" large-device-size="12">
+                    <lightning-input label="TIN Letter" required message-when-value-missing="Please upload a file" name="TIN Letter"
+                    data-field="fileName9" onchange={handleFilesChange} type="file"   accept={acceptedFormat} data-index="3">
+                    </lightning-input>
+                    <p class="textColor" if:true={fields.fileName9}>{fields.fileName9}</p>
+                </lightning-layout-item>
+
+                <lightning-layout-item padding="around-small" size="12" medium-device-size="12" large-device-size="12">
+                    <lightning-input label="Utilities Bill (PNG Power, Water PNG,)" required message-when-value-missing="Please upload a file" name="Utilities Bill"
+                    data-field="fileName10" onchange={handleFilesChange} type="file"   accept={acceptedFormat} data-index="4">
+                    </lightning-input>
+                    <p class="textColor" if:true={fields.fileName10}>{fields.fileName10}</p>
+                </lightning-layout-item>
+
+                <lightning-layout-item padding="around-small" size="12" medium-device-size="12" large-device-size="12">
+                <lightning-input label="Bank Statement (for Business/companies in operation for less than
+                2(two)years)" required message-when-value-missing="Please upload a file" name="Bank Statement"
+                data-field="fileName11" onchange={handleFilesChange} type="file" accept={acceptedFormat} data-index="5">
+                </lightning-input>
+                <p class="textColor" if:true={fields.fileName11}>{fields.fileName11}</p>
+            </lightning-layout-item>
+
+            <lightning-layout-item padding="around-small" size="12" medium-device-size="12" large-device-size="12">
+                <lightning-input label="Internet statements must be stamped" required message-when-value-missing="Please upload a file" name="Internet Statement"
+                data-field="fileName12" onchange={handleFilesChange} type="file" accept={acceptedFormat} data-index="6">
+                </lightning-input>
+                <p class="textColor" if:true={fields.fileName12}>{fields.fileName12}</p>
+            </lightning-layout-item>
+
+            <lightning-layout-item size="12" class="slds-var-p-top_small">
+                <div if:false={isValid} class="slds-text-color_error slds-text-align_center">Please upload all files</div>
+                <lightning-button class="slds-align_absolute-center" variant="brand"  label="Upload Files"
+                    onclick={handleUpload}>
+                </lightning-button>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+  </lightning-card>
+  <!-- /Upload files card -->
+</template>

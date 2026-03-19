@@ -1,0 +1,27 @@
+<apex:page showHeader="false" sidebar="false" controller="CustomerApprovalResultController" standardStylesheets="false">
+	
+	<link href="{!URLFOR($Resource.PublicSite, 'PublicSite/css/bootstrap.min.css')}" rel="stylesheet" />
+	
+	<div id="wrapper" style="padding-left:6%; padding-right:6%">
+		<div class="main" id="contact-form">
+			<header style="padding-left: 20px; padding-bottom: 80px;">
+				<div class="fl">
+					<nav class="navbar navbar-default navbar-fixed-top" role="navigation" style="background-color: #fff; padding-left: 55px;">
+						<div class="container-fluid">
+							<div class="navbar-header">
+								<img style="position:absolute; left: 0px; top: -40px; margin-left: -640px;" src="{!URLFOR($Resource.PublicSite, 'PublicSite/img/logo.png')}" />
+								<div class="page-header">
+							  		<h1>{!title}</h1>
+								</div>
+							</div>
+						</div>
+					</nav>
+				</div>
+			</header>
+
+			<div class="{!resultType}" role="alert" style="margin-top: 45px;">
+				{!resultMessage}
+			</div>
+		</div>
+	</div>
+</apex:page>

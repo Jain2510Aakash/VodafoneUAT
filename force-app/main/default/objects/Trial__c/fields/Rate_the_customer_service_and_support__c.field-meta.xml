@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rate_the_customer_service_and_support__c</fullName>
+    <description>How would you rate the customer service and support provided by the Vodafone?</description>
+    <inlineHelpText>How would you rate the customer service and support provided by the Vodafone?</inlineHelpText>
+    <label>Rate the customer service and support</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>TextArea</type>
+</CustomField>

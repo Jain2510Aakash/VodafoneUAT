@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Plan_Type__c</fullName>
+    <label>Plan Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Voice &amp; Data</fullName>
+                <default>true</default>
+                <label>Voice &amp; Data</label>
+            </value>
+            <value>
+                <fullName>M365</fullName>
+                <default>false</default>
+                <label>M365</label>
+            </value>
+            <value>
+                <fullName>Broadband</fullName>
+                <default>false</default>
+                <label>Broadband</label>
+            </value>
+            <value>
+                <fullName>Telemetry</fullName>
+                <default>false</default>
+                <label>Telemetry</label>
+            </value>
+            <value>
+                <fullName>ICT-OTC</fullName>
+                <default>false</default>
+                <label>ICT-OTC</label>
+            </value>
+            <value>
+                <fullName>Cloud PBX</fullName>
+                <default>false</default>
+                <label>Cloud PBX</label>
+            </value>
+            <value>
+                <fullName>Dedicated Internet</fullName>
+                <default>false</default>
+                <label>Dedicated Internet</label>
+            </value>
+            <value>
+                <fullName>USSD</fullName>
+                <default>false</default>
+                <label>USSD</label>
+            </value>
+            <value>
+                <fullName>SMS Alert</fullName>
+                <default>false</default>
+                <label>SMS Alert</label>
+            </value>
+            <value>
+                <fullName>Voice</fullName>
+                <default>false</default>
+                <label>Voice</label>
+            </value>
+            <value>
+                <fullName>IN</fullName>
+                <default>false</default>
+                <label>IN</label>
+            </value>
+            <value>
+                <fullName>PRI/SIP</fullName>
+                <default>false</default>
+                <label>PRI/SIP</label>
+            </value>
+            <value>
+                <fullName>WAN</fullName>
+                <default>false</default>
+                <label>WAN</label>
+            </value>
+            <value>
+                <fullName>Data Topup</fullName>
+                <default>false</default>
+                <label>Data Topup</label>
+            </value>
+            <value>
+                <fullName>PREPAID</fullName>
+                <default>false</default>
+                <label>PREPAID</label>
+            </value>
+            <value>
+                <fullName>Colocation</fullName>
+                <default>false</default>
+                <label>Colocation</label>
+            </value>
+            <value>
+                <fullName>IAAS</fullName>
+                <default>false</default>
+                <label>IAAS</label>
+            </value>
+            <value>
+                <fullName>Disaster Recovery</fullName>
+                <default>false</default>
+                <label>Disaster Recovery</label>
+            </value>
+            <value>
+                <fullName>Contact Center</fullName>
+                <default>false</default>
+                <label>Contact Center</label>
+            </value>
+            <value>
+                <fullName>PRI</fullName>
+                <default>false</default>
+                <label>PRI</label>
+            </value>
+            <value>
+                <fullName>SIP</fullName>
+                <default>false</default>
+                <label>SIP</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

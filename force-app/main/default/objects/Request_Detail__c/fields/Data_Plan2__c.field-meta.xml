@@ -1,0 +1,545 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Plan2__c</fullName>
+    <label>Data Plan2</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>POST Flix 150</fullName>
+                <default>false</default>
+                <label>POST Flix 150</label>
+            </value>
+            <value>
+                <fullName>POST Flix 200</fullName>
+                <default>false</default>
+                <label>POST Flix 200</label>
+            </value>
+            <value>
+                <fullName>POST Flix 50</fullName>
+                <default>false</default>
+                <label>POST Flix 50</label>
+            </value>
+            <value>
+                <fullName>POST Flixplus 1000</fullName>
+                <default>false</default>
+                <label>POST Flixplus 1000</label>
+            </value>
+            <value>
+                <fullName>POST Flixplus 200</fullName>
+                <default>false</default>
+                <label>POST Flixplus 200</label>
+            </value>
+            <value>
+                <fullName>POST Flixplus 300</fullName>
+                <default>false</default>
+                <label>POST Flixplus 300</label>
+            </value>
+            <value>
+                <fullName>POST Flixplus 600</fullName>
+                <default>false</default>
+                <label>POST Flixplus 600</label>
+            </value>
+            <value>
+                <fullName>POST Moblise Broadband Lite (C) Default</fullName>
+                <default>false</default>
+                <label>POST Moblise Broadband Lite (C) Default</label>
+            </value>
+            <value>
+                <fullName>POST Moblise Broadband Mega (C) Default</fullName>
+                <default>false</default>
+                <label>POST Moblise Broadband Mega (C) Default</label>
+            </value>
+            <value>
+                <fullName>POST Moblise Broadband Supa (C) Default</fullName>
+                <default>false</default>
+                <label>POST Moblise Broadband Supa (C) Default</label>
+            </value>
+            <value>
+                <fullName>POST OFFICE 100</fullName>
+                <default>false</default>
+                <label>POST OFFICE 100</label>
+            </value>
+            <value>
+                <fullName>POST OFFICE 150</fullName>
+                <default>false</default>
+                <label>POST OFFICE 150</label>
+            </value>
+            <value>
+                <fullName>POST OFFICE 200</fullName>
+                <default>false</default>
+                <label>POST OFFICE 200</label>
+            </value>
+            <value>
+                <fullName>POST OFFICE 400</fullName>
+                <default>false</default>
+                <label>POST OFFICE 400</label>
+            </value>
+            <value>
+                <fullName>POST OFFICE 60</fullName>
+                <default>false</default>
+                <label>POST OFFICE 60</label>
+            </value>
+            <value>
+                <fullName>POST Office 750</fullName>
+                <default>false</default>
+                <label>POST Office 750</label>
+            </value>
+            <value>
+                <fullName>POST Telemetry 10</fullName>
+                <default>false</default>
+                <label>POST Telemetry 10</label>
+            </value>
+            <value>
+                <fullName>POST Telemetry 15</fullName>
+                <default>false</default>
+                <label>POST Telemetry 15</label>
+            </value>
+            <value>
+                <fullName>Post Telemetry Lite</fullName>
+                <default>false</default>
+                <label>Post Telemetry Lite</label>
+            </value>
+            <value>
+                <fullName>POST Telemetry Mega</fullName>
+                <default>false</default>
+                <label>POST Telemetry Mega</label>
+            </value>
+            <value>
+                <fullName>POST Telemetry Supa</fullName>
+                <default>false</default>
+                <label>POST Telemetry Supa</label>
+            </value>
+            <value>
+                <fullName>POST WAF Telemetry Lite</fullName>
+                <default>false</default>
+                <label>POST WAF Telemetry Lite</label>
+            </value>
+            <value>
+                <fullName>Mobile Office</fullName>
+                <default>false</default>
+                <label>Mobile Office</label>
+            </value>
+            <value>
+                <fullName>Mobile Office 5</fullName>
+                <default>false</default>
+                <label>Mobile Office 5</label>
+            </value>
+            <value>
+                <fullName>Mobile Office 7</fullName>
+                <default>false</default>
+                <label>Mobile Office 7</label>
+            </value>
+            <value>
+                <fullName>Data Premium</fullName>
+                <default>false</default>
+                <label>Data Premium</label>
+            </value>
+            <value>
+                <fullName>POST Flixplus 50</fullName>
+                <default>false</default>
+                <label>POST Flixplus 50</label>
+            </value>
+            <value>
+                <fullName>POST Flixplus 100</fullName>
+                <default>false</default>
+                <label>POST Flixplus 100</label>
+            </value>
+            <value>
+                <fullName>POST Flixplus 130</fullName>
+                <default>false</default>
+                <label>POST Flixplus 130</label>
+            </value>
+            <value>
+                <fullName>POST APN Fee</fullName>
+                <default>false</default>
+                <label>POST APN Fee</label>
+            </value>
+            <value>
+                <fullName>POST Blaze Zero</fullName>
+                <default>false</default>
+                <label>POST Blaze Zero</label>
+            </value>
+            <value>
+                <fullName>POST IPP RED Flix Lite</fullName>
+                <default>false</default>
+                <label>POST IPP RED Flix Lite</label>
+            </value>
+            <value>
+                <fullName>POST Red Flix 220</fullName>
+                <default>false</default>
+                <label>POST Red Flix 220</label>
+            </value>
+            <value>
+                <fullName>POST Red Flix 280</fullName>
+                <default>false</default>
+                <label>POST Red Flix 280</label>
+            </value>
+            <value>
+                <fullName>Mobile Office Gold</fullName>
+                <default>false</default>
+                <label>Mobile Office Gold</label>
+            </value>
+            <value>
+                <fullName>POST Red Flix 200</fullName>
+                <default>false</default>
+                <label>POST Red Flix 200</label>
+            </value>
+            <value>
+                <fullName>POST Red Flix 300</fullName>
+                <default>false</default>
+                <label>POST Red Flix 300</label>
+            </value>
+            <value>
+                <fullName>Post Telemetry 40</fullName>
+                <default>false</default>
+                <label>Post Telemetry 40</label>
+            </value>
+            <value>
+                <fullName>POST Telemetry ATM Plan</fullName>
+                <default>false</default>
+                <label>POST Telemetry ATM Plan</label>
+            </value>
+            <value>
+                <fullName>MD5 Bonus</fullName>
+                <default>false</default>
+                <label>MD5 Bonus</label>
+            </value>
+            <value>
+                <fullName>MD10 Bonus</fullName>
+                <default>false</default>
+                <label>MD10 Bonus</label>
+            </value>
+            <value>
+                <fullName>MD20 Bonus</fullName>
+                <default>false</default>
+                <label>MD20 Bonus</label>
+            </value>
+            <value>
+                <fullName>POST Telemetry 45</fullName>
+                <default>false</default>
+                <label>POST Telemetry 45</label>
+            </value>
+            <value>
+                <fullName>Mobile Data 50</fullName>
+                <default>false</default>
+                <label>Mobile Data 50</label>
+            </value>
+            <value>
+                <fullName>POST Telemetry 55</fullName>
+                <default>false</default>
+                <label>POST Telemetry 55</label>
+            </value>
+            <value>
+                <fullName>POST VTS 50</fullName>
+                <default>false</default>
+                <label>POST VTS 50</label>
+            </value>
+            <value>
+                <fullName>POST RCM Shared Data Plan</fullName>
+                <default>false</default>
+                <label>POST RCM Shared Data Plan</label>
+            </value>
+            <value>
+                <fullName>FREE Email IPP - $5</fullName>
+                <default>false</default>
+                <label>FREE Email IPP - $5</label>
+            </value>
+            <value>
+                <fullName>FREE Email IPP- $10</fullName>
+                <default>false</default>
+                <label>FREE Email IPP- $10</label>
+            </value>
+            <value>
+                <fullName>POST Flixplus 120</fullName>
+                <default>false</default>
+                <label>POST Flixplus 120</label>
+            </value>
+            <value>
+                <fullName>Air Fibre Lite</fullName>
+                <default>false</default>
+                <label>Air Fibre Lite</label>
+            </value>
+            <value>
+                <fullName>Air Fibre Supa</fullName>
+                <default>false</default>
+                <label>Air Fibre Supa</label>
+            </value>
+            <value>
+                <fullName>Air Fibre Mega</fullName>
+                <default>false</default>
+                <label>Air Fibre Mega</label>
+            </value>
+            <value>
+                <fullName>Air Fibre Ultra</fullName>
+                <default>false</default>
+                <label>Air Fibre Ultra</label>
+            </value>
+            <value>
+                <fullName>Air Fibre Freedom</fullName>
+                <default>false</default>
+                <label>Air Fibre Freedom</label>
+            </value>
+            <value>
+                <fullName>POST Telemetry Plan</fullName>
+                <default>false</default>
+                <label>POST Telemetry Plan</label>
+            </value>
+            <value>
+                <fullName>POST Redflix 700</fullName>
+                <default>false</default>
+                <label>POST Redflix 700</label>
+            </value>
+            <value>
+                <fullName>POST IPP Red Flix Supa</fullName>
+                <default>false</default>
+                <label>POST IPP Red Flix Supa</label>
+            </value>
+            <value>
+                <fullName>POST IPP Red Flix Mega</fullName>
+                <default>false</default>
+                <label>POST IPP Red Flix Mega</label>
+            </value>
+            <value>
+                <fullName>Red Flix 400</fullName>
+                <default>false</default>
+                <label>Red Flix 400</label>
+            </value>
+            <value>
+                <fullName>POST IPP Red Flix Freedom</fullName>
+                <default>false</default>
+                <label>POST IPP Red Flix Freedom</label>
+            </value>
+            <value>
+                <fullName>POST Anytime Lite</fullName>
+                <default>false</default>
+                <label>POST Anytime Lite</label>
+            </value>
+            <value>
+                <fullName>POST Anytime Supa</fullName>
+                <default>false</default>
+                <label>POST Anytime Supa</label>
+            </value>
+            <value>
+                <fullName>POST Anytime Mega</fullName>
+                <default>false</default>
+                <label>POST Anytime Mega</label>
+            </value>
+            <value>
+                <fullName>POST Anytime Ultra</fullName>
+                <default>false</default>
+                <label>POST Anytime Ultra</label>
+            </value>
+            <value>
+                <fullName>POST Anytime Freedom</fullName>
+                <default>false</default>
+                <label>POST Anytime Freedom</label>
+            </value>
+            <value>
+                <fullName>PWC Shared plan</fullName>
+                <default>false</default>
+                <label>PWC Shared plan</label>
+            </value>
+            <value>
+                <fullName>MD1</fullName>
+                <default>false</default>
+                <label>MD1</label>
+            </value>
+            <value>
+                <fullName>MD2</fullName>
+                <default>false</default>
+                <label>MD2</label>
+            </value>
+            <value>
+                <fullName>POST Telemetry 5GB_$15</fullName>
+                <default>false</default>
+                <label>POST Telemetry 5GB_$15</label>
+            </value>
+            <value>
+                <fullName>Data X10</fullName>
+                <default>false</default>
+                <label>Data X10</label>
+            </value>
+            <value>
+                <fullName>Data X15</fullName>
+                <default>false</default>
+                <label>Data X15</label>
+            </value>
+            <value>
+                <fullName>Data X25</fullName>
+                <default>false</default>
+                <label>Data X25</label>
+            </value>
+            <value>
+                <fullName>Data X50</fullName>
+                <default>false</default>
+                <label>Data X50</label>
+            </value>
+            <value>
+                <fullName>Data X100</fullName>
+                <default>false</default>
+                <label>Data X100</label>
+            </value>
+            <value>
+                <fullName>Data X200</fullName>
+                <default>false</default>
+                <label>Data X200</label>
+            </value>
+            <value>
+                <fullName>POST Pacific Islands Art Ltd Shared Plan</fullName>
+                <default>false</default>
+                <label>POST Pacific Islands Art Ltd Shared Plan</label>
+            </value>
+            <value>
+                <fullName>POST 3GB_$5 Mobile Data TopUp</fullName>
+                <default>false</default>
+                <label>POST 3GB_$5 Mobile Data TopUp</label>
+            </value>
+            <value>
+                <fullName>POST 8GB_$10 Mobile Data TopUp</fullName>
+                <default>false</default>
+                <label>POST 8GB_$10 Mobile Data TopUp</label>
+            </value>
+            <value>
+                <fullName>POST 12GB_$15 Mobile Data TopUp</fullName>
+                <default>false</default>
+                <label>POST 12GB_$15 Mobile Data TopUp</label>
+            </value>
+            <value>
+                <fullName>POST 25GB_$25 Mobile Data TopUp</fullName>
+                <default>false</default>
+                <label>POST 25GB_$25 Mobile Data TopUp</label>
+            </value>
+            <value>
+                <fullName>POST 50GB_$50 Mobile Data TopUp</fullName>
+                <default>false</default>
+                <label>POST 50GB_$50 Mobile Data TopUp</label>
+            </value>
+            <value>
+                <fullName>Post Wormald Monitoring System</fullName>
+                <default>false</default>
+                <label>Post Wormald Monitoring System</label>
+            </value>
+            <value>
+                <fullName>POST Blaze 10 Plus</fullName>
+                <default>false</default>
+                <label>POST Blaze 10 Plus</label>
+            </value>
+            <value>
+                <fullName>Red Flix 50 Bonus</fullName>
+                <default>false</default>
+                <label>Red Flix 50 Bonus</label>
+            </value>
+            <value>
+                <fullName>POST REDFLIX 50 BONUS</fullName>
+                <default>false</default>
+                <label>POST REDFLIX 50 BONUS</label>
+            </value>
+            <value>
+                <fullName>POST REDFLIX 140 BONUS</fullName>
+                <default>false</default>
+                <label>POST REDFLIX 140 BONUS</label>
+            </value>
+            <value>
+                <fullName>POST REDFLIX 250 BONUS</fullName>
+                <default>false</default>
+                <label>POST REDFLIX 250 BONUS</label>
+            </value>
+            <value>
+                <fullName>POST REDFLIX 350 BONUS</fullName>
+                <default>false</default>
+                <label>POST REDFLIX 350 BONUS</label>
+            </value>
+            <value>
+                <fullName>POST REDFLIX 400 BONUS</fullName>
+                <default>false</default>
+                <label>POST REDFLIX 400 BONUS</label>
+            </value>
+            <value>
+                <fullName>POST REDFLIX 600 BONUS</fullName>
+                <default>false</default>
+                <label>POST REDFLIX 600 BONUS</label>
+            </value>
+            <value>
+                <fullName>POST Telemetry 25_$25VEP_500MB</fullName>
+                <default>false</default>
+                <label>POST Telemetry 25_$25VEP_500MB</label>
+            </value>
+            <value>
+                <fullName>Red Flix Ultra</fullName>
+                <default>false</default>
+                <label>Red Flix Ultra</label>
+            </value>
+            <value>
+                <fullName>POST IPP Anytime 20</fullName>
+                <default>false</default>
+                <label>POST IPP Anytime 20</label>
+            </value>
+            <value>
+                <fullName>POST BLAZE 10</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>POST BLAZE 10</label>
+            </value>
+            <value>
+                <fullName>POST BLAZE 18</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>POST BLAZE 18</label>
+            </value>
+            <value>
+                <fullName>POST BLAZE 20</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>POST BLAZE 20</label>
+            </value>
+            <value>
+                <fullName>POST BLAZE 30</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>POST BLAZE 30</label>
+            </value>
+            <value>
+                <fullName>POST BLAZE 8</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>POST BLAZE 8</label>
+            </value>
+            <value>
+                <fullName>POST Blaze 50</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>POST Blaze 50</label>
+            </value>
+            <value>
+                <fullName>POST Business Data 100</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>POST Business Data 100</label>
+            </value>
+            <value>
+                <fullName>POST Business Data Plan</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>POST Business Data Plan</label>
+            </value>
+            <value>
+                <fullName>POST Flix 100</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>POST Flix 100</label>
+            </value>
+            <value>
+                <fullName>POST Flix 130</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>POST Flix 130</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>After_Discount_Excl_GST__c</fullName>
+    <label>After Discount(Excl. GST)</label>
+    <summarizedField>Invoice_Line_Item__c.After_Discount_Excl_GST__c</summarizedField>
+    <summaryForeignKey>Invoice_Line_Item__c.Invoice__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

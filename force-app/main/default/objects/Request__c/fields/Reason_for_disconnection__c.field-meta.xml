@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_for_disconnection__c</fullName>
+    <label>Reason for disconnection</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Cost cutting</fullName>
+                <default>false</default>
+                <label>Cost cutting</label>
+            </value>
+            <value>
+                <fullName>Leaving the country</fullName>
+                <default>false</default>
+                <label>Leaving the country</label>
+            </value>
+            <value>
+                <fullName>Moving to another network</fullName>
+                <default>false</default>
+                <label>Moving to another network</label>
+            </value>
+            <value>
+                <fullName>Port to Prepay</fullName>
+                <default>false</default>
+                <label>Port to Prepay</label>
+            </value>
+            <value>
+                <fullName>Contract expiring</fullName>
+                <default>false</default>
+                <label>Contract expiring</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

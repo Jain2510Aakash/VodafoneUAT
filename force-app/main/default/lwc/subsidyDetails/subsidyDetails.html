@@ -1,0 +1,116 @@
+<template>
+    <template if:true={spinner}>
+        <lightning-spinner size="small" variant="brand"></lightning-spinner>
+    </template>
+    <lightning-card>
+        <div class="page-content" style="padding: 0px 0px 10px 0px;">            
+            <div class="slds-text-align_right">
+                <button type="button"  style="text-transform:uppercase;" class="slds-button slds-button_brand" id="submitButton" onclick={openSubsidyModel}>Create Subsidy</button>
+            </div>
+        </div>
+        <div style=" width:100%;margin:0 auto; background-color: white;" class="slot-body" >
+            <table  class="sldc-table" if:true={subsidyList}>
+                <thead>
+                    <tr style="background-color: rgb(238, 242, 243)">
+                        <th style="width: 20%;">Name</th>
+                        <th style="width: 20%;">Opportunity Name</th>
+                        <th style="width: 20%;">Account Name</th>
+                        <th style="width: 20%;">Total Amount</th>                   
+                        <th style="width: 20%;">Created Date</th>
+                        <!-- <th class="slds-text-align_center" style="width:15%;">Action</th> -->
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={subsidyList} for:item="item" for:index="index">
+                        <tr key={item.Id} data-key={item.Id} data-scope="row">
+                            <td>
+                                <a href="javascript:void(0);" style="color:rgb(81, 162, 239);" onclick={openDetailLayout} data-tras-id={item.Id}>{item.Name}</a>                             
+                            </td>
+                            <td>{item.Opportunity__r.Name} </td>
+                            <td>{item.Account__r.Name}</td>
+                            <td><span>{item.Opportunity__r.Currency_Type__c}</span> {item.Total_Amount__c}</td>
+                            <td>
+                                <lightning-formatted-date-time value={item.CreatedDate} year="numeric" month="2-digit" day="2-digit" ></lightning-formatted-date-time>         
+                            </td>                            
+                            <!-- <td class="slds-text-align_center">
+                                <button class="slds-button slds-button_neutral" value={item.Id} onclick={sendInvoiceToCustomer} >Send</button>
+                                <button class="slds-button slds-button_neutral" value={item.Id} onclick={navigateToVisualForcePage} >View</button>
+                            </td> -->
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div> 
+    </lightning-card>
+     <!-- Model Start-->
+     <template if:true={showModel}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container slds-modal__container_More_Class">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" disabled={disableBtn} title="closeProcessModal" onclick={closeModel}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium slds-hyphenate">{actionTxt}</h2>
+                </header>
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-m-p-arround" style="min-height:250px">
+                    <template if:true={spinner}>
+                        <lightning-spinner variant="brand" size="large" title="Processing..">
+                            <span> Please do not click back button </span>
+                        </lightning-spinner>
+                    </template>       
+                    <div class="slds-text-align_right">                                      
+                        <div class="padding_10">                                        
+                            <table class="sldc-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 45%;">Product</th>
+                                        <th style="width: 20%;">Term</th>
+                                        <th style="width: 10%;">Unit Price</th>
+                                        <th style="width: 10%;">Quantity__c</th>
+                                        <th style="width: 10%;">Total Price</th>   
+                                        <th style="width: 5%;"></th>                                    
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={subsidyLineItem} for:item="item" for:index="index">
+                                        <tr key={item.Id} style="text-transform: uppercase;">    
+                                            <td>                                               
+                                                {item.ProductName} | {item.ProductCode}
+                                            </td>
+                                            <td>
+                                                <lightning-input class="validate" type="number" name="term" data-id={index}  min="1" max-length="3" max={termMaxValue}
+                                                variant="label-hidden" onchange={handleChange} value={item.Term__c} step="0.1" required data-atr="req" >
+                                                </lightning-input>
+                                            </td>
+                                            <td>
+                                                {item.Unit_Price__c}
+                                            </td>
+                                            <td>
+                                                {item.Quantity__c}
+                                            </td>
+                                            <td>
+                                                {item.Sub_Total__c}
+                                            </td>
+                                            <td style="text-align:center;">                                              
+                                                <lightning-button-icon data-id={index} id={index} icon-name="action:delete" onclick={deleteItem}></lightning-button-icon>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>                                
+                    </div>   
+                </div>
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer">                  
+                    <button type="button" class="slds-button slds-button_brand"  onclick={saveAction}>Save</button>  
+                    <button type="button" class="slds-button slds-button_destructive" onclick={closeModel}>Cancel</button>                        
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template> 
+</template>

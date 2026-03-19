@@ -1,0 +1,123 @@
+<template>
+    <div if:true={spinner1} >
+        <lightning-spinner variant="brand" 
+                           alternative-text="Loading..."     
+                           size="medium">
+        </lightning-spinner>
+    </div>
+    <lightning-card>
+       
+        <div class="slds-grid slds-m-top_small">
+            <div class="slds-grid slds-wrap slds-size_1-of-1">
+                <div class="slds-col slds-size_1-of-3 slds-p-left_small">
+                    <lightning-combobox name="Status" label="Status" value={status} options={statusOptions} onchange={handleStatus}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-left_small">
+                    <div class="slds-col">
+                        <span class="slds-form-element__label">Perpectual Software</span>
+                    </div>
+                    <div class="slds-col slds-p-top_x-small">
+                        <lightning-input type="toggle" name="term duration" label="" checked={termDuration} onchange={handleTermDuration}  message-toggle-active="" message-toggle-inactive="" ></lightning-input> <br/>
+                    </div>
+                </div>
+                <div  class="slds-col slds-size_1-of-3 slds-p-right_small slds-text-align_right" style="padding-top: 24px;">
+                    <button class="slds-button slds-button_brand" onclick={refresh} title="Refresh">Refresh</button>
+                    <button class="slds-button slds-button_brand" onclick={newSubscription} title="+ New Subscription">+ New Subscription</button>  
+                </div>
+            </div>
+        </div>
+       
+        <div class="slds-p-around_small">
+            <div>
+                <div class="alert alert-warning alert-dismissible fade show" role="alert" >
+                    <strong>Note!</strong><span style="padding-left: 10px;">There is a delay of up to 4 hours between the time a subscription is activated and when its activation status is updated on the list of customer's subscriptions.</span>
+                </div>
+            </div>
+            <div style="background-color: rgb(242, 242, 242);" class="slds-p-around_small">
+                <table class="sldc-table"  style="background-color: rgb(242, 242, 242); text-align:center;">
+                    <thead>
+                        <tr class="slds-line-height_reset" style="text-align:center;">
+                            <th style="width: 15%; text-align: left;"> Name </th>
+                            <!-- <th style="width: 12%; text-align: left;"> Subscription id</th> -->
+                            <th style="width: 15%; text-align: left;">Quantity</th>
+                            <th style="width: 8%; text-align: left;">Status</th>
+                            <th style="width: 13%; text-align: left;">Subscription Id</th>
+                            <th style="width: 10%; text-align: left;">Expire/Renewal Date</th>
+                            <th style="width: 10%; text-align: left;">Billing Frequency</th>
+                            <th style="width: 9%; text-align: left;">Term Duration</th>
+                            <th style="width: 10%; text-align: left;">Product Category</th>
+                            <th style="width: 10%; text-align: left;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={Subscriptions} for:item="subs" for:index="index">
+                            <tr key={subs.Id} style="padding-top: 1%; padding-bottom: 1%;">
+                                <td>
+                                    <p style="color:red;">{subs.Full_Name__c}</p>
+                                    <!-- <p> {subs.productCode}</p> -->
+                                </td>
+                                <!-- <td>
+                                    {subs.Subscription__c}
+                                </td> -->
+                                <td >
+                                    {subs.Quantity__c}
+                                </td>
+                                <td>
+                                    {subs.Status__c}
+                                </td> 
+                                <td>
+                                    {subs.SubscriptionId__c}
+                                </td>
+                                <td>
+                                    <!-- <div style="padding-right:30px;">
+                                        {subs.Expired_Date}
+                                    </div> -->
+                                    <p>{subs.expiredMsg}</p>                              
+                                    <p>{subs.Expired_Date}</p>   
+                                </td>
+                                <td>
+                                    {subs.Billing_Frequency__c}
+                                </td>
+                                <td>
+                                    {subs.Term_Duration__c}
+                                </td>
+                                <td>
+                                    {subs.Category__c}
+                                </td>
+                                <td >
+                                        <button if:false={subs.cancelButton} class="slds-button slds-button_brand" data-id={subs.Id} title="Manage" onclick={handleManage} disabled={subs.isManage}> Manage</button>
+                                        <button if:false={subs.cancelButton} class="slds-button slds-button_brand" style="margin-top:5px; margin-left:0px;" data-id={subs.Id} title="Schedule" onclick={handleManageRenewal} disabled={subs.isManageRenewal}> Schedule</button>      
+                                        <button if:true={subs.cancelButton} class="slds-button slds-button_brand" style="margin-top:5px; margin-left:0px;" data-id={subs.Id} title="Cancel" onclick={handleCancelSubs} disabled={subs.isCancelledBtn}> Cancel</button>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+                <div if:true={spinner} class="slds-spinner_inline spinner-padding">
+                    <lightning-spinner variant="brand" 
+                                       alternative-text="Loading..."     
+                                       size="medium">
+                    </lightning-spinner>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+
+      <!-- Call the child component. -->
+      <template if:true={isAddSubs}>
+        <c-new-subscription  record-id={recordId} onmodal={closemodal} oncrosscliked={closemodal}></c-new-subscription>
+    </template>
+     <!-- modal open when click on Manage button.-->
+     <template if:true={isManage}>
+        <c-manage-subscriptions record-id ={subsLineItemId} onmanagemodal={manageModal}></c-manage-subscriptions>
+    </template>
+     <!-- modal open when click on Manage button.-->
+     <template if:true={isManageRenewal}>
+        <c-manage-renewal record-id ={subsLineItemId} onmanagerenewalmodel={manageRenewalModal}></c-manage-renewal>
+    </template>
+
+     <!-- Customer Modal form.-->
+     <!-- <template if:true={isNewCustomer}>
+        <c-customer-form onmanagemodal={newCustomerModal}></c-customer-form>
+    </template> -->
+</template>

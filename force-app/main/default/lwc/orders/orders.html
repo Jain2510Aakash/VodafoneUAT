@@ -1,0 +1,79 @@
+<template>
+    <lightning-card>
+        <div class="slds-p-around_small">
+            <div style="background-color: rgb(242, 242, 242);" class="slds-p-around_small">
+            
+                <table class="sldc-table"  style="background-color: rgb(242, 242, 242); text-align:center;">
+                    <thead>
+                        <tr class="slds-line-height_reset" style="text-align:center;">
+                            <th style="width: 15%; text-align: left;"> Order Id </th>
+                            <th style="width: 13%; text-align: left;"> Date and Time</th>
+                            <!-- <th style="width: 10%; text-align: left;">Billing Frequency</th> -->
+                            <th style="width: 10%; text-align: left;">Number of Items</th>
+                            <th style="width: 15%; text-align: left;">Currency</th>
+                            <th style="width: 12%; text-align: left;">Total Price(AUD)</th>
+                            <th style="width: 10%; text-align: left;">Order Status</th>
+                            <!-- <th style="width: 10%; text-align: left;">Action</th> -->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template if:true={subsList} for:each={subsList} for:item="subs" for:index="index">
+                            <tr key={subs.Id} style="padding-top: 1%; padding-bottom: 1%;">
+                                <td>
+                                    <a style="color:red;" data-id={subs.Id} data-price={subs.Total_price_of_all_items__c} data-name={subs.Name} onclick={handleIdClick}>{subs.Name}</a>
+                                </td>
+                                <td>
+                                    {subs.CreatedDate}
+                                </td>
+                                <!-- <td >
+                                    {subs.Billing_Frequency__c}
+                                </td> -->
+                                <td>
+                                    {subs.Number_of_Items__c}
+                                </td>
+                                <td>
+                                    <!-- {subs.currency} --> <p>AUD</p>
+                                </td>
+                                <td>
+                                    <p>$<lightning-formatted-number value={subs.Total_price_of_all_items__c}></lightning-formatted-number></p>   
+                                </td>
+                                <td>
+                                    <div if:true={subs.statusCompleteFlag}>
+                                        <lightning-icon icon-name="action:approval" alternative-text="Approved" size="xx-small" style="padding:4px;" title="Approved"></lightning-icon>
+                                        &nbsp;<span>{subs.status}</span>
+                                        </div>
+                                        <div if:true={subs.statusPendingFlag}>
+                                            <lightning-icon icon-name="action:more" alternative-text="Pending" size="xx-small" style="padding:4px;" title="Pending"></lightning-icon>
+                                            &nbsp;<span>{subs.status}</span>
+                                        </div>
+                                        <div if:true={subs.statusCancelFlag}>
+                                            <lightning-icon icon-name="standard:first_non_empty" alternative-text="Cancelled" size="xx-small" style="padding:4px;" title="Cancelled"></lightning-icon>
+                                            &nbsp;<span>{subs.status}</span>
+                                        </div>
+                                </td>
+                                <!-- <td >
+                                        <lightning-button style="width: 11%;" data-id={subs.Id} variant="brand" label="Manage"
+                                            title="Destructive action" onclick={handleManage} class="slds-m-left_x-small">
+                                        </lightning-button>
+                                </td> -->
+                            </tr>
+                        </template>
+                       
+                    </tbody>
+                </table>
+                <div if:true={spinner} class="slds-spinner_inline spinner-padding">
+                    <lightning-spinner variant="brand" 
+                                       alternative-text="Loading..."     
+                                       size="medium">
+                    </lightning-spinner>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+
+    <!-- Open Order detail modal -->
+    <template if:true={openModal}>
+        <c-order-details order={orderDetail} onmodal={closeModal}></c-order-details>
+    </template>
+
+</template>

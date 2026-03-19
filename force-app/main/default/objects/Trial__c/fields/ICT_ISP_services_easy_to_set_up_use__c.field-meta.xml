@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ICT_ISP_services_easy_to_set_up_use__c</fullName>
+    <description>Were the ICT and ISP services easy to set up and use? Did you require any assistance or support?</description>
+    <inlineHelpText>Were the ICT and ISP services easy to set up and use? Did you require any assistance or support?</inlineHelpText>
+    <label>ICT &amp; ISP services easy to set up &amp; use</label>
+    <length>32768</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

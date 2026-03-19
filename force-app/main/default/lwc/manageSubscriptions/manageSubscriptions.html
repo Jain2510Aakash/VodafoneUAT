@@ -1,0 +1,99 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+        aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <!-- modal header start -->
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close"
+                    onclick={hideModalBox}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                        size="small"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Manage Subscription</h2>
+            </header>
+
+            <!-- modal body start -->
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <!-- spinner -->
+                <template if:true={spinner}>
+                    <lightning-spinner alternative-text="Loading" size="large" class="spinnerClass"></lightning-spinner>
+                </template>
+                
+                <p>Subscription Id: {subsDetails.subscritptionId}</p>
+                <br>
+                <h2><b>Details</b></h2>
+                <lightning-input name="subscriptionName" data-field="name" value={subsDetails.name} label="Subscription nickname" required onchange={handleInputs} ></lightning-input>
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-6">
+                        <lightning-input type="Number" name="quantity" class="validate" message-when-range-underflow={subsDetails.qtyErrorMsg} min={subsDetails.minimumQuantity} data-field="quantity" value={subsDetails.quantity} label="Quantity" required  onchange={handleQuantity} disabled={qtyDsbl}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-6 slds-m-top_x-large slds-p-left_x-small">
+                        <span>Licenses</span>
+                    </div>
+                </div>
+                <!-- <span if:true={errorMsg} style="color:red">You can't decrease the quantity.</span>
+                <span if:true={errorNo} style="color:red">You must choose atleast 1 quantity.</span> -->
+                <br>
+                <p><b>Important:</b> You can only reduce the seat quantity within the cancellation window.</p>
+                <br>
+
+                <p>Status</p>
+                <lightning-input type="radio" label="Active" name="Status" data-field="status" value="Active" checked={isActive} onchange={handleInputs} ></lightning-input>
+
+                <div class="slds-m-left_xx-large">
+                    <!-- <span>Renews on Friday, October 27, 2023 at 5:30 AM GMT+5:30</span> -->
+                    <span>{subsDetails.renewDate}</span>
+                    <br><br>
+                    <lightning-input type="checkbox" data-field="autoRenew" label="Auto-renew" name="autoRenew" checked={subsDetails.autoRenew} onclick={handleInputs}><!--disabled={subsDetails.flag}--></lightning-input>
+                    <!-- <br>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-12">
+                            <lightning-input style="width:40px" type="date" name="date" value={renewalDate} label="Manage renewal" variant="label-hidden" onchange={handleInputs}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_4-of-12 slds-m-around_xx-small">
+                            <span>Manage renewal</span>
+                        </div>
+                    </div> -->
+                </div>
+                <div if:false={subsDetails.isSoftware}>
+                <lightning-input type="radio" label="Suspended" name="Status" data-field="status" value="Suspended" checked={isSuspend} onchange={handleInputs}></lightning-input>
+                </div>
+                <lightning-input type="radio" label="Cancel subscription" name="Status" data-field="status" value="Deleted" checked={isCancel} onchange={handleInputs} disabled={subsDetails.flag}></lightning-input>
+                <br>
+                <div class="slds-m-left_xx-large">
+                    <span>{subsDetails.cancelDate}</span>
+                </div>
+
+                <lightning-combobox name="termDuration" data-field="termDuration" value={subsDetails.termDuration} label="Term duration" disabled onchange={handleInputs} options={termOptions}></lightning-combobox>
+    
+                <div class=" slds-m-bottom_medium">
+                    <lightning-combobox label="Billing Frequency" data-field="billingFrq" value={subsDetails.billingFrq}  disabled onchange={handleInputs} options={subsDetails.billingOptions}></lightning-combobox>
+                 </div>
+                <!-- <span>Billing Frequency</span><br>
+                <span>{subsDetails.billingFrq}</span><br><br> -->
+
+                <!-- <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-12">
+                        <lightning-input style="width:40px" type="date" name="mngBillFreq" value={mngBillFreq}
+                            label="Manage billing frequency" variant="label-hidden" onchange={handleInputs}>
+                        </lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_4-of-12 slds-m-around_xx-small">
+                        <span>Manage billing frequency</span>
+                    </div>
+                </div> -->
+            </div>
+
+            <!-- modal footer start-->
+            <footer class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" onclick={handleSubmit} disabled = {submitbtnDsbl}>Submit</button>
+                <button class="slds-button slds-button_neutral" onclick={hideModalBox}>Cancel</button>
+            </footer>
+
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+
+</template>

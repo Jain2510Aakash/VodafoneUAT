@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copy_of_All</fullName>
+    <columns>NAME</columns>
+    <columns>Customer_Name__c</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>Contract_Term_Months__c</columns>
+    <columns>Contract_Value__c</columns>
+    <columns>Customer_Site_Name__c</columns>
+    <columns>Expected_Closure_Date__c</columns>
+    <columns>ICT_Sales_Representative__c</columns>
+    <columns>ICT_Service_Type__c</columns>
+    <columns>Monthly_Recurring_Revenue__c</columns>
+    <columns>Project_Duration__c</columns>
+    <columns>Service_Details__c</columns>
+    <columns>Start_Date__c</columns>
+    <columns>Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ICT_Sales_Representative__c</field>
+        <operation>equals</operation>
+        <value>Gregory Mataenge</value>
+    </filters>
+    <label>Gregory - ICT Projects</label>
+</ListView>

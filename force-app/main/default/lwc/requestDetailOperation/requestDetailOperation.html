@@ -1,0 +1,25 @@
+<template>
+    <div class="">
+        <div class="slds-scoped-notification slds-scoped-notification_light slds-m-bottom_large site" role="status">
+            <div class="slds-media">
+                <div class="slds-media__figure">
+                    <span class="slds-icon_container slds-icon-utility-info" title="information">
+                        <lightning-icon icon-name="utility:info" alternative-text="Info!" title="Info"></lightning-icon>
+                    </span>
+                </div>
+                <div class="slds-media__body" style="margin-top: 5px;">
+                    <p style="font-size: 1rem">Date Format sholud be YYYY-MM-DD</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_11-of-12"> 
+            <lightning-file-upload record-id={recordId} label="Upload Request Details" name="fileUploader" accept={acceptedFormats}  onuploadfinished={handleUploadFinished}></lightning-file-upload> 
+            {docName}
+        </div>
+        <div class="slds-col slds-size_1-of-12" style="padding-top: 17px;">
+            <lightning-button-icon icon-name="utility:download" title="Download CSV File"  onclick={downloadAction} variant="brand" disabled={showDownloadbutton}></lightning-button-icon>
+        </div>
+    </div>
+</template>

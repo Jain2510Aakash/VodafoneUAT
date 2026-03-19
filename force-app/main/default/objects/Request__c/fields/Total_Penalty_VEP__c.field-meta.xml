@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Penalty_VEP__c</fullName>
+    <label>Total Pro-rated Value (VEP)</label>
+    <summarizedField>Request_Detail__c.VEP_PRV__c</summarizedField>
+    <summaryFilterItems>
+        <field>Request_Detail__c.RecordTypeId</field>
+        <operation>equals</operation>
+        <value>Disconnection Detail</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Request_Detail__c.Request__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

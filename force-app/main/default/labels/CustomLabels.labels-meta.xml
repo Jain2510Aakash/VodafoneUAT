@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Customer_Approval</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Customer Approval</shortDescription>
+        <value>https://vodafonepng.my.salesforce-sites.com/approval</value>
+    </labels>
+    <labels>
+        <fullName>HomeUrl</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>HomeUrl</shortDescription>
+        <value>https://vodafonepng.lightning.force.com/</value>
+    </labels>
+    <labels>
+        <fullName>MS_RedirectURL</fullName>
+        <categories>MS_PriceBookTokenController</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>MS_RedirectURL</shortDescription>
+        <value>https://vodafonepng.my.salesforce.com/apex/MS_GetPriceBookToken</value>
+    </labels>
+    <labels>
+        <fullName>MS_TENTATNID</fullName>
+        <categories>MS_Constants</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>MS_TENANTID</shortDescription>
+        <value>7517c553-6bef-4e58-af48-0258f11d8a83</value>
+    </labels>
+    <labels>
+        <fullName>PriceAccessToken</fullName>
+        <categories>Redirect URL</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PriceAccessToken</shortDescription>
+        <value>https://login.microsoftonline.com/7517c553-6bef-4e58-af48-0258f11d8a83/oauth2/v2.0/authorize?scope=https%3a%2f%2fapi.partner.microsoft.com%2fuser_impersonation+offline_access+openid+profile&amp;response_type=code&amp;client_id=c13d5822-e31c-4414-a299-4beeac24f53a&amp;redirect_uri=https%3a%2f%2fvodafonepng.my.salesforce.com/apex/MS_GetPriceBookToken&amp;client-request-id=5e4cbbc3-5d1d-49ba-8035-5d4cf4a133d1&amp;x-client-SKU=MSAL.CoreCLR&amp;x-client-Ver=4.8.1.0&amp;prompt=select_account&amp;sso_nonce=AwABAAEAAAACAOz_</value>
+    </labels>
+    <labels>
+        <fullName>Quote_GST_Percentage</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Quote GST Percentage</shortDescription>
+        <value>10</value>
+    </labels>
+    <labels>
+        <fullName>Quote_Trial_Days</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Quote Trial Days</shortDescription>
+        <value>30</value>
+    </labels>
+    <labels>
+        <fullName>Security_Term_Deposit_Month</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Security Term Deposit Month</shortDescription>
+        <value>3</value>
+    </labels>
+    <labels>
+        <fullName>SiteUrl</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SiteUrl</shortDescription>
+        <value>https://vodafonepng--uat.sandbox.my.site.com/s/quote-approval-request?recordId=</value>
+    </labels>
+    <labels>
+        <fullName>siteBaseUrl</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>siteBaseUrl</shortDescription>
+        <value>https://vodafonepng.my.site.com/s/</value>
+    </labels>
+</CustomLabels>

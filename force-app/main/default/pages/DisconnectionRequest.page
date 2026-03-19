@@ -1,0 +1,213 @@
+<apex:page showHeader="false" sidebar="false" controller="DisconnectionRequestController" cache="false">
+    <link href="{!URLFOR($Resource.PublicSite, 'PublicSite/img/favicon.ico')}" rel="shortcut icon" />
+    <link href="{!URLFOR($Resource.PublicSite, 'PublicSite/css/bootstrap.min.css')}" rel="stylesheet" />
+    
+    <style type="text/css">
+        label{
+            margin-right: 10px;
+        }
+
+        .wrapper{
+            padding-left:6%; 
+            padding-right:6%
+        }
+
+        .input-text{
+            margin-top:10px;
+        }
+
+        .chk-input{
+            width: 25px;
+            float: left;
+        }
+
+        .chk-lable{
+            margin-left: 10px;
+        }
+        
+        .div-space{
+            margin-top: 20px;
+            height: 25px;
+        }
+
+        .btn-submit {
+            background-color: #3cb0fd !important;
+            margin-bottom: 30px !important;
+        }
+
+        .btn-submit:hover {
+            
+        }
+
+        .title-heading{
+            margin-top: 30px;
+            margin-bottom: 30px;
+            margin-left: 120px;
+            font-family: Calibri
+            
+        }
+        h2 {
+        color: Red;
+        font-family: Calibri
+        }
+        h3 {
+        color: Green;
+        font-family: Calibri
+        }
+        h1 {
+        color: Black;
+        font-family: Calibri;
+        }
+    </style>
+
+    <img style="position:absolute; left: 0px; top: -40px; margin-left: -615px;" src="{!URLFOR($Resource.PublicSite, 'PublicSite/img/logo.png')}" />
+    <div class="title-heading" >
+        <H1><Strong>Vodafone PNG</Strong></H1>
+        <p><H3><strong>Telephone: (679)3312000, Fax: (679)3312307, Website: www.vodafone.com.fj, Email: info@vodafone.com.fj, Address: 168 Princes Road, Tamavua, Suva</strong></H3></p>
+    </div>
+    <div class="title-heading">
+        <h1>Disconnection Request</h1>
+    </div>
+
+    <apex:form styleClass="wrapper">
+        <apex:pageMessages />
+
+        <apex:outputPanel rendered="{!NOT(errorState)}">
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <strong>Customer Details</strong>
+                </div>
+                <div class="panel-body">
+                    <div class="col-sm-6">
+                        <apex:outputLabel value="{!$ObjectType.Request__c.fields.Customer_Name__c.Label}:" />
+                        <apex:outputField value="{!request.Customer_Name__c}" />
+                    </div>
+                    <div class="col-sm-6">
+                        <apex:outputLabel value="{!$ObjectType.Request__c.fields.BAN_frm__c.Label}:" />
+                        <apex:outputField value="{!request.BAN_frm__c}" />
+                    </div>
+                    
+                    <div class="col-sm-12">
+                        <apex:outputLabel value="{!$ObjectType.Request__c.fields.Billing_Address__c.Label}:" />
+                        <apex:outputField value="{!request.Billing_Address__c}" />
+                    </div>
+                    <div class="col-sm-12">
+                        <apex:outputLabel value="{!$ObjectType.Request__c.fields.Location_Address__c.Label}:" />
+                        <apex:outputField value="{!request.Location_Address__c}" />
+                    </div>
+                </div>
+            </div>
+        </apex:outputPanel>
+
+        <apex:outputPanel rendered="{!NOT(errorState)}">
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <strong>MSISDNs</strong>
+                </div>
+                <div><b style = "Color: Red;Margin-Left:30px;Font-Size:15px">Important:</b><b>Please provide Mobile Numbers that are to be disconnected from a single Business Account Number (BAN)</b></div>
+                <div class="panel-body">
+                    <div class="col-sm-3">
+                        <apex:inputText styleClass="input-text" value="{!msisdn_1}" />
+                    </div>
+                    <div class="col-sm-3">
+                        <apex:inputText styleClass="input-text"  value="{!msisdn_2}" />
+                    </div>
+                    <div class="col-sm-3">
+                        <apex:inputText styleClass="input-text"  value="{!msisdn_3}" />
+                    </div>
+                    <div class="col-sm-3">
+                        <apex:inputText styleClass="input-text"  value="{!msisdn_4}" />
+                    </div>
+                    <div class="col-sm-3">
+                        <apex:inputText styleClass="input-text"  value="{!msisdn_5}" />
+                    </div>
+                    <div class="col-sm-3">
+                        <apex:inputText styleClass="input-text"  value="{!msisdn_6}" />
+                    </div>
+                    <div class="col-sm-3">
+                        <apex:inputText styleClass="input-text"  value="{!msisdn_7}" />
+                    </div>
+                    <div class="col-sm-3">
+                        <apex:inputText styleClass="input-text"  value="{!msisdn_8}" />
+                    </div>
+                    <div class="col-sm-3">
+                        <apex:inputText styleClass="input-text"  value="{!msisdn_9}" />
+                    </div>
+                    <div class="col-sm-3">
+                        <apex:inputText styleClass="input-text"  value="{!msisdn_10}" />
+                    </div>
+                    <div class="col-sm-3">
+                        <apex:inputText styleClass="input-text"  value="{!msisdn_11}" />
+                    </div>
+                    <div class="col-sm-3">
+                        <apex:inputText styleClass="input-text"  value="{!msisdn_12}" />
+                    </div>
+                    <div><b style = "Color: Red;Margin-Left:15px;Font-Size:15px;background-color: #F1F1F1">Note:</b><b style= "background-color: #F1F1F1;Margin-Left:15px">You may be prompted with errors if the Mobile Numbers do not belong to the above account. Contact your account manager if you need assistance</b></div>
+                </div>
+            </div>
+        </apex:outputPanel>
+
+        <apex:outputPanel rendered="{!NOT(errorState)}">
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <strong>Disconnection Details</strong>
+                </div>
+                <div class="panel-body">
+                    <div class="col-sm-6">
+                        <apex:outputLabel value="{!$ObjectType.Request__c.fields.Request_for__c.Label}:" />
+                        <apex:inputField value="{!request.Request_for__c}" />
+                    </div>
+                    <div class="col-sm-6">
+                        <apex:outputLabel value="{!$ObjectType.Request__c.fields.Date_to_be_disconnected_suspended__c.Label}:" />
+                        <apex:inputField value="{!request.Date_to_be_disconnected_suspended__c}" />
+                    </div>
+
+                    <div class="col-sm-12">
+                        <div class="div-space">
+                            <apex:outputLabel value="{!$ObjectType.Request__c.fields.Reason_for_disconnection__c.Label}:" />
+                        </div>
+                    </div>
+                    <apex:repeat value="{!disconnectReasons}" var="wrapper">
+                        <div class="col-lg-3">
+                            <apex:inputCheckbox styleClass="chk-input" value="{!wrapper.isSelected}" />
+                            <apex:outputLabel styleClass="chk-lable" value="{!wrapper.value}" />
+                        </div>
+                    </apex:repeat>
+
+                    <div class="col-sm-12">
+                        <div class="div-space">
+                            <apex:outputLabel value="{!$ObjectType.Request__c.fields.Comments__c.Label}:" />
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <apex:inputField value="{!utilObject.Text_Area_Long_1__c}" />
+                    </div>
+                </div>
+            </div>
+        </apex:outputPanel>
+        
+        <div class="panel panel-default">
+        <div class="panel-heading">
+        <apex:outputPanel ><H1><strong>
+                    Terms and Conditions
+                    </strong></H1></apex:outputPanel>
+         
+        <apex:outputPanel ><b><br>
+              Disconnection is a 2 step process.</br><br> Step 1: This is the first step. You will be asked to provide the Mobile Numbers for Disconnection.</br><br>Step 2: You will be advised of the total termination charges and total outstanding bills to clear prior to disconnection of the services. Mobile Numbers will not be disconnected unless outstanding bills are cleared and disconnection has been approved by you.</br><br></br>
+        </b></apex:outputPanel> 
+        <br></br>
+        <Div><b>Your Current Progress is</b></Div>
+        <div class="progress">
+  <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" style="width: 30%">30%</div>
+</div>        
+        </div>            
+        </div>              
+        <div class="row">
+            <div class=" col-sm-2">
+                <apex:commandButton rendered="{!NOT(errorState)}" styleClass="btn-submit" action="{!submitDisconnectionRequest}" value="Submit" />
+            </div>
+        </div>
+        
+        
+    </apex:form>
+</apex:page>

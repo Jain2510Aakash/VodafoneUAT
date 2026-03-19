@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Connection</fullName>
+    <active>true</active>
+    <label>New Connection - Mobile &amp; VAS</label>
+    <picklistValues>
+        <picklist>Approval_Action__c</picklist>
+        <values>
+            <fullName>Acceptance Request To Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disconnection Request To Collection Team</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disconnection Request To Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Connection To Vetting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subsidy Drawdown Request To Contract Team</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subsidy Drawdown Request To Customer%2FContract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subsidy Drawdown Request To Warehouse Team</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Assigned_To__c</picklist>
+        <values>
+            <fullName>Account Manager</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Collection Team</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Connection Team</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contract Team</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit Team</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vetting Team</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Warehouse Team</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Authorized_Signatory__c</picklist>
+        <values>
+            <fullName>Authorized Signatory 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Authorized Signatory 2</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Billing_Type__c</picklist>
+        <values>
+            <fullName>Manual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Collection_Staff__c</picklist>
+        <values>
+            <fullName>Staff 1</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Connection_Staff__c</picklist>
+        <values>
+            <fullName>Staff 1</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Credit_Account_Manager__c</picklist>
+        <values>
+            <fullName>Staff 1</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Credit_Class__c</picklist>
+        <values>
+            <fullName>A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>C</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Customer_Rating__c</picklist>
+        <values>
+            <fullName>1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Department__c</picklist>
+        <values>
+            <fullName>Cloud PBX Team</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Core Network Team</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ICT Team</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RAN Team</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Inflow_or_outflow__c</picklist>
+        <values>
+            <fullName>Inflow</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outflow</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Payment_Method__c</picklist>
+        <values>
+            <fullName>Cash or Cheque</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cash%2CCheque and LPO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LPO</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Picklist__c</picklist>
+        <values>
+            <fullName>A-F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>A-M</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>A-Z</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>G-P</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N-O-P</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Q-R</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Q-Z</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>S</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>T-Z</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_for_disconnection__c</picklist>
+        <values>
+            <fullName>Contract expiring</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cost cutting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Leaving the country</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Moving to another network</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Port to Prepay</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Request_for__c</picklist>
+        <values>
+            <fullName>Disconnection of service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Port to Prepay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Suspension of Service</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Security_Deposit_Waiver__c</picklist>
+        <values>
+            <fullName>Full Waiver</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Waiver</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partial Waiver</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Approved by Warehouse</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Collections - Bill Status Check</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Collections Team Approved for Disconnections</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Collections Team Rejected for Disconnection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Connection completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Connection partial completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contracts team approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contracts team declined</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit Check Declined</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Paid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer credit connection approval submitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer declined</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer subsidy drawdown approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer subsidy drawdown declined</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deposit request declined</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deposit_request_approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deposit_review_submitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device inflow accepted by Warehouse</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device outflow accepted by Account Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device outflow rejected by Account Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device outflow rejected by Warehouse</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device outflowed and approved by Warehouse</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disconnection Invoice Generated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disconnection from is completed by customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disconnection penalty added</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disconnection_form_is_submitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Draft</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Management Disconnection Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Management Disconnection Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Management Disconnection Waiver Submitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not started</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Warehouse Approval</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending contracts team approval</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending customer approval</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending penalty fees calculation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending special approval</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending_customer_complete_form</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected by Warehouse</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Requested Discarded</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Special approval approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Special approval declined</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submitted for credit check</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Test Data Loaded</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vetting Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vetting credit checked</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Vetting_User__c</picklist>
+        <values>
+            <fullName>Staff 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Staff 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Staff 3</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

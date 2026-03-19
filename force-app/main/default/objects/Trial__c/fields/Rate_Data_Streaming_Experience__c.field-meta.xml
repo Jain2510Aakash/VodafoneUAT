@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rate_Data_Streaming_Experience__c</fullName>
+    <description>Rate of Data Streaming Experience</description>
+    <label>Rate - Data Streaming Experience</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>Rate</valueSetName>
+    </valueSet>
+</CustomField>

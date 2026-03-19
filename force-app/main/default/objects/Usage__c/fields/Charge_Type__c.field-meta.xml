@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Charge_Type__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(
+TEXT( RE_Type__c ),
+&apos;CD&apos;, &quot;Casual Data&quot;,
+&apos;IN&apos;, &quot;National Call to Shortcodes&quot;,
+&apos;VPNTXT&apos;, &quot;Close User Group Text Message&quot;,
+&apos;MO&apos;, &quot;Made when Overseas&quot;,
+&apos;RO&apos;, &quot;Received when Overseas&quot;,
+&apos;DATA_USAGE&apos;, &quot;Internet Data Usage&quot;,
+&apos;TXO&apos;, &quot;TXT message sent when overseas&quot;,
+&apos;TXT&apos;, &quot;Text Message&quot;,
+&apos;V2V&apos;, &quot;Vodafone to Vodafone Mobile&quot;,
+&apos;VCV&apos;, &quot;Video Call to Vodafone Mobile&quot;,
+&apos;V2O&apos;, &quot;Vodafone to Other Mobile&quot;,
+&apos;CUG&apos;, &quot;Closed User Group&quot;,
+&apos;BT&apos;, &quot;Business Talk(Free CUG Calls&quot;,
+&quot;Unknown Selection- Please contact Administrator&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Charge Type - Meaning</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
