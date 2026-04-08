@@ -18,6 +18,11 @@
         <operation>equals</operation>
         <value>Request__c.New_Connection_ICT</value>
     </filters>
+    <filters>
+        <field>CREATED_DATE</field>
+        <operation>equals</operation>
+        <value>THIS_MONTH</value>
+    </filters>
     <label>ICT Request - Billing</label>
     <sharedTo>
         <group>Admin</group>

@@ -18,11 +18,6 @@
         <operation>equals</operation>
         <value>Request__c.New_Connection_ICT</value>
     </filters>
-    <filters>
-        <field>Request_Status__c</field>
-        <operation>equals</operation>
-        <value>Pending customer approval</value>
-    </filters>
     <label>Current Month ICT Request - Billing</label>
     <sharedTo>
         <group>Admin</group>

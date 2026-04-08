@@ -1,0 +1,72 @@
+<apex:page controller="CommissionBatchPDFController"
+           renderAs="pdf"
+           showHeader="false"
+           sidebar="false"
+           applyHtmlTag="false"
+           applyBodyTag="false"
+           standardStylesheets="false">
+
+<html>
+<head>
+  <meta charset="UTF-8"/>
+  <style>
+    @page { size: A4; margin: 14mm 12mm 18mm 12mm; }
+    body { font-family: Arial, sans-serif; font-size: 10px; color:#222; }
+    h1 { font-size: 16px; margin: 0 0 6px 0; }
+    h2 { font-size: 12px; margin: 12px 0 6px 0; }
+    table.grid { width:100%; border-collapse: collapse; }
+    table.grid th, table.grid td { border: 1px solid #999; padding: 4px; }
+    table.grid th { background: #f2f2f2; font-weight: bold; }
+    .small { font-size: 9px; color:#555; }
+  </style>
+</head>
+
+<body>
+  <h1>Commission Batch (Finance Copy)</h1>
+
+  <p>
+    <b>Batch:</b> {!batchRec.Name} &nbsp; | &nbsp;
+    <b>Period:</b> {!batchRec.Period__c} &nbsp; | &nbsp;
+    <b>Payee Role:</b> {!batchRec.Payee_Role__c} &nbsp; | &nbsp;
+    <b>Run Seq:</b> {!batchRec.Run_Sequence__c}
+  </p>
+
+  <h2>Commission Lines (Ready Only)</h2>
+
+  <table class="grid">
+    <tr>
+      <th>Connection</th>
+      <th>Customer</th>
+      <th>Revenue Base</th>
+      <th>Commission Amount</th>
+      <th>Eligibility</th>
+      <th>Audit</th>
+    </tr>
+
+    <apex:repeat value="{!lines}" var="ln">
+      <tr>
+        <td>{!ln.Connection_Tracking__r.Name}</td>
+        <td>{!ln.Connection_Tracking__r.Cust_Name__r.Name}</td>
+        <td>
+          <apex:outputText value="{0,number,###,###,##0.00}">
+            <apex:param value="{!ln.Revenue_Base__c}"/>
+          </apex:outputText>
+        </td>
+        <td>
+          <apex:outputText value="{0,number,###,###,##0.00}">
+            <apex:param value="{!ln.Commission_Amount__c}"/>
+          </apex:outputText>
+        </td>
+        <td>{!ln.Eligibility_Status__c}</td>
+        <td>{!ln.Audit_Text__c}</td>
+      </tr>
+    </apex:repeat>
+  </table>
+
+  <p class="small">
+    This Finance copy includes commission amounts and audit details. Distribute to Finance only.
+  </p>
+
+</body>
+</html>
+</apex:page>

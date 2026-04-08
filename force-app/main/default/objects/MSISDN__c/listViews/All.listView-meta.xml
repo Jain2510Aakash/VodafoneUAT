@@ -12,10 +12,5 @@
     <columns>Disconnection_Date__c</columns>
     <columns>OBJECT_ID</columns>
     <filterScope>Everything</filterScope>
-    <filters>
-        <field>NAME</field>
-        <operation>equals</operation>
-        <value>82270247</value>
-    </filters>
     <label>All</label>
 </ListView>

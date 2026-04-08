@@ -15,5 +15,10 @@
     <columns>Customer_Contract__c</columns>
     <columns>MSISDN__c</columns>
     <filterScope>Everything</filterScope>
-    <label>All</label>
+    <filters>
+        <field>Billing_Status__c</field>
+        <operation>equals</operation>
+        <value>Active</value>
+    </filters>
+    <label>All - Active Services</label>
 </ListView>

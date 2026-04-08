@@ -15,15 +15,5 @@
     <columns>Month_YY__c</columns>
     <columns>Fianacial_Month__c</columns>
     <filterScope>Everything</filterScope>
-    <filters>
-        <field>Billing_Month_date__c</field>
-        <operation>greaterThan</operation>
-        <value>7/1/2025</value>
-    </filters>
-    <filters>
-        <field>Month_YY__c</field>
-        <operation>equals</operation>
-        <value>August-2025</value>
-    </filters>
     <label>All</label>
 </ListView>

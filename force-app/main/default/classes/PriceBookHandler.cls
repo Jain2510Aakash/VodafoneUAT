@@ -1,3 +1,14 @@
+/*****
+* Modified by Aakash Jain[05-01-2026]
+* Test Class: 
+* Description: 
+* Referenced From : 
+* Change log
+*
+* Author            Date            Description
+* ==============================================================================================================================================================
+  Aakash Jain		05-01-26		Changed Synchronous DML processes into Asynchronous DML processes
+****************************************************/
 global class PriceBookHandler {
      @InvocableMethod (label = 'Account flow' description = 'get account Id')   
      public static void  getAccountID ( List<Id> ids) {
@@ -77,7 +88,7 @@ global class PriceBookHandler {
             
             // get All Products for Microsoft
             Map<ID, Product2> mapProducts = new Map<Id, Product2>([Select Id, Family, SKU_ID__c, Product_Unique_Code__c, ProductCode,Name, ERP_Price__c, Unit_Price__c                                                       From Product2 
-                                                                   Where RecordTypeId =: gsProdRecordTypeID and  SKU_ID__c != null  limit 50000]);
+                                                                   Where RecordTypeId =: gsProdRecordTypeID and  SKU_ID__c != null   limit 50000]);
             
             system.debug('=mapProducts='+mapProducts.size()+'=='+mapProducts);       
             
@@ -102,10 +113,12 @@ global class PriceBookHandler {
                         mapUpsert.put(objProd.Id, objPricebookentry);
                     }
                 }
-                system.debug('=mapUpsert==='+mapUpsert.size()+'=='+mapUpsert);
-                if(!mapUpsert.isEmpty()){
-                    insert mapUpsert.values();
-                }
+            system.debug('=mapUpsert==='+mapUpsert.size()+'=='+mapUpsert);
+            if (!mapUpsert.isEmpty()) {
+                system.debug('mapUpsert'+mapUpsert.size());
+                System.enqueueJob(new StdPBInsertQueueable(  new List<PricebookEntry>(mapUpsert.values())));
+            }
+            
             //}
 
 
@@ -183,16 +196,22 @@ global class PriceBookHandler {
                     system.debug('objRsellerEntrservice==='+objRsellerEntry.UnitPrice);
                     lstResellerPBEntries.add(objRsellerEntry);
                 }
-
+                
             }
-          
+            
             system.debug('==lstResellerPBEntries=='+lstResellerPBEntries);
+            system.debug('==lstResellerPBEntries=='+lstResellerPBEntries.size());
+            
             if(!lstResellerPBEntries.isEmpty()){
-                upsert lstResellerPBEntries;
+                system.debug('lstResellerPBEntries'+lstResellerPBEntries.size());
+                System.enqueueJob(new ResellerPBEntriesUpsert(  new List<PricebookEntry>(lstResellerPBEntries)));
+                //upsert lstResellerPBEntries;
             }
-        }
-        } catch(Exception ex){
+        } 
+        }catch(Exception ex){
             system.debug('==Price Handler exception =='+ex.getmessage());
+            system.debug('==Price Handler exception =='+ex.getLineNumber());
+
         }           
     }
     

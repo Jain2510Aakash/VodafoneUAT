@@ -20,5 +20,6 @@
     <label>All</label>
     <sharedTo>
         <group>ICT_Tean</group>
+        <role>CIO</role>
     </sharedTo>
 </ListView>

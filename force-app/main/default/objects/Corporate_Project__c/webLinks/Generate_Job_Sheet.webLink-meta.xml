@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Generate_Job_Sheet</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>Preview Job Sheet</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <url>/apex/VodafonePNG_JobSheetPDF?id={!Corporate_Project__c.Id}</url>
+</WebLink>

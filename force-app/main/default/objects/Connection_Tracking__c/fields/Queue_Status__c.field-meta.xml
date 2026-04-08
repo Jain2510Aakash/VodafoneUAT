@@ -2,12 +2,24 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Queue_Status__c</fullName>
     <defaultValue>&quot;Waiting Acceptance (BAM &amp; ICTREP)&quot;</defaultValue>
-    <externalId>false</externalId>
     <label>Queue Status</label>
-    <length>255</length>
     <required>false</required>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
-    <type>Text</type>
-    <unique>false</unique>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Waiting Acceptance (BAM &amp; ICTREP)</fullName>
+                <default>false</default>
+                <label>Waiting Acceptance (BAM &amp; ICTREP)</label>
+            </value>
+            <value>
+                <fullName>Split Decided</fullName>
+                <default>false</default>
+                <label>Split Decided</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
 </CustomField>

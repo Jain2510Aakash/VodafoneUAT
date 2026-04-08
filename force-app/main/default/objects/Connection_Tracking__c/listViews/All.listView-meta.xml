@@ -23,9 +23,9 @@
         <value>ICT</value>
     </filters>
     <filters>
-        <field>Event_Date__c</field>
-        <operation>greaterThan</operation>
-        <value>1/4/2025</value>
+        <field>Month_Year__c</field>
+        <operation>equals</operation>
+        <value>December-2025</value>
     </filters>
     <label>All</label>
 </ListView>

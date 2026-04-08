@@ -115,6 +115,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Cancelled %E2%80%93 Error</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Expired</fullName>
             <default>false</default>
         </values>

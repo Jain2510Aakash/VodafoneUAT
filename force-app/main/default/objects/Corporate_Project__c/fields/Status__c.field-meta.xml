@@ -21,21 +21,6 @@
                 <label>In-Progress</label>
             </value>
             <value>
-                <fullName>Completed</fullName>
-                <default>false</default>
-                <label>Technical Completion</label>
-            </value>
-            <value>
-                <fullName>Completed - Not Billed</fullName>
-                <default>false</default>
-                <label>Completed - Not Billed</label>
-            </value>
-            <value>
-                <fullName>Completed -Billed</fullName>
-                <default>false</default>
-                <label>Completed -Billed</label>
-            </value>
-            <value>
                 <fullName>Trial - InProgress</fullName>
                 <default>false</default>
                 <label>Trial - InProgress</label>
@@ -51,11 +36,6 @@
                 <label>On Hold</label>
             </value>
             <value>
-                <fullName>Failed</fullName>
-                <default>false</default>
-                <label>Failed</label>
-            </value>
-            <value>
                 <fullName>Network Delay</fullName>
                 <default>false</default>
                 <label>Network Delay</label>
@@ -64,6 +44,26 @@
                 <fullName>Escalated - Exco</fullName>
                 <default>false</default>
                 <label>Escalated - Exco</label>
+            </value>
+            <value>
+                <fullName>Failed</fullName>
+                <default>false</default>
+                <label>Failed</label>
+            </value>
+            <value>
+                <fullName>Completed</fullName>
+                <default>false</default>
+                <label>Technical Completion</label>
+            </value>
+            <value>
+                <fullName>Completed - Not Billed</fullName>
+                <default>false</default>
+                <label>Completed - Not Billed</label>
+            </value>
+            <value>
+                <fullName>Completed -Billed</fullName>
+                <default>false</default>
+                <label>Completed -Billed</label>
             </value>
         </valueSetDefinition>
     </valueSet>

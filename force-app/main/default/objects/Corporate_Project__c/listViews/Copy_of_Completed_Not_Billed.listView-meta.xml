@@ -20,10 +20,11 @@
     <filters>
         <field>Status__c</field>
         <operation>equals</operation>
-        <value>In-Progress,Delayed,On Hold,Network Delay,Escalated - Exco,Trial - InProgress</value>
+        <value>In-Progress,Delayed,Network Delay,Escalated - Exco,Trial - InProgress,On Hold</value>
     </filters>
-    <label>In-Progress Projects</label>
+    <label>In-Progress/Onhold Projects</label>
     <sharedTo>
         <group>Admin</group>
+        <role>CIO</role>
     </sharedTo>
 </ListView>

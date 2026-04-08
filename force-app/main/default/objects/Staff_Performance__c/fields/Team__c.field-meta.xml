@@ -11,6 +11,7 @@
   &quot;Account_Manager_Dream_Team&quot;, &quot;Dream_Team&quot;,
   &quot;Team_Leaders_Dream_Team&quot;, &quot;Dream_Team&quot;,
   &quot;ICT_Sales_Executives&quot;, &quot;ICT Sales Team&quot;,
+  &quot;ICT_Sales_Manager&quot; , &quot;ICT Sales Team&quot;,
   &quot;&quot;
 )</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>

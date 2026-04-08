@@ -16,14 +16,19 @@ public without sharing class NewSubscriptionController {
         String filter='';        
         String recordT ='Microsoft';
         List<PricebookEntry> prodList = new List<PricebookEntry>();
+        system.debug('productName->'+productName);
+        system.debug('accId->'+accId);
+        
         //String resellerId ='';
         if(!String.isEmpty(accId))
         {
             //String resellerId = [Select AccountId from User where id =:userId].AccountId;
             //System.debug('resellerIdresellerId'+resellerId);
             Account acc=[Select Id,Segment__c,parentId  From Account where Id  =: accId];
+            system.debug('acc->'+acc);
             
             String query = 'SELECT Product2.Id,Product2.SKU_ID__c , Product2.Supported_Billing_Frequency__c,Product2.Billing_Type__c, Name , UnitPrice ,Addon_Unit_Price__c, IsActive , ProductCode , Product_Family__c , Pricebook2.Account__c , Product2.CatalogItemId_AU__c, Product2.Product_Unique_Code_With_Duration__c,Product2.RecordType.Name  , Product2.Term_Duration__c,Product2.Minimum_Quantity__c,Product2.isRenewable__c,Product2.Is_Trail__c , Product2.Family, Product2.CatalogItemId__c, Product2.Segment__c FROM PricebookEntry where isActive = true  AND (Product2.Unit_Price__c != Null OR Product2.Is_Trail__c=true) AND (Product2.CatalogItemId__c != Null OR Product2.CatalogItemId_AU__c !=Null) AND Product2.RecordType.Name  = \'' + string.escapesingleQuotes(recordT)+'\'' + 'AND Pricebook2.Account__c =\''+ string.escapesingleQuotes(acc.parentId) + '\'';
+            system.debug('query->'+query);
             
             List<String> finalSegment = new List<String>();
             //System.debug('segment list==>'+segmentList);
@@ -36,27 +41,32 @@ public without sharing class NewSubscriptionController {
                 
                 query += ' AND ((Product2.Segment__c IN ' + finalSegment+ 'AND Product2.Family  = \'Software\') OR (Product2.Family  =\'OnlineService\' AND Product2.Segment__c IN ' + finalSegment+ '))';
             }
+            system.debug('query->'+query);
             
             if(productName != null && productName != '')
             {
                 filter ='AND Name like \'' + string.escapesingleQuotes(prodName) + '\'';
                 System.debug('Query=>'+query);
             }
+            system.debug('query->'+query);
             
             if(term != null && term != 'All')
             {
                 if(filter != null){filter=  filter + 'AND Product2.Term_Duration__c =\''+ string.escapesingleQuotes(term) + '\'';}else{filter = 'AND Product2.Term_Duration__c =\''+ string.escapesingleQuotes(term) + '\'';}  
             }
+            system.debug('query->'+query);
             
             if(category != Null && category != 'All')
             {
                 if(filter != null){filter = filter + ' AND Product2.Family =\''+ string.escapesingleQuotes(category) + '\'';}else{filter =  ' AND Product2.Family =\''+ string.escapesingleQuotes(category) + '\'';}
             }
+            system.debug('query->'+query);
             
             if((segment != Null && segment != 'All' && category == 'Software') || (segment != Null && segment != 'All'))
             {
                 if(filter != null){filter = filter + ' AND Product2.Segment__c =\''+ string.escapesingleQuotes(segment) + '\'';}else{filter =  ' AND Product2.Segment__c =\''+ string.escapesingleQuotes(segment) + '\'';}
             }
+            system.debug('query->'+query);
             
             if(Boolean.valueOf(addOn))
             {
@@ -66,12 +76,14 @@ public without sharing class NewSubscriptionController {
             {
                 if(filter != null){filter = filter + ' AND Product2.IsAddOn__c ='+ Boolean.valueOf(addOn);}else{filter =  ' AND Product2.IsAddOn__c ='+ Boolean.valueOf(addOn);}
             }
+            system.debug('query->'+query);
             
             if(filter != null)
             {
                 query =  query + filter;   
                 System.debug('query==>'+query);  
             }
+            system.debug('query->'+query);
             
             prodList = Database.query(query);
             
@@ -160,7 +172,7 @@ public without sharing class NewSubscriptionController {
         string access_token = getAccesstoken.GetaccessTokenCallout();
         System.debug('productList'+productList);
         System.debug('record Id '+recordId);
-        system.debug('access_token->'+access_token);
+        
         Integer mtc = 0;
         Integer ytc = 0;
         Integer ttc = 0;
@@ -241,7 +253,6 @@ public without sharing class NewSubscriptionController {
                     request.setHeader('Authorization','Bearer '+access_token); 
                     request.setHeader('Content-Type', 'contentType');
                     HttpResponse response = http.send(request);
-                    system.debug('response.getStatusCode()->'+response.getStatusCode());
                     // Parse the JSON response
                     if (response.getStatusCode() != 201) {
                         System.debug('tocheck is purchasable ' +

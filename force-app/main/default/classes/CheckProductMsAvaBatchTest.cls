@@ -12,6 +12,11 @@ public static void createTestData() {
             SKU_ID__c = '435ff6bcu'
         );
         insert testProduct;
+    Apex_class_setting__c acs = new Apex_class_setting__c();
+    acs.Email__c = 'aakash.jain@girikon.com';
+    acs.Name = 'Email';
+    insert acs;
+    
     }
     @isTest
     static void testBatchExecution() {

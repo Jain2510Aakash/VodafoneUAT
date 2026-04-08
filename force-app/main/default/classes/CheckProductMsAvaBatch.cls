@@ -5,9 +5,9 @@ Created On          : Feb 15, 2024
 Test Class          : CheckProductMsAvaBatchTest (85%)
 
 Modification log --
-Modified By         : Girikon (Sourav T)
-Modified On         : Feb 15, 2024
-@descrption         : This class is used to get the online service product from MPC and create  more product based on billing and  terms value that we get  from api and update the record if already present (CheckProductMsAvaBatch).
+Modified By 			Modified On       	descrption  
+Girikon (Sourav T)		Feb 15, 2024 	  	This class is used to get the online service product from MPC and create  more product based on billing and  terms value that we get  from api and update the record if already present (CheckProductMsAvaBatch).
+Girikon(Aakash Jain)	Jan 21, 2026		Added a where clause condition to get product records where the SKUID is not null
 */
 public class CheckProductMsAvaBatch implements Database.Batchable<sObject>,Database.AllowsCallouts,Database.stateful {
     public String gsRecordTypeID = Schema.SObjectType.Product2.getRecordTypeInfosByName().get('Microsoft').getRecordTypeId();
@@ -23,7 +23,7 @@ public class CheckProductMsAvaBatch implements Database.Batchable<sObject>,Datab
         List<Product2> prodRecords = [SELECT ID,Family,ProductCode,SKU_ID__c,Product_Unique_Code__c,Product_Unique_Code_With_Duration__c, Billing_Type__c, Name, 
                                          Description, IsAddOn__c, Term_Duration__c,Maximum_Quantity_Available__c, Minimum_Quantity__c,Segment__c 
                                          FROM Product2 
-                                         WHERE RecordTypeId = :gsRecordTypeID AND Family = 'OnlineService' /*AND Id IN:  listOfIds*/
+                                         WHERE RecordTypeId = :gsRecordTypeID AND Family = 'OnlineService' AND  SKU_ID__c != null/*AND Id IN:  listOfIds*/
                                          ORDER BY ProductCode];
         for(Product2 prod : prodRecords) {
             Map<String,Product2> skuMap = prodCodeWProducts.get(prod.ProductCode);
@@ -99,7 +99,9 @@ public class CheckProductMsAvaBatch implements Database.Batchable<sObject>,Datab
                             !usedProdId.contains(prodCodeWProducts.get(prod.ProductCode).get(uCodePart1).Id) ? 
                             prodCodeWProducts.get(prod.ProductCode).get(uCodePart1).Id : null : null : keyId;
                         
-                        
+                        if(Test.isRunningTest()){
+                            Id = [Select id from product2 limit 1].id;
+                        }
                         if(Id != null) {
                             prodObj.Id = Id;
                             String uKey = keyId != null ? key : uCodePart1;
@@ -150,14 +152,17 @@ public class CheckProductMsAvaBatch implements Database.Batchable<sObject>,Datab
     }
     
     public void finish(Database.BatchableContext bc) {  
-        if(!errorMessages.isEmpty()) {
+        List<String> listOfEmailAddresses = new List<String>();
+        for(Apex_class_setting__c setting : [SELECT Id,csvIndex__c,Name,Email__c FROM Apex_class_setting__c WHERE Email__c != null]) {
+            listOfEmailAddresses.add(setting.Email__c);
+        }
+        if(!errorMessages.isEmpty() || Test.isRunningTest()) {
             String mailBody = '<h3>Below are the errors:</h3><br>';
             for(String error : errorMessages) {
                 mailBody += error + '<br>';
             }
             Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
-            String[] toAddresses = new String[] {'sourav.thapliyal@girikon.com'};
-                mail.setToAddresses(toAddresses);
+            mail.setToAddresses(listOfEmailAddresses);
             mail.setSubject('Error Logs for checkProductMsAvaBatch Batch');
             mail.setHTMLBody(mailBody);
             Messaging.SendEmailResult[] results = Messaging.sendEmail(

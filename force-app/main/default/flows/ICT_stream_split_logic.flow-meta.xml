@@ -302,6 +302,13 @@
                 <stringValue>&quot;Mobile Connection - No Commission for ICT Rep&quot;</stringValue>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Queue_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Split Decided</stringValue>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>MobileVasAssign</targetReference>
         </connector>
@@ -652,7 +659,7 @@
         <name>BAM_Audit_Log</name>
         <dataType>String</dataType>
         <expression>&quot;Commission = Total_Amount (&quot; &amp; TEXT({!$Record.Total_Amount__c}) &amp;
-&quot;) x ICT_Sales_Rep_Split (&quot; &amp; TEXT({!$Record.Account_Manager_Split_Ratio__c}) &amp;
+&quot;) x Account Manager Split (&quot; &amp; TEXT({!$Record.Account_Manager_Split_Ratio__c}) &amp;
 &quot;) x Commission % (&quot; &amp; TEXT({!$Record.Monthly_Performance__r.Commission_Payout__c}) &amp; &quot;)&quot;</expression>
     </formulas>
     <formulas>
@@ -924,6 +931,30 @@
             <field>ICT_Sales_Rep_Split_Ratio__c</field>
             <value>
                 <numberValue>0.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Queue_Status__c</field>
+            <value>
+                <stringValue>Split Decided</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Split_Locked_Datetime__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Split_Locked__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Split_Status__c</field>
+            <value>
+                <stringValue>Locked</stringValue>
             </value>
         </inputAssignments>
         <inputAssignments>

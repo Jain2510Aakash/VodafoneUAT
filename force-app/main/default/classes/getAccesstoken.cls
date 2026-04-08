@@ -9,13 +9,13 @@ public class getAccesstoken {
         HttpResponse response = http.send(request);
         // Parse the JSON response
         if (response.getStatusCode() == 200) {
-            //System.debug('The status code returned was not expected: ' +
-                         //response.getStatusCode() + ' ' + response.getStatus() + '' + response.getBody());
+            System.debug('The status code returned was not expected: ' +
+                         response.getStatusCode() + ' ' + response.getStatus() + '' + response.getBody());
             Map<String, Object> deserializeResponse = (Map<String, Object>) JSON.deserializeUntyped(response.getBody());
             //system.debug('(string)deserializeResponse.get(' + (string)deserializeResponse.get('access_token'));
             return (string)deserializeResponse.get(MS_Constants.STR_ACCESSTOKEN);
         } else {
-            //System.debug(response.getBody());            
+            System.debug(response.getBody());            
             return  response.getbody();
         }
     }

@@ -1,0 +1,184 @@
+<apex:page standardController="Corporate_Project__c"
+           renderAs="pdf"
+           showHeader="false"
+           sidebar="false"
+           applyHtmlTag="false"
+           applyBodyTag="false">
+
+<html>
+<head>
+  <meta charset="UTF-8"/>
+  <style>
+    @page {
+    size: A4;
+  margin: 18mm 14mm 22mm 14mm; /* extra bottom space for footer */
+}
+
+    body { font-family: Arial, sans-serif; font-size: 12px; color:#222; }
+    .header {
+  position: relative;
+  height: 35mm;
+  margin-bottom: 4mm;
+}
+.title {
+  position: absolute;
+  left: 0;
+  top: 12mm;             /* vertical alignment */
+  font-size: 28px;
+  font-weight: 700;
+  color: #555;
+}
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 12mm;
+  font-size: 9px;
+  color: #666;
+  border-top: 1px solid #e5e5e5;
+  padding-top: 3mm;
+}
+.pagenum:before { content: counter(page); }
+.pagecount:before { content: counter(pages); }
+  .logo {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 160px;
+}
+
+    .block { margin-top: 6mm; border: 1px solid #cfcfcf; }
+    
+    .block-header {
+      background: #b00020;
+      color: #fff;
+      text-align: center;
+      font-weight: 700;
+      padding: 10px 8px;
+      font-size: 16px;
+    }
+
+    table.form { width:100%; border-collapse: collapse; table-layout: fixed; }
+    table.form td {
+  border: 1px solid #cfcfcf;
+  padding: 12px;
+  vertical-align: top;
+  word-wrap: break-word;
+  font-size: 14px;   /* increased table font size */
+}
+
+    td.label {
+  width: 165px;
+  background: #666666;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+    td.value { background: #f2f2f2; }
+
+    .the-end { text-align:center; font-style: italic; margin: 10mm 0 6mm 0; color:#444; }
+
+    .disclaimer {
+      font-size: 9px;
+      color:#666;
+      line-height: 1.35;
+      border-top: 1px solid #e5e5e5;
+      padding-top: 4mm;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+  <div class="title">Vodafone PNG JOB SHEET</div>
+  <img class="logo" src="{!URLFOR($Resource.Vodafone_Business_Logo)}" />
+</div>
+
+
+  <div class="block">
+    <div class="block-header">IPVPN Services Provisioning Form</div>
+
+    <table class="form">
+   <tr>
+  <td class="label">Project Manager</td>
+  <td class="value">
+    <apex:outputField value="{!Corporate_Project__c.Project_Manager__c}"/>
+  </td>
+</tr>
+
+
+      <tr>
+        <td class="label">Job Code</td>
+        <td class="value">{!Corporate_Project__c.Job_Code__c}</td>
+      </tr>
+      <tr>
+        <td class="label">Customer</td>
+        <td class="value">
+  <apex:outputField value="{!Corporate_Project__c.Customer_Name__c}"/>
+</td>
+
+      </tr>
+      <tr>
+        <td class="label">Account Manager</td>
+        <td class="value">{!Corporate_Project__c.Account_Manager__c}</td>
+      </tr>
+      <tr>
+        <td class="label">Liaison</td>
+        <td class="value">
+  <apex:outputField value="{!Corporate_Project__c.ICT_Sales_Representative__c}"/>
+</td>
+
+      </tr>
+      <tr>
+        <td class="label">Point of Contact</td>
+        <td class="value">{!Corporate_Project__c.Point_of_Contact__c}</td>
+      </tr>
+      <tr>
+        <td class="label">Site (Address)</td>
+        <td class="value">{!Corporate_Project__c.Site_Location__c}</td>
+      </tr>
+      <tr>
+        <td class="label">Service</td>
+        <td class="value">{!Corporate_Project__c.ICT_Service__c} - {!Corporate_Project__c.ICT_Service_Type__c}</td>
+      </tr>
+      <tr>
+        <td class="label">Equipment</td>
+        <td class="value">{!Corporate_Project__c.Equipment__c}</td>
+      </tr>
+      <tr>
+        <td class="label">Other Notes</td>
+        <td class="value">
+          <apex:outputText value="{!Corporate_Project__c.Other_Notes__c}"/>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Comments</td>
+        <td class="value">
+          <apex:outputText value="{!Corporate_Project__c.Comments__c}"/>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="the-end">THE END</div>
+
+  <div class="disclaimer">
+    Vodafone PNG 2026. This document is issued by Vodafone in confidence and is not to be reproduced in whole or in part without the prior written permission of Vodafone.
+    Vodafone and the Vodafone logos are trademarks of the Vodafone Group. Other product and company names mentioned herein may be the trademarks of their respective owners.
+    The information contained in this publication is correct at time of going to print. Such information may be subject to change, and services may be modified supplemented or
+    withdrawn by Vodafone without prior notice. All services are subject to terms and conditions, copies of which may be obtained on request.
+  </div>
+<div class="footer">
+  <div style="float:left;">Vodafone PNG – Job Sheet</div>
+  <div style="float:right;">Page <span class="pagenum"></span> of <span class="pagecount"></span></div>
+  <div style="clear:both;"></div>
+</div>
+
+</body>
+</html>
+
+</apex:page>

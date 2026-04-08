@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>AccountManager_Mismatch_Performance</fullName>
-    <active>true</active>
+    <active>false</active>
     <errorConditionFormula>AND(
   NOT(ISBLANK(Account_Manager__c)),
   NOT(ISBLANK(Monthly_Performance__r.Staff_Performance_Name__c)),

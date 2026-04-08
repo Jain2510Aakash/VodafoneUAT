@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HOD_Commission_Batch_Approvers_Connection_Tracking</fullName>
+    <filterScope>Queue</filterScope>
+    <label>HOD Commission Batch Approvers</label>
+    <queue>HOD_Commission_Batch_Approvers</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

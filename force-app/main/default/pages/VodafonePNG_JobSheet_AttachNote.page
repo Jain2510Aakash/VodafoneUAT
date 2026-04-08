@@ -1,0 +1,6 @@
+<apex:page controller="JobSheetAttachToNotesCtrl"
+           action="{!run}"
+           showHeader="false"
+           sidebar="false">
+  <div>Generating &amp; attaching PDF…</div>
+</apex:page>

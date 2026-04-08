@@ -326,7 +326,6 @@ public without sharing class MySubscriptionController
   @AuraEnabled
   public static String updateSubscriptionLineItem(ManageSubsWrapper subsLineItem)
   {
-      system.debug('subsLineItem'+subsLineItem);
         if(!String.isEmpty(subsLineItem.id) && !String.isEmpty(subsLineItem.subscritptionId) && !String.isEmpty(subsLineItem.microsoftId)) 
         {
             // if(subsLineItem.status == 'Suspended' || subsLineItem.status == 'Deleted')
